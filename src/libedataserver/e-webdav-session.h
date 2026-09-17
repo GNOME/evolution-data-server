@@ -50,6 +50,9 @@ G_BEGIN_DECLS
 #define E_WEBDAV_CAPABILITY_CALENDAR_SCHEDULE		"calendar-schedule"
 #define E_WEBDAV_CAPABILITY_CALENDAR_AUTO_SCHEDULE	"calendar-auto-schedule"
 #define E_WEBDAV_CAPABILITY_CALENDAR_PROXY		"calendar-proxy"
+#define E_WEBDAV_CAPABILITY_CALENDAR_NO_TIMEZONE	"calendar-no-timezone"
+
+#define E_WEBDAV_HEADER_CALDAV_TIMEZONES		"CalDAV-Timezones"
 
 #define E_WEBDAV_DEPTH_THIS			"0"
 #define E_WEBDAV_DEPTH_THIS_AND_CHILDREN	"1"
@@ -383,6 +386,18 @@ gboolean	e_webdav_session_report_sync		(EWebDAVSession *webdav,
 							 GByteArray **out_content,
 							 GCancellable *cancellable,
 							 GError **error);
+gboolean	e_webdav_session_report_with_headers_sync
+							(EWebDAVSession *webdav,
+							 const gchar *uri,
+							 const gchar *depth,
+							 const EXmlDocument *xml,
+							 SoupMessageHeaders *in_headers,
+							 EWebDAVPropstatTraverseFunc func,
+							 gpointer func_user_data,
+							 gchar **out_content_type,
+							 GByteArray **out_content,
+							 GCancellable *cancellable,
+							 GError **error);
 gboolean	e_webdav_session_mkcol_sync		(EWebDAVSession *webdav,
 							 const gchar *uri,
 							 GCancellable *cancellable,
@@ -409,8 +424,28 @@ gboolean	e_webdav_session_get_sync		(EWebDAVSession *webdav,
 							 GOutputStream *out_stream,
 							 GCancellable *cancellable,
 							 GError **error);
+gboolean	e_webdav_session_get_with_headers_sync	(EWebDAVSession *webdav,
+							 const gchar *uri,
+							 SoupMessageHeaders *in_headers,
+							 gchar **out_href,
+							 gchar **out_etag,
+							 SoupMessageHeaders **out_headers,
+							 GOutputStream *out_stream,
+							 GCancellable *cancellable,
+							 GError **error);
 gboolean	e_webdav_session_get_data_sync		(EWebDAVSession *webdav,
 							 const gchar *uri,
+							 gchar **out_href,
+							 gchar **out_etag,
+							 SoupMessageHeaders **out_headers,
+							 gchar **out_bytes,
+							 gsize *out_length,
+							 GCancellable *cancellable,
+							 GError **error);
+gboolean	e_webdav_session_get_data_with_headers_sync
+							(EWebDAVSession *webdav,
+							 const gchar *uri,
+							 SoupMessageHeaders *in_headers,
 							 gchar **out_href,
 							 gchar **out_etag,
 							 SoupMessageHeaders **out_headers,

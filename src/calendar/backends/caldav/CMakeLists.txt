@@ -26,6 +26,7 @@ target_compile_definitions(ecalbackendcaldav PRIVATE
 
 target_compile_options(ecalbackendcaldav PUBLIC
 	${CALENDAR_CFLAGS}
+	${JSON_GLIB_CFLAGS}
 )
 
 target_include_directories(ecalbackendcaldav PUBLIC
@@ -35,11 +36,13 @@ target_include_directories(ecalbackendcaldav PUBLIC
 	${CMAKE_BINARY_DIR}/src/calendar
 	${CMAKE_SOURCE_DIR}/src/calendar
 	${CALENDAR_INCLUDE_DIRS}
+	${JSON_GLIB_INCLUDE_DIRS}
 )
 
 target_link_libraries(ecalbackendcaldav
 	${DEPENDENCIES}
 	${CALENDAR_LDFLAGS}
+	${JSON_GLIB_LDFLAGS}
 )
 
 install(TARGETS ecalbackendcaldav

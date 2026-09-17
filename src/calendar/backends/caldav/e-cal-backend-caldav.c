@@ -9,6 +9,7 @@
 
 #include <string.h>
 #include <glib/gi18n-lib.h>
+#include <json-glib/json-glib.h>
 
 #include <libedataserver/libedataserver.h>
 
@@ -45,6 +46,16 @@ struct _ECalBackendCalDAVPrivate {
 	gboolean calendar_schedule;
 	/* TRUE when 'calendar-auto-schedule' supported on the server */
 	gboolean calendar_auto_schedule;
+	/* TRUE when 'calendar-no-timezone' supported on the server */
+	gboolean calendar_no_timezone;
+	/* Protects tzdist_services, server_tzids, cached_tzid_etags */
+	GMutex tzdist_lock;
+	/* GPtrArray of TzdistService * pointing to RFC 7808 TZDIST services */
+	GPtrArray *tzdist_services;
+	/* Hash table of tzid -> etag known to the server's TZDIST service(s) */
+	GHashTable *server_tzids;
+	/* Hash table of tzid -> etag cached in ETimezoneCache from TZDIST */
+	GHashTable *cached_tzid_etags;
 	/* with 'calendar-schedule' supported, here's an outbox url
 	 * for queries of free/busy information */
 	gchar *schedule_outbox_url;
@@ -115,7 +126,37 @@ ecb_caldav_update_tweaks (ECalBackendCalDAV *cbdav)
 typedef struct _ColletionPropsData {
 	gchar **out_ctag;
 	gboolean *out_supports_sync_collection;
+	gchar **out_principal_url;
+	GPtrArray **out_timezone_service_urls;
 } ColletionPropsData;
+
+static void
+ecb_caldav_extract_hrefs (EWebDAVSession *webdav,
+			  xmlNodePtr parent_node,
+			  const GUri *request_uri,
+			  GPtrArray **out_urls)
+{
+	xmlNodePtr node;
+
+	if (!parent_node || !out_urls)
+		return;
+
+	if (!*out_urls)
+		*out_urls = g_ptr_array_new_with_free_func (g_free);
+
+	for (node = e_xml_find_child (parent_node, E_WEBDAV_NS_DAV, "href");
+	     node;
+	     node = e_xml_find_next_sibling (node, E_WEBDAV_NS_DAV, "href")) {
+		const xmlChar *href_text = e_xml_get_node_text (node);
+
+		if (href_text && *href_text) {
+			gchar *full_uri = e_webdav_session_ensure_full_uri (webdav, request_uri, (const gchar *) href_text);
+
+			if (full_uri)
+				g_ptr_array_add (*out_urls, full_uri);
+		}
+	}
+}
 
 static gboolean
 ecb_caldav_get_collection_props_cb (EWebDAVSession *webdav,
@@ -138,6 +179,26 @@ ecb_caldav_get_collection_props_cb (EWebDAVSession *webdav,
 		}
 
 		*data->out_supports_sync_collection = e_webdav_session_util_contains_supported_report (prop_node, E_WEBDAV_NS_DAV, "sync-collection");
+
+		if (data->out_principal_url && !*data->out_principal_url) {
+			xmlNodePtr node;
+
+			node = e_xml_find_in_hierarchy (prop_node, E_WEBDAV_NS_DAV, "current-user-principal", E_WEBDAV_NS_DAV, "href", NULL, NULL);
+			if (node) {
+				const xmlChar *href_text = e_xml_get_node_text (node);
+
+				if (href_text && *href_text)
+					*data->out_principal_url = e_webdav_session_ensure_full_uri (webdav, request_uri, (const gchar *) href_text);
+			}
+		}
+
+		if (data->out_timezone_service_urls) {
+			xmlNodePtr set_node;
+
+			set_node = e_xml_find_child (prop_node, E_WEBDAV_NS_CALDAV, "timezone-service-set");
+			if (set_node)
+				ecb_caldav_extract_hrefs (webdav, set_node, request_uri, data->out_timezone_service_urls);
+		}
 	}
 
 	return FALSE;
@@ -147,6 +208,8 @@ static gboolean
 ecb_caldav_get_collection_props_sync (EWebDAVSession *webdav,
 				      gchar **out_ctag,
 				      gboolean *out_supports_sync_collection,
+				      gchar **out_principal_url,
+				      GPtrArray **out_timezone_service_urls,
 				      GCancellable *cancellable,
 				      GError **error)
 {
@@ -160,6 +223,10 @@ ecb_caldav_get_collection_props_sync (EWebDAVSession *webdav,
 
 	*out_ctag = NULL;
 	*out_supports_sync_collection = FALSE;
+	if (out_principal_url)
+		*out_principal_url = NULL;
+	if (out_timezone_service_urls)
+		*out_timezone_service_urls = NULL;
 
 	xml = e_xml_document_new (E_WEBDAV_NS_DAV, "propfind");
 	g_return_val_if_fail (xml != NULL, FALSE);
@@ -167,14 +234,22 @@ ecb_caldav_get_collection_props_sync (EWebDAVSession *webdav,
 	e_xml_document_add_namespaces (xml,
 		"CS", E_WEBDAV_NS_CALENDARSERVER,
 		NULL);
+	if (out_timezone_service_urls)
+		e_xml_document_add_namespaces (xml, "C", E_WEBDAV_NS_CALDAV, NULL);
 
 	e_xml_document_start_element (xml, NULL, "prop");
 	e_xml_document_add_empty_element (xml, E_WEBDAV_NS_CALENDARSERVER, "getctag");
 	e_xml_document_add_empty_element (xml, E_WEBDAV_NS_DAV, "supported-report-set");
+	if (out_principal_url)
+		e_xml_document_add_empty_element (xml, E_WEBDAV_NS_DAV, "current-user-principal");
+	if (out_timezone_service_urls)
+		e_xml_document_add_empty_element (xml, E_WEBDAV_NS_CALDAV, "timezone-service-set");
 	e_xml_document_end_element (xml); /* prop */
 
 	data.out_ctag = out_ctag;
 	data.out_supports_sync_collection = out_supports_sync_collection;
+	data.out_principal_url = out_principal_url;
+	data.out_timezone_service_urls = out_timezone_service_urls;
 
 	success = e_webdav_session_propfind_sync (webdav, NULL, E_WEBDAV_DEPTH_THIS, xml,
 		ecb_caldav_get_collection_props_cb, &data, cancellable, error);
@@ -182,6 +257,368 @@ ecb_caldav_get_collection_props_sync (EWebDAVSession *webdav,
 	g_object_unref (xml);
 
 	return success;
+}
+
+typedef struct _HomePropData {
+	const gchar *prop_name;
+	GPtrArray **out_urls;
+} HomePropData;
+
+static gboolean
+ecb_caldav_extract_caldav_hrefs_cb (EWebDAVSession *webdav,
+				    xmlNodePtr prop_node,
+				    const GUri *request_uri,
+				    const gchar *href,
+				    guint status_code,
+				    gpointer user_data)
+{
+	HomePropData *data = user_data;
+
+	if (status_code == SOUP_STATUS_OK) {
+		xmlNodePtr set_node;
+
+		set_node = e_xml_find_child (prop_node, E_WEBDAV_NS_CALDAV, data->prop_name);
+		if (set_node)
+			ecb_caldav_extract_hrefs (webdav, set_node, request_uri, data->out_urls);
+	}
+
+	return FALSE;
+}
+
+static void
+ecb_caldav_discover_timezone_services_sync (EWebDAVSession *webdav,
+					    const gchar *principal_url,
+					    GPtrArray **inout_timezone_service_urls,
+					    GCancellable *cancellable)
+{
+	EXmlDocument *xml;
+	GPtrArray *home_urls = NULL;
+	HomePropData data;
+	guint ii;
+
+	if (!principal_url || !*principal_url || !inout_timezone_service_urls)
+		return;
+
+	/* Step 1: Discover calendar-home-set on the principal */
+	xml = e_xml_document_new (E_WEBDAV_NS_DAV, "propfind");
+	g_return_if_fail (xml != NULL);
+
+	e_xml_document_add_namespaces (xml, "C", E_WEBDAV_NS_CALDAV, NULL);
+	e_xml_document_start_element (xml, NULL, "prop");
+	e_xml_document_add_empty_element (xml, E_WEBDAV_NS_CALDAV, "calendar-home-set");
+	e_xml_document_end_element (xml);
+
+	data.prop_name = "calendar-home-set";
+	data.out_urls = &home_urls;
+
+	e_webdav_session_propfind_sync (webdav, principal_url, E_WEBDAV_DEPTH_THIS, xml,
+		ecb_caldav_extract_caldav_hrefs_cb, &data, cancellable, NULL);
+	g_object_unref (xml);
+
+	if (!home_urls || home_urls->len == 0) {
+		g_clear_pointer (&home_urls, g_ptr_array_unref);
+		return;
+	}
+
+	/* Step 2: Query CALDAV:timezone-service-set on each calendar home collection (RFC 7809 Section 3.1.2) */
+	xml = e_xml_document_new (E_WEBDAV_NS_DAV, "propfind");
+	g_return_if_fail (xml != NULL);
+
+	e_xml_document_add_namespaces (xml, "C", E_WEBDAV_NS_CALDAV, NULL);
+	e_xml_document_start_element (xml, NULL, "prop");
+	e_xml_document_add_empty_element (xml, E_WEBDAV_NS_CALDAV, "timezone-service-set");
+	e_xml_document_end_element (xml);
+
+	data.prop_name = "timezone-service-set";
+	data.out_urls = inout_timezone_service_urls;
+
+	for (ii = 0; ii < home_urls->len; ii++) {
+		const gchar *home_url = g_ptr_array_index (home_urls, ii);
+
+		e_webdav_session_propfind_sync (webdav, home_url, E_WEBDAV_DEPTH_THIS, xml,
+			ecb_caldav_extract_caldav_hrefs_cb, &data, cancellable, NULL);
+
+		if (*inout_timezone_service_urls && (*inout_timezone_service_urls)->len > 0)
+			break;
+	}
+
+	g_object_unref (xml);
+	g_ptr_array_unref (home_urls);
+}
+
+typedef struct _TzdistService {
+	gchar *base_url;
+	gchar *list_url;
+	gchar *get_template;
+	gchar *synctoken;
+} TzdistService;
+
+static void
+tzdist_service_free (gpointer ptr)
+{
+	TzdistService *svc = ptr;
+
+	if (!svc)
+		return;
+
+	g_free (svc->base_url);
+	g_free (svc->list_url);
+	g_free (svc->get_template);
+	g_free (svc->synctoken);
+	g_free (svc);
+}
+
+static gchar *
+ecb_caldav_tzdist_build_url (const gchar *base_url,
+			     const gchar *suffix)
+{
+	if (g_str_has_suffix (base_url, "/"))
+		return g_strdup_printf ("%s%s", base_url, suffix);
+	else
+		return g_strdup_printf ("%s/%s", base_url, suffix);
+}
+
+static gchar *
+ecb_caldav_tzdist_resolve_template (EWebDAVSession *webdav,
+				    const gchar *base_url,
+				    const gchar *uri_template)
+{
+	GUri *base_uri;
+	gchar *clean_template;
+	gchar *query_part;
+	gchar *result = NULL;
+
+	if (!base_url || !uri_template || !*uri_template)
+		return NULL;
+
+	clean_template = g_strdup (uri_template);
+	/* Strip optional query parameters like {?changedsince} or {?start,end} */
+	query_part = strstr (clean_template, "{?");
+	if (query_part)
+		*query_part = '\0';
+
+	if (g_str_has_prefix (clean_template, "http://") || g_str_has_prefix (clean_template, "https://")) {
+		result = clean_template;
+		clean_template = NULL;
+	} else {
+		base_uri = g_uri_parse (base_url, SOUP_HTTP_URI_FLAGS | G_URI_FLAGS_PARSE_RELAXED, NULL);
+		if (base_uri) {
+			const gchar *base_path = g_uri_get_path (base_uri);
+
+			if (clean_template[0] == '/' && base_path && *base_path && g_strcmp0 (base_path, "/") != 0 &&
+			    !g_str_has_prefix (clean_template, base_path)) {
+				/* Some servers (e.g. Cyrus) return uri-templates relative to the service prefix */
+				result = ecb_caldav_tzdist_build_url (base_url, clean_template + 1);
+			} else {
+				result = e_webdav_session_ensure_full_uri (webdav, base_uri, clean_template);
+			}
+			g_uri_unref (base_uri);
+		}
+	}
+
+	g_free (clean_template);
+
+	return result;
+}
+
+static void
+ecb_caldav_tzdist_fetch_capabilities_sync (EWebDAVSession *webdav,
+					   TzdistService *svc,
+					   GCancellable *cancellable)
+{
+	SoupMessage *message;
+	SoupMessageHeaders *headers;
+	GByteArray *bytes;
+	gchar *cap_url;
+
+	cap_url = ecb_caldav_tzdist_build_url (svc->base_url, "capabilities");
+	message = e_soup_session_new_message (E_SOUP_SESSION (webdav), SOUP_METHOD_GET, cap_url, NULL);
+	g_free (cap_url);
+
+	if (!message)
+		return;
+
+	headers = soup_message_get_request_headers (message);
+	soup_message_headers_replace (headers, "Accept", "application/json");
+
+	bytes = e_soup_session_send_message_simple_sync (E_SOUP_SESSION (webdav), message, cancellable, NULL);
+	if (bytes && soup_message_get_status (message) == SOUP_STATUS_OK) {
+		JsonParser *parser = json_parser_new ();
+
+		if (json_parser_load_from_data (parser, (const gchar *) bytes->data, bytes->len, NULL)) {
+			JsonNode *root = json_parser_get_root (parser);
+
+			if (root && JSON_NODE_HOLDS_OBJECT (root)) {
+				JsonObject *obj = json_node_get_object (root);
+
+				if (json_object_has_member (obj, "actions")) {
+					JsonArray *actions = json_object_get_array_member (obj, "actions");
+					guint ii, len = actions ? json_array_get_length (actions) : 0;
+
+					for (ii = 0; ii < len && (!svc->list_url || !svc->get_template) && !g_cancellable_is_cancelled (cancellable); ii++) {
+						JsonObject *action = json_array_get_object_element (actions, ii);
+						const gchar *name, *tmpl;
+
+						if (!action)
+							continue;
+
+						name = json_object_get_string_member_with_default (action, "name", NULL);
+						tmpl = json_object_get_string_member_with_default (action, "uri-template", NULL);
+
+						if (g_strcmp0 (name, "list") == 0 && tmpl && !svc->list_url)
+							svc->list_url = ecb_caldav_tzdist_resolve_template (webdav, svc->base_url, tmpl);
+						else if (g_strcmp0 (name, "get") == 0 && tmpl && !svc->get_template)
+							svc->get_template = ecb_caldav_tzdist_resolve_template (webdav, svc->base_url, tmpl);
+					}
+				}
+			}
+		}
+
+		g_object_unref (parser);
+	}
+
+	if (bytes)
+		g_byte_array_free (bytes, TRUE);
+	g_object_unref (message);
+}
+
+static void
+ecb_caldav_tzdist_fetch_list_sync (EWebDAVSession *webdav,
+				   TzdistService *svc,
+				   GHashTable *server_tzids,
+				   GCancellable *cancellable)
+{
+	SoupMessage *message;
+	SoupMessageHeaders *headers;
+	GByteArray *bytes;
+
+	if (!svc->list_url)
+		return;
+
+	message = e_soup_session_new_message (E_SOUP_SESSION (webdav), SOUP_METHOD_GET, svc->list_url, NULL);
+	if (!message)
+		return;
+
+	headers = soup_message_get_request_headers (message);
+	soup_message_headers_replace (headers, "Accept", "application/json");
+
+	bytes = e_soup_session_send_message_simple_sync (E_SOUP_SESSION (webdav), message, cancellable, NULL);
+	if (bytes && soup_message_get_status (message) == SOUP_STATUS_OK) {
+		JsonParser *parser = json_parser_new ();
+
+		if (json_parser_load_from_data (parser, (const gchar *) bytes->data, bytes->len, NULL)) {
+			JsonNode *root = json_parser_get_root (parser);
+
+			if (root && JSON_NODE_HOLDS_OBJECT (root)) {
+				JsonObject *obj = json_node_get_object (root);
+				const gchar *synctoken;
+
+				synctoken = json_object_get_string_member_with_default (obj, "synctoken", NULL);
+				if (synctoken && *synctoken) {
+					g_free (svc->synctoken);
+					svc->synctoken = g_strdup (synctoken);
+				}
+
+				if (json_object_has_member (obj, "timezones")) {
+					JsonArray *timezones = json_object_get_array_member (obj, "timezones");
+					guint ii, len = timezones ? json_array_get_length (timezones) : 0;
+
+					for (ii = 0; ii < len && !g_cancellable_is_cancelled (cancellable); ii++) {
+						JsonObject *tz_obj = json_array_get_object_element (timezones, ii);
+						const gchar *tzid, *etag;
+
+						if (!tz_obj)
+							continue;
+
+						tzid = json_object_get_string_member_with_default (tz_obj, "tzid", NULL);
+						if (!tzid || !*tzid)
+							continue;
+
+						etag = json_object_get_string_member_with_default (tz_obj, "etag", "");
+						g_hash_table_replace (server_tzids, g_strdup (tzid), g_strdup (etag ? etag : ""));
+
+						if (json_object_has_member (tz_obj, "aliases")) {
+							JsonArray *aliases = json_object_get_array_member (tz_obj, "aliases");
+							guint jj, alen = aliases ? json_array_get_length (aliases) : 0;
+
+							for (jj = 0; jj < alen; jj++) {
+								const gchar *alias = json_array_get_string_element (aliases, jj);
+
+								if (alias && *alias)
+									g_hash_table_replace (server_tzids, g_strdup (alias), g_strdup (etag ? etag : ""));
+							}
+						}
+					}
+				}
+			}
+		}
+
+		g_object_unref (parser);
+	}
+
+	if (bytes)
+		g_byte_array_free (bytes, TRUE);
+	g_object_unref (message);
+}
+
+static void
+ecb_caldav_sync_tzdist_services_sync (ECalBackendCalDAV *cbdav,
+				      EWebDAVSession *webdav,
+				      GPtrArray *timezone_service_urls,
+				      GCancellable *cancellable)
+{
+	GPtrArray *services;
+	GHashTable *server_tzids;
+	guint ii;
+
+	if (!timezone_service_urls || timezone_service_urls->len == 0)
+		return;
+
+	services = g_ptr_array_new_with_free_func (tzdist_service_free);
+	server_tzids = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_free);
+
+	for (ii = 0; ii < timezone_service_urls->len; ii++) {
+		const gchar *base_url = g_ptr_array_index (timezone_service_urls, ii);
+		TzdistService *svc;
+
+		if (!base_url || !*base_url)
+			continue;
+
+		svc = g_new0 (TzdistService, 1);
+		svc->base_url = g_strdup (base_url);
+
+		ecb_caldav_tzdist_fetch_capabilities_sync (webdav, svc, cancellable);
+
+		if (!svc->list_url)
+			svc->list_url = ecb_caldav_tzdist_build_url (svc->base_url, "zones");
+		if (!svc->get_template)
+			svc->get_template = ecb_caldav_tzdist_build_url (svc->base_url, "zones{/tzid}");
+
+		ecb_caldav_tzdist_fetch_list_sync (webdav, svc, server_tzids, cancellable);
+
+		g_ptr_array_add (services, svc);
+	}
+
+	g_mutex_lock (&cbdav->priv->tzdist_lock);
+	g_clear_pointer (&cbdav->priv->tzdist_services, g_ptr_array_unref);
+	cbdav->priv->tzdist_services = services;
+	g_clear_pointer (&cbdav->priv->server_tzids, g_hash_table_destroy);
+	cbdav->priv->server_tzids = server_tzids;
+	g_mutex_unlock (&cbdav->priv->tzdist_lock);
+}
+
+static SoupMessageHeaders *
+ecb_caldav_new_timezone_headers (ECalBackendCalDAV *cbdav)
+{
+	SoupMessageHeaders *headers;
+
+	if (!cbdav->priv->calendar_no_timezone)
+		return NULL;
+
+	headers = soup_message_headers_new (SOUP_MESSAGE_HEADERS_REQUEST);
+	soup_message_headers_replace (headers, E_WEBDAV_HEADER_CALDAV_TIMEZONES, "F");
+
+	return headers;
 }
 
 static gboolean
@@ -319,6 +756,8 @@ ecb_caldav_connect_sync (ECalMetaBackend *meta_backend,
 		calendar_access = capabilities && g_hash_table_contains (capabilities, E_WEBDAV_CAPABILITY_CALENDAR_ACCESS);
 
 		if (calendar_access) {
+			cbdav->priv->calendar_no_timezone = capabilities && g_hash_table_contains (capabilities, E_WEBDAV_CAPABILITY_CALENDAR_NO_TIMEZONE);
+
 			if ((!calendar_schedule) != (!cbdav->priv->calendar_schedule) ||
 			    (!calendar_auto_schedule) != (!cbdav->priv->calendar_auto_schedule)) {
 				ECalBackend *cal_backend = E_CAL_BACKEND (cbdav);
@@ -356,6 +795,8 @@ ecb_caldav_connect_sync (ECalMetaBackend *meta_backend,
 
 	if (success) {
 		gchar *ctag = NULL;
+		gchar *principal_url = NULL;
+		GPtrArray *timezone_service_urls = NULL;
 
 		/* Some servers, notably Google, allow OPTIONS when not
 		   authorized (aka without credentials), thus try something
@@ -363,12 +804,23 @@ ecb_caldav_connect_sync (ECalMetaBackend *meta_backend,
 
 		   The 'getctag' extension is not required, thus check
 		   for unauthorized error only. */
-		if (!ecb_caldav_get_collection_props_sync (webdav, &ctag, &cbdav->priv->supports_sync_collection, cancellable, &local_error) &&
+		if (!ecb_caldav_get_collection_props_sync (webdav, &ctag, &cbdav->priv->supports_sync_collection,
+		    cbdav->priv->calendar_no_timezone ? &principal_url : NULL,
+		    cbdav->priv->calendar_no_timezone ? &timezone_service_urls : NULL,
+		    cancellable, &local_error) &&
 		    g_error_matches (local_error, E_SOUP_SESSION_ERROR, SOUP_STATUS_UNAUTHORIZED)) {
 			success = FALSE;
 		} else {
 			g_clear_error (&local_error);
+
+			if (cbdav->priv->calendar_no_timezone && (!timezone_service_urls || timezone_service_urls->len == 0) && principal_url)
+				ecb_caldav_discover_timezone_services_sync (webdav, principal_url, &timezone_service_urls, cancellable);
+
+			if (cbdav->priv->calendar_no_timezone && timezone_service_urls && timezone_service_urls->len > 0)
+				ecb_caldav_sync_tzdist_services_sync (cbdav, webdav, timezone_service_urls, cancellable);
 		}
+		g_clear_pointer (&timezone_service_urls, g_ptr_array_unref);
+		g_free (principal_url);
 		g_free (ctag);
 	}
 
@@ -506,7 +958,286 @@ ecb_caldav_update_nfo_with_vcalendar (ICalComponentKind backend_kind,
 	return TRUE;
 }
 
+static gchar *
+ecb_caldav_tzdist_expand_dup_url (const gchar *get_template,
+				  const gchar *escaped_tzid)
+{
+	const gchar *placeholder;
+
+	if (!get_template || !*get_template || !escaped_tzid || !*escaped_tzid)
+		return NULL;
+
+	placeholder = strstr (get_template, "{/tzid}");
+	if (placeholder) {
+		gchar *prefix = g_strndup (get_template, placeholder - get_template);
+		gchar *res = g_strdup_printf ("%s/%s%s", prefix, escaped_tzid, placeholder + strlen ("{/tzid}"));
+		g_free (prefix);
+		return res;
+	}
+
+	placeholder = strstr (get_template, "{tzid}");
+	if (placeholder) {
+		gchar *prefix = g_strndup (get_template, placeholder - get_template);
+		gchar *res = g_strdup_printf ("%s%s%s", prefix, escaped_tzid, placeholder + strlen ("{tzid}"));
+		g_free (prefix);
+		return res;
+	}
+
+	return ecb_caldav_tzdist_build_url (get_template, escaped_tzid);
+}
+
+static gboolean
+ecb_caldav_fetch_timezone_from_tzdist_sync (ECalBackendCalDAV *cbdav,
+					    const gchar *tzid,
+					    GCancellable *cancellable,
+					    GError **error)
+{
+	EWebDAVSession *webdav;
+	GPtrArray *templates = NULL;
+	gchar *escaped_tzid;
+	guint ii;
+	gboolean success = FALSE;
+
+	if (!tzid || !*tzid)
+		return FALSE;
+
+	g_mutex_lock (&cbdav->priv->tzdist_lock);
+	if (cbdav->priv->tzdist_services && cbdav->priv->tzdist_services->len > 0) {
+		templates = g_ptr_array_new_full (cbdav->priv->tzdist_services->len, g_free);
+		for (ii = 0; ii < cbdav->priv->tzdist_services->len; ii++) {
+			TzdistService *svc = g_ptr_array_index (cbdav->priv->tzdist_services, ii);
+
+			if (svc && svc->get_template)
+				g_ptr_array_add (templates, g_strdup (svc->get_template));
+		}
+	}
+	g_mutex_unlock (&cbdav->priv->tzdist_lock);
+
+	if (!templates || templates->len == 0) {
+		g_clear_pointer (&templates, g_ptr_array_unref);
+		return FALSE;
+	}
+
+	webdav = ecb_caldav_ref_session (cbdav);
+	if (!webdav) {
+		g_ptr_array_unref (templates);
+		return FALSE;
+	}
+
+	escaped_tzid = g_uri_escape_string (tzid, NULL, FALSE);
+
+	for (ii = 0; ii < templates->len && !success && !g_cancellable_is_cancelled (cancellable); ii++) {
+		const gchar *get_template = g_ptr_array_index (templates, ii);
+		gchar *url;
+		SoupMessage *message;
+		SoupMessageHeaders *headers;
+		GByteArray *bytes;
+		GError *local_error = NULL;
+
+		url = ecb_caldav_tzdist_expand_dup_url (get_template, escaped_tzid);
+		if (!url)
+			continue;
+
+		message = e_soup_session_new_message (E_SOUP_SESSION (webdav), SOUP_METHOD_GET, url, &local_error);
+		if (!message) {
+			g_clear_error (&local_error);
+			g_free (url);
+			continue;
+		}
+
+		headers = soup_message_get_request_headers (message);
+		soup_message_headers_replace (headers, "Accept", "text/calendar");
+
+		bytes = e_soup_session_send_message_simple_sync (E_SOUP_SESSION (webdav), message, cancellable, &local_error);
+		if (bytes && soup_message_get_status (message) == SOUP_STATUS_OK) {
+			const gchar *etag;
+			ICalComponent *vcal;
+
+			etag = soup_message_headers_get_one (soup_message_get_response_headers (message), "ETag");
+
+			g_byte_array_append (bytes, (const guint8 *) "", 1);
+			vcal = i_cal_component_new_from_string ((const gchar *) bytes->data);
+
+			if (vcal) {
+				ICalComponent *vtz = NULL;
+
+				if (i_cal_component_isa (vcal) == I_CAL_VTIMEZONE_COMPONENT)
+					vtz = g_object_ref (vcal);
+				else
+					vtz = i_cal_component_get_first_component (vcal, I_CAL_VTIMEZONE_COMPONENT);
+
+				if (vtz) {
+					ICalTimezone *zone;
+					ICalComponent *clone;
+
+					zone = i_cal_timezone_new ();
+					clone = i_cal_component_clone (vtz);
+					if (i_cal_timezone_set_component (zone, clone)) {
+						e_timezone_cache_add_timezone (E_TIMEZONE_CACHE (cbdav), zone);
+
+						g_mutex_lock (&cbdav->priv->tzdist_lock);
+						if (!cbdav->priv->cached_tzid_etags)
+							cbdav->priv->cached_tzid_etags = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_free);
+						if (etag && *etag)
+							g_hash_table_replace (cbdav->priv->cached_tzid_etags, g_strdup (tzid), e_webdav_session_util_maybe_dequote (g_strdup (etag)));
+						else if (cbdav->priv->server_tzids && g_hash_table_contains (cbdav->priv->server_tzids, tzid))
+							g_hash_table_replace (cbdav->priv->cached_tzid_etags, g_strdup (tzid), g_strdup (g_hash_table_lookup (cbdav->priv->server_tzids, tzid)));
+						g_mutex_unlock (&cbdav->priv->tzdist_lock);
+
+						success = TRUE;
+					}
+					g_object_unref (clone);
+					g_object_unref (zone);
+					g_object_unref (vtz);
+				}
+				g_object_unref (vcal);
+			}
+		}
+
+		if (bytes)
+			g_byte_array_free (bytes, TRUE);
+		g_object_unref (message);
+		g_free (url);
+		g_clear_error (&local_error);
+	}
+
+	g_free (escaped_tzid);
+	g_ptr_array_unref (templates);
+	g_object_unref (webdav);
+
+	return success;
+}
+
+typedef struct _ResolveTzidsData {
+	ECalBackendCalDAV *cbdav;
+	ICalComponent *vcalendar;
+	GCancellable *cancellable;
+	GHashTable *checked_tzids;
+} ResolveTzidsData;
+
+static void
+ecb_caldav_resolve_tzid_param_cb (ICalParameter *param,
+				  gpointer user_data)
+{
+	ResolveTzidsData *rtd = user_data;
+	const gchar *tzid;
+	ICalTimezone *zone;
+	gboolean needs_refresh = FALSE;
+
+	tzid = i_cal_parameter_get_tzid (param);
+	if (!tzid || !*tzid)
+		return;
+
+	if (g_ascii_strcasecmp (tzid, "UTC") == 0)
+		return;
+
+	if (g_hash_table_contains (rtd->checked_tzids, tzid))
+		return;
+
+	g_hash_table_add (rtd->checked_tzids, g_strdup (tzid));
+
+	/* Check if the vcalendar already contains a VTIMEZONE for this tzid */
+	zone = i_cal_component_get_timezone (rtd->vcalendar, tzid);
+	if (zone) {
+		g_object_unref (zone);
+		return;
+	}
+
+	/* Check if ETimezoneCache already has it, and whether its TZDIST ETag changed */
+	zone = e_timezone_cache_get_timezone (E_TIMEZONE_CACHE (rtd->cbdav), tzid);
+	if (zone) {
+		g_mutex_lock (&rtd->cbdav->priv->tzdist_lock);
+		if (rtd->cbdav->priv->server_tzids && rtd->cbdav->priv->cached_tzid_etags) {
+			const gchar *server_etag = g_hash_table_lookup (rtd->cbdav->priv->server_tzids, tzid);
+			const gchar *cached_etag = g_hash_table_lookup (rtd->cbdav->priv->cached_tzid_etags, tzid);
+
+			if (server_etag && *server_etag && cached_etag && g_strcmp0 (server_etag, cached_etag) != 0)
+				needs_refresh = TRUE;
+		}
+		g_mutex_unlock (&rtd->cbdav->priv->tzdist_lock);
+
+		if (!needs_refresh)
+			return;
+	}
+
+	/* The server's TZDIST definition is authoritative: fetch from TZDIST first */
+	ecb_caldav_fetch_timezone_from_tzdist_sync (rtd->cbdav, tzid, rtd->cancellable, NULL);
+}
+
+static void
+ecb_caldav_resolve_missing_timezones_sync (ECalBackendCalDAV *cbdav,
+					   ICalComponent *vcalendar,
+					   GCancellable *cancellable)
+{
+	ResolveTzidsData rtd;
+
+	if (!cbdav->priv->calendar_no_timezone || !vcalendar)
+		return;
+
+	g_mutex_lock (&cbdav->priv->tzdist_lock);
+	if (!cbdav->priv->tzdist_services || cbdav->priv->tzdist_services->len == 0) {
+		g_mutex_unlock (&cbdav->priv->tzdist_lock);
+		return;
+	}
+	g_mutex_unlock (&cbdav->priv->tzdist_lock);
+
+	rtd.cbdav = cbdav;
+	rtd.vcalendar = vcalendar;
+	rtd.cancellable = cancellable;
+	rtd.checked_tzids = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
+
+	i_cal_component_foreach_tzid (vcalendar, ecb_caldav_resolve_tzid_param_cb, &rtd);
+
+	g_hash_table_destroy (rtd.checked_tzids);
+}
+
+static void
+ecb_caldav_remove_server_known_vtimezones (ECalBackendCalDAV *cbdav,
+					   ICalComponent *vcalendar)
+{
+	ICalComponent *subcomp;
+	GPtrArray *remove_list = NULL;
+	guint ii;
+
+	g_return_if_fail (I_CAL_IS_COMPONENT (vcalendar));
+
+	g_mutex_lock (&cbdav->priv->tzdist_lock);
+	if (!cbdav->priv->server_tzids || g_hash_table_size (cbdav->priv->server_tzids) == 0) {
+		g_mutex_unlock (&cbdav->priv->tzdist_lock);
+		return;
+	}
+
+	for (subcomp = i_cal_component_get_first_component (vcalendar, I_CAL_VTIMEZONE_COMPONENT);
+	     subcomp;
+	     g_object_unref (subcomp), subcomp = i_cal_component_get_next_component (vcalendar, I_CAL_VTIMEZONE_COMPONENT)) {
+		ICalProperty *prop;
+
+		prop = i_cal_component_get_first_property (subcomp, I_CAL_TZID_PROPERTY);
+		if (prop) {
+			const gchar *tzid = i_cal_property_get_tzid (prop);
+
+			if (tzid && *tzid && g_hash_table_contains (cbdav->priv->server_tzids, tzid)) {
+				if (!remove_list)
+					remove_list = g_ptr_array_new_with_free_func (g_object_unref);
+				g_ptr_array_add (remove_list, g_object_ref (subcomp));
+			}
+
+			g_object_unref (prop);
+		}
+	}
+	g_mutex_unlock (&cbdav->priv->tzdist_lock);
+
+	if (remove_list) {
+		for (ii = 0; ii < remove_list->len; ii++) {
+			i_cal_component_remove_component (vcalendar, g_ptr_array_index (remove_list, ii));
+		}
+		g_ptr_array_unref (remove_list);
+	}
+}
+
 typedef struct _MultigetData {
+	ECalBackendCalDAV *cbdav;
+	GCancellable *cancellable;
 	ICalComponentKind backend_kind;
 	GSList *from_link;
 	GSList **out_removed_objects;
@@ -544,6 +1275,9 @@ ecb_caldav_multiget_response_cb (EWebDAVSession *webdav,
 			vcalendar = i_cal_component_new_from_string ((const gchar *) calendar_data);
 			if (vcalendar) {
 				const gchar *uid;
+
+				if (md->cbdav)
+					ecb_caldav_resolve_missing_timezones_sync (md->cbdav, vcalendar, md->cancellable);
 
 				uid = ecb_caldav_get_vcalendar_uid (vcalendar);
 				if (uid) {
@@ -672,11 +1406,14 @@ ecb_caldav_multiget_from_sets_sync (ECalBackendCalDAV *cbdav,
 	gint left_to_go = E_CALDAV_MAX_MULTIGET_AMOUNT;
 	guint consecutive_bad_request_count = 0;
 	GSList *link;
+	SoupMessageHeaders *tz_headers;
 	gboolean success = TRUE;
 
 	g_return_val_if_fail (in_link != NULL, FALSE);
 	g_return_val_if_fail (*in_link != NULL, FALSE);
 	g_return_val_if_fail (set2 != NULL, FALSE);
+
+	tz_headers = ecb_caldav_new_timezone_headers (cbdav);
 
 	xml = e_xml_document_new (E_WEBDAV_NS_CALDAV, "calendar-multiget");
 	g_return_val_if_fail (xml != NULL, FALSE);
@@ -753,7 +1490,7 @@ ecb_caldav_multiget_from_sets_sync (ECalBackendCalDAV *cbdav,
 				}
 
 				if (new_uri) {
-					success = e_webdav_session_get_data_sync (webdav, new_uri, NULL, &etag, NULL, &calendar_data, NULL, cancellable, NULL);
+					success = e_webdav_session_get_data_with_headers_sync (webdav, new_uri, tz_headers, NULL, &etag, NULL, &calendar_data, NULL, cancellable, NULL);
 
 					if (success) {
 						/* Remember the corrected URI */
@@ -769,7 +1506,7 @@ ecb_caldav_multiget_from_sets_sync (ECalBackendCalDAV *cbdav,
 			if (!success) {
 				GError *local_error = NULL;
 
-				success = e_webdav_session_get_data_sync (webdav, nfo->extra, NULL, &etag, NULL, &calendar_data, NULL, cancellable, &local_error);
+				success = e_webdav_session_get_data_with_headers_sync (webdav, nfo->extra, tz_headers, NULL, &etag, NULL, &calendar_data, NULL, cancellable, &local_error);
 
 				if (!success && g_error_matches (local_error, E_SOUP_SESSION_ERROR, SOUP_STATUS_NOT_FOUND)) {
 					if (out_removed_objects)
@@ -803,6 +1540,7 @@ ecb_caldav_multiget_from_sets_sync (ECalBackendCalDAV *cbdav,
 
 				vcalendar = i_cal_component_new_from_string (calendar_data);
 				if (vcalendar) {
+					ecb_caldav_resolve_missing_timezones_sync (cbdav, vcalendar, cancellable);
 					if (!ecb_caldav_update_nfo_with_vcalendar (backend_kind, nfo, vcalendar, etag)) {
 						e_cal_meta_backend_info_free (nfo);
 						nfo_link->data = NULL;
@@ -850,14 +1588,17 @@ ecb_caldav_multiget_from_sets_sync (ECalBackendCalDAV *cbdav,
 	    !cbdav->priv->is_icloud && success) {
 		MultigetData md;
 
+		md.cbdav = cbdav;
+		md.cancellable = cancellable;
 		md.backend_kind = backend_kind;
 		md.from_link = *in_link;
 		md.out_removed_objects = out_removed_objects;
 
-		success = e_webdav_session_report_sync (webdav, NULL, NULL, xml,
+		success = e_webdav_session_report_with_headers_sync (webdav, NULL, NULL, xml, tz_headers,
 			ecb_caldav_multiget_response_cb, &md, NULL, NULL, cancellable, error);
 	}
 
+	g_clear_pointer (&tz_headers, soup_message_headers_unref);
 	g_object_unref (xml);
 
 	*in_link = link;
@@ -1427,6 +2168,7 @@ ecb_caldav_list_existing_sync (ECalMetaBackend *meta_backend,
 {
 	ECalBackendCalDAV *cbdav;
 	EWebDAVSession *webdav;
+	SoupMessageHeaders *tz_headers;
 	ICalComponentKind kind;
 	EXmlDocument *xml;
 	ESource *source;
@@ -1498,9 +2240,12 @@ ecb_caldav_list_existing_sync (ECalMetaBackend *meta_backend,
 	e_xml_document_end_element (xml); /* filter */
 
 	webdav = ecb_caldav_ref_session (cbdav);
+	tz_headers = ecb_caldav_new_timezone_headers (cbdav);
 
-	success = e_webdav_session_report_sync (webdav, NULL, E_WEBDAV_DEPTH_THIS, xml,
+	success = e_webdav_session_report_with_headers_sync (webdav, NULL, E_WEBDAV_DEPTH_THIS, xml, tz_headers,
 		ecb_caldav_extract_existing_cb, out_existing_objects, NULL, NULL, cancellable, &local_error);
+
+	g_clear_pointer (&tz_headers, soup_message_headers_unref);
 
 	g_object_unref (xml);
 
@@ -1683,9 +2428,13 @@ ecb_caldav_load_component_sync (ECalMetaBackend *meta_backend,
 	webdav = ecb_caldav_ref_session (cbdav);
 
 	if (extra && *extra) {
+		SoupMessageHeaders *tz_headers = ecb_caldav_new_timezone_headers (cbdav);
+
 		uri = g_strdup (extra);
 
-		success = e_webdav_session_get_data_sync (webdav, uri, &href, &etag, NULL, &bytes, &length, cancellable, &local_error);
+		success = e_webdav_session_get_data_with_headers_sync (webdav, uri, tz_headers, &href, &etag, NULL, &bytes, &length, cancellable, &local_error);
+
+		g_clear_pointer (&tz_headers, soup_message_headers_unref);
 
 		if (!success) {
 			g_free (uri);
@@ -1720,12 +2469,14 @@ ecb_caldav_load_component_sync (ECalMetaBackend *meta_backend,
 	}
 
 	if (!success) {
+		SoupMessageHeaders *tz_headers = ecb_caldav_new_timezone_headers (cbdav);
+
 		uri = ecb_caldav_uid_to_uri (cbdav, uid, ".ics");
 		g_return_val_if_fail (uri != NULL, FALSE);
 
 		g_clear_error (&local_error);
 
-		success = e_webdav_session_get_data_sync (webdav, uri, &href, &etag, NULL, &bytes, &length, cancellable, &local_error);
+		success = e_webdav_session_get_data_with_headers_sync (webdav, uri, tz_headers, &href, &etag, NULL, &bytes, &length, cancellable, &local_error);
 
 		/* Do not try twice with Google, it's either with ".ics" extension or not there.
 		   The worst, it counts to the Error requests quota limit. */
@@ -1737,9 +2488,11 @@ ecb_caldav_load_component_sync (ECalMetaBackend *meta_backend,
 			if (uri) {
 				g_clear_error (&local_error);
 
-				success = e_webdav_session_get_data_sync (webdav, uri, &href, &etag, NULL, &bytes, &length, cancellable, &local_error);
+				success = e_webdav_session_get_data_with_headers_sync (webdav, uri, tz_headers, &href, &etag, NULL, &bytes, &length, cancellable, &local_error);
 			}
 		}
+
+		g_clear_pointer (&tz_headers, soup_message_headers_unref);
 	}
 
 	if (success) {
@@ -1751,6 +2504,7 @@ ecb_caldav_load_component_sync (ECalMetaBackend *meta_backend,
 			icomp = i_cal_component_new_from_string (bytes);
 
 			if (icomp) {
+				ecb_caldav_resolve_missing_timezones_sync (cbdav, icomp, cancellable);
 				ecb_caldav_store_component_etag (icomp, etag);
 
 				*out_component = icomp;
@@ -1822,6 +2576,9 @@ ecb_caldav_save_component_sync (ECalMetaBackend *meta_backend,
 
 	vcalendar = e_cal_meta_backend_merge_instances (meta_backend, instances, TRUE);
 	g_return_val_if_fail (vcalendar != NULL, FALSE);
+
+	if (cbdav->priv->calendar_no_timezone)
+		ecb_caldav_remove_server_known_vtimezones (cbdav, vcalendar);
 
 	disable_scheduling = cbdav->priv->calendar_auto_schedule && (
 		(opflags & E_CAL_OPERATION_FLAG_DISABLE_ITIP_MESSAGE) != 0 ||
@@ -2377,6 +3134,7 @@ ecb_caldav_get_free_busy_from_schedule_outbox_sync (ECalBackendCalDAV *cbdav,
 	ESourceAuthentication *auth_extension;
 	ESource *source;
 	EWebDAVSession *webdav;
+	SoupMessageHeaders *tz_headers;
 	ICalTimezone *utc;
 	gchar *str;
 	GSList *link;
@@ -2475,10 +3233,16 @@ ecb_caldav_get_free_busy_from_schedule_outbox_sync (ECalBackendCalDAV *cbdav,
 	g_object_unref (comp);
 
 	webdav = ecb_caldav_ref_session (cbdav);
+	tz_headers = ecb_caldav_new_timezone_headers (cbdav);
 
-	if (e_webdav_session_post_sync (webdav, cbdav->priv->schedule_outbox_url, str, -1, E_WEBDAV_CONTENT_TYPE_CALENDAR,
-					NULL, NULL, NULL, &response, cancellable, &local_error) &&
-	    response) {
+	if (!e_webdav_session_post_sync (webdav, cbdav->priv->schedule_outbox_url, str, -1, E_WEBDAV_CONTENT_TYPE_CALENDAR,
+		tz_headers, NULL, NULL, &response, cancellable, &local_error)) {
+		g_clear_pointer (&response, g_byte_array_unref);
+	}
+
+	g_clear_pointer (&tz_headers, soup_message_headers_unref);
+
+	if (response) {
 		/* parse returned xml */
 		xmlDocPtr doc;
 		xmlNodePtr schedule_response = NULL;
@@ -2507,8 +3271,10 @@ ecb_caldav_get_free_busy_from_schedule_outbox_sync (ECalBackendCalDAV *cbdav,
 
 					icomp = i_cal_parser_parse_string ((const gchar *) calendar_data);
 
-					if (icomp)
+					if (icomp) {
+						ecb_caldav_resolve_missing_timezones_sync (cbdav, icomp, cancellable);
 						ecb_caldav_extract_objects (icomp, I_CAL_VFREEBUSY_COMPONENT, &objects, &local_error);
+					}
 
 					if (icomp && !local_error) {
 						for (link = objects; link; link = g_slist_next (link)) {
@@ -2554,6 +3320,7 @@ ecb_caldav_get_free_busy_from_principal_sync (ECalBackendCalDAV *cbdav,
 					      GError **error)
 {
 	EWebDAVSession *webdav;
+	SoupMessageHeaders *tz_headers;
 	EWebDAVResource *resource;
 	GSList *principals = NULL;
 	EXmlDocument *xml;
@@ -2598,7 +3365,11 @@ ecb_caldav_get_free_busy_from_principal_sync (ECalBackendCalDAV *cbdav,
 	e_xml_document_add_attribute_time_ical (xml, NULL, "end", end);
 	e_xml_document_end_element (xml); /* time-range */
 
-	success = e_webdav_session_report_sync (webdav, href, E_WEBDAV_DEPTH_INFINITY, xml, NULL, NULL, &content_type, &content, cancellable, error);
+	tz_headers = ecb_caldav_new_timezone_headers (cbdav);
+
+	success = e_webdav_session_report_with_headers_sync (webdav, href, E_WEBDAV_DEPTH_INFINITY, xml, tz_headers, NULL, NULL, &content_type, &content, cancellable, error);
+
+	g_clear_pointer (&tz_headers, soup_message_headers_unref);
 
 	g_clear_object (&webdav);
 	g_object_unref (xml);
@@ -2611,6 +3382,7 @@ ecb_caldav_get_free_busy_from_principal_sync (ECalBackendCalDAV *cbdav,
 		if (vcalendar) {
 			GSList *comps = NULL, *link;
 
+			ecb_caldav_resolve_missing_timezones_sync (cbdav, vcalendar, cancellable);
 			ecb_caldav_extract_objects (vcalendar, I_CAL_VFREEBUSY_COMPONENT, &comps, NULL);
 
 			for (link = comps; link; link = g_slist_next (link)) {
@@ -2932,6 +3704,10 @@ e_cal_backend_caldav_finalize (GObject *object)
 	ECalBackendCalDAV *cbdav = E_CAL_BACKEND_CALDAV (object);
 
 	g_clear_pointer (&cbdav->priv->schedule_outbox_url, g_free);
+	g_clear_pointer (&cbdav->priv->tzdist_services, g_ptr_array_unref);
+	g_clear_pointer (&cbdav->priv->server_tzids, g_hash_table_destroy);
+	g_clear_pointer (&cbdav->priv->cached_tzid_etags, g_hash_table_destroy);
+	g_mutex_clear (&cbdav->priv->tzdist_lock);
 	g_mutex_clear (&cbdav->priv->webdav_lock);
 
 	/* Chain up to parent's method. */
@@ -2944,6 +3720,7 @@ e_cal_backend_caldav_init (ECalBackendCalDAV *cbdav)
 	cbdav->priv = e_cal_backend_caldav_get_instance_private (cbdav);
 
 	g_mutex_init (&cbdav->priv->webdav_lock);
+	g_mutex_init (&cbdav->priv->tzdist_lock);
 }
 
 static void

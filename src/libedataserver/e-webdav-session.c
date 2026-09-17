@@ -679,6 +679,25 @@ e_webdav_session_get_last_dav_error_is_permission (EWebDAVSession *webdav)
 		strstr (webdav->priv->last_dav_error_code, "[need-privileges]");
 }
 
+static void
+e_webdav_session_copy_request_headers (SoupMessage *message,
+				       SoupMessageHeaders *headers)
+{
+	SoupMessageHeaders *request_headers;
+	SoupMessageHeadersIter iter;
+	const gchar *name, *value;
+
+	if (!headers)
+		return;
+
+	request_headers = soup_message_get_request_headers (message);
+
+	soup_message_headers_iter_init (&iter, headers);
+	while (soup_message_headers_iter_next (&iter, &name, &value)) {
+		soup_message_headers_replace (request_headers, name, value);
+	}
+}
+
 /**
  * e_webdav_session_new_message:
  * @webdav: an #EWebDAVSession
@@ -1246,26 +1265,6 @@ e_webdav_session_options_sync (EWebDAVSession *webdav,
 	return TRUE;
 }
 
-static void
-e_webdav_session_copy_request_headers (SoupMessage *message,
-				       SoupMessageHeaders *headers)
-{
-	SoupMessageHeaders *request_headers;
-	SoupMessageHeadersIter iter;
-	const gchar *name, *value;
-
-	if (!headers)
-		return;
-
-	request_headers = soup_message_get_request_headers (message);
-
-	soup_message_headers_iter_init (&iter, headers);
-
-	while (soup_message_headers_iter_next (&iter, &name, &value)) {
-		soup_message_headers_replace (request_headers, name, value);
-	}
-}
-
 /**
  * e_webdav_session_post_sync:
  * @webdav: an #EWebDAVSession
@@ -1554,6 +1553,7 @@ e_webdav_session_report_internal_sync (EWebDAVSession *webdav,
 				       const gchar *uri,
 				       const gchar *depth,
 				       const EXmlDocument *xml,
+				       SoupMessageHeaders *in_headers,
 				       EWebDAVPropstatTraverseFunc func,
 				       gpointer func_user_data,
 				       gboolean allow_href_only_responses,
@@ -1583,6 +1583,8 @@ e_webdav_session_report_internal_sync (EWebDAVSession *webdav,
 	message = e_webdav_session_new_message (webdav, "REPORT", uri, error);
 	if (!message)
 		return FALSE;
+
+	e_webdav_session_copy_request_headers (message, in_headers);
 
 	if (depth)
 		soup_message_headers_replace (soup_message_get_request_headers (message), "Depth", depth);
@@ -1668,10 +1670,48 @@ e_webdav_session_report_sync (EWebDAVSession *webdav,
 			      GCancellable *cancellable,
 			      GError **error)
 {
+	return e_webdav_session_report_with_headers_sync (webdav, uri, depth, xml, NULL,
+		func, func_user_data, out_content_type, out_content, cancellable, error);
+}
+
+/**
+ * e_webdav_session_report_with_headers_sync:
+ * @webdav: an #EWebDAVSession
+ * @uri: (nullable): URI to issue the request for, or %NULL to read from #ESource
+ * @depth: (nullable): requested depth, can be %NULL, then no Depth header is sent
+ * @xml: the request itself, as an #EXmlDocument
+ * @in_headers: (nullable): additional #SoupMessageHeaders to be added to the request, or %NULL
+ * @func: (nullable) (scope call) (closure func_user_data): an #EWebDAVPropstatTraverseFunc function to call for each DAV:propstat in the multistatus response, or %NULL
+ * @func_user_data: user data passed to @func
+ * @out_content_type: (nullable) (transfer full): return location for response Content-Type, or %NULL
+ * @out_content: (nullable) (transfer full): return location for response content, or %NULL
+ * @cancellable: optional #GCancellable object, or %NULL
+ * @error: return location for a #GError, or %NULL
+ *
+ * The same as e_webdav_session_report_sync(), except it allows to pass
+ * additional @in_headers for the request.
+ *
+ * Returns: Whether succeeded.
+ *
+ * Since: 3.64
+ **/
+gboolean
+e_webdav_session_report_with_headers_sync (EWebDAVSession *webdav,
+					   const gchar *uri,
+					   const gchar *depth,
+					   const EXmlDocument *xml,
+					   SoupMessageHeaders *in_headers,
+					   EWebDAVPropstatTraverseFunc func,
+					   gpointer func_user_data,
+					   gchar **out_content_type,
+					   GByteArray **out_content,
+					   GCancellable *cancellable,
+					   GError **error)
+{
 	g_return_val_if_fail (E_IS_WEBDAV_SESSION (webdav), FALSE);
 	g_return_val_if_fail (E_IS_XML_DOCUMENT (xml), FALSE);
 
-	return e_webdav_session_report_internal_sync (webdav, uri, depth, xml, func, func_user_data, FALSE,
+	return e_webdav_session_report_internal_sync (webdav, uri, depth, xml, in_headers, func, func_user_data, FALSE,
 		out_content_type, out_content, NULL, cancellable, error);
 }
 
@@ -2044,6 +2084,40 @@ e_webdav_session_get_sync (EWebDAVSession *webdav,
 			   GCancellable *cancellable,
 			   GError **error)
 {
+	return e_webdav_session_get_with_headers_sync (webdav, uri, NULL,
+		out_href, out_etag, out_headers, out_stream, cancellable, error);
+}
+
+/**
+ * e_webdav_session_get_with_headers_sync:
+ * @webdav: an #EWebDAVSession
+ * @uri: URI of the resource to read
+ * @in_headers: (nullable): additional #SoupMessageHeaders to be added to the request, or %NULL
+ * @out_href: (out) (nullable) (transfer full): optional return location for href of the resource, or %NULL
+ * @out_etag: (out) (nullable) (transfer full): optional return location for etag of the resource, or %NULL
+ * @out_headers: (out) (optional) (transfer full): optional return location for response #SoupMessageHeaders, or %NULL
+ * @out_stream: a #GOutputStream to write data to
+ * @cancellable: optional #GCancellable object, or %NULL
+ * @error: return location for a #GError, or %NULL
+ *
+ * The same as e_webdav_session_get_sync(), except it allows to pass
+ * additional @in_headers for the request.
+ *
+ * Returns: Whether succeeded.
+ *
+ * Since: 3.64
+ **/
+gboolean
+e_webdav_session_get_with_headers_sync (EWebDAVSession *webdav,
+					const gchar *uri,
+					SoupMessageHeaders *in_headers,
+					gchar **out_href,
+					gchar **out_etag,
+					SoupMessageHeaders **out_headers,
+					GOutputStream *out_stream,
+					GCancellable *cancellable,
+					GError **error)
+{
 	SoupMessage *message;
 	GInputStream *input_stream;
 	gboolean success;
@@ -2060,6 +2134,8 @@ e_webdav_session_get_sync (EWebDAVSession *webdav,
 	message = e_webdav_session_new_message (webdav, SOUP_METHOD_GET, uri, error);
 	if (!message)
 		return FALSE;
+
+	e_webdav_session_copy_request_headers (message, in_headers);
 
 	input_stream = e_soup_session_send_message_sync (E_SOUP_SESSION (webdav), message, cancellable, error);
 
@@ -2155,6 +2231,42 @@ e_webdav_session_get_data_sync (EWebDAVSession *webdav,
 				GCancellable *cancellable,
 				GError **error)
 {
+	return e_webdav_session_get_data_with_headers_sync (webdav, uri, NULL,
+		out_href, out_etag, out_headers, out_bytes, out_length, cancellable, error);
+}
+
+/**
+ * e_webdav_session_get_data_with_headers_sync:
+ * @webdav: an #EWebDAVSession
+ * @uri: URI of the resource to read
+ * @in_headers: (nullable): additional #SoupMessageHeaders to be added to the request, or %NULL
+ * @out_href: (out) (nullable) (transfer full): optional return location for href of the resource, or %NULL
+ * @out_etag: (out) (nullable) (transfer full): optional return location for etag of the resource, or %NULL
+ * @out_headers: (out) (optional) (transfer full): optional return location for response #SoupMessageHeaders, or %NULL
+ * @out_bytes: (out) (transfer full): return location for bytes being read
+ * @out_length: (out) (nullable): option return location for length of bytes being read, or %NULL
+ * @cancellable: optional #GCancellable object, or %NULL
+ * @error: return location for a #GError, or %NULL
+ *
+ * The same as e_webdav_session_get_data_sync(), except it allows to pass
+ * additional @in_headers for the request.
+ *
+ * Returns: Whether succeeded.
+ *
+ * Since: 3.64
+ **/
+gboolean
+e_webdav_session_get_data_with_headers_sync (EWebDAVSession *webdav,
+					     const gchar *uri,
+					     SoupMessageHeaders *in_headers,
+					     gchar **out_href,
+					     gchar **out_etag,
+					     SoupMessageHeaders **out_headers,
+					     gchar **out_bytes,
+					     gsize *out_length,
+					     GCancellable *cancellable,
+					     GError **error)
+{
 	GOutputStream *output_stream;
 	gsize bytes_written = 0;
 	gboolean success;
@@ -2173,7 +2285,7 @@ e_webdav_session_get_data_sync (EWebDAVSession *webdav,
 
 	output_stream = g_memory_output_stream_new_resizable ();
 
-	success = e_webdav_session_get_sync (webdav, uri, out_href, out_etag, out_headers, output_stream, cancellable, error) &&
+	success = e_webdav_session_get_with_headers_sync (webdav, uri, in_headers, out_href, out_etag, out_headers, output_stream, cancellable, error) &&
 		g_output_stream_write_all (output_stream, "", 1, &bytes_written, cancellable, error) &&
 		g_output_stream_close (output_stream, cancellable, error);
 
@@ -5277,7 +5389,7 @@ e_webdav_session_sync_collection_sync (EWebDAVSession *webdav,
 			modify_report_request (webdav, xml, user_data);
 		e_xml_document_end_element (xml); /* prop */
 
-		success = e_webdav_session_report_internal_sync (webdav, uri, E_WEBDAV_DEPTH_THIS, xml,
+		success = e_webdav_session_report_internal_sync (webdav, uri, E_WEBDAV_DEPTH_THIS, xml, NULL,
 			e_webdav_traverse_sync_collection_report_cb, &scd, TRUE, NULL, NULL, &doc, cancellable, error);
 
 		g_object_unref (xml);
