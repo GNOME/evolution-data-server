@@ -1595,18 +1595,12 @@ e_soup_session_read_bytes (SoupMessage *message,
 
 #define E_SOUP_SESSION_ERROR_BODY_IDLE_TIMEOUT_SECS 5
 
-typedef struct _ESoupSessionErrorBodyTimeoutData {
-	GCancellable *idle_cancellable;
-	guint timeout_id;
-} ESoupSessionErrorBodyTimeoutData;
-
 static gboolean
 e_soup_session_error_body_idle_timeout_cb (gpointer user_data)
 {
-	ESoupSessionErrorBodyTimeoutData *timeout_data = user_data;
+	GCancellable *idle_cancellable = user_data;
 
-	timeout_data->timeout_id = 0;
-	g_cancellable_cancel (timeout_data->idle_cancellable);
+	g_cancellable_cancel (idle_cancellable);
 
 	return G_SOURCE_REMOVE;
 }
@@ -1617,7 +1611,7 @@ e_soup_session_read_error_body_bytes (SoupMessage *message,
 				      GCancellable *cancellable)
 {
 	GByteArray *bytes;
-	ESoupSessionErrorBodyTimeoutData timeout_data;
+	GCancellable *idle_cancellable;
 	goffset expected_length;
 	gpointer buffer;
 	gssize nread = 0;
@@ -1630,16 +1624,24 @@ e_soup_session_read_error_body_bytes (SoupMessage *message,
 		bytes = g_byte_array_new ();
 
 	buffer = g_malloc (BUFFER_SIZE);
-	timeout_data.idle_cancellable = camel_operation_new_proxy (cancellable);
-	timeout_data.timeout_id = 0;
+	idle_cancellable = camel_operation_new_proxy (cancellable);
 
 	do {
-		timeout_data.timeout_id = g_timeout_add_seconds (E_SOUP_SESSION_ERROR_BODY_IDLE_TIMEOUT_SECS, e_soup_session_error_body_idle_timeout_cb, &timeout_data);
+		GSource *timeout_source;
 
-		nread = g_input_stream_read (input_stream, buffer, BUFFER_SIZE, timeout_data.idle_cancellable, NULL);
+		/* A callback already running in the main thread outlives g_source_destroy() */
+		timeout_source = g_timeout_source_new_seconds (E_SOUP_SESSION_ERROR_BODY_IDLE_TIMEOUT_SECS);
+		g_source_set_callback (
+			timeout_source,
+			e_soup_session_error_body_idle_timeout_cb,
+			g_object_ref (idle_cancellable),
+			g_object_unref);
+		g_source_attach (timeout_source, NULL);
 
-		if (timeout_data.timeout_id)
-			g_source_remove (timeout_data.timeout_id);
+		nread = g_input_stream_read (input_stream, buffer, BUFFER_SIZE, idle_cancellable, NULL);
+
+		g_source_destroy (timeout_source);
+		g_source_unref (timeout_source);
 
 		success = nread >= 0;
 
@@ -1647,7 +1649,7 @@ e_soup_session_read_error_body_bytes (SoupMessage *message,
 			g_byte_array_append (bytes, buffer, nread);
 	} while (success && nread > 0);
 
-	g_object_unref (timeout_data.idle_cancellable);
+	g_object_unref (idle_cancellable);
 	g_free (buffer);
 
 	if (!success && !bytes->len)
