@@ -307,8 +307,17 @@ backend_update_online_state (EBackend *backend)
 static void
 backend_network_changed_cb (GNetworkMonitor *network_monitor,
                             gboolean network_available,
-                            EBackend *backend)
+                            gpointer user_data)
 {
+	GWeakRef *weak_ref = user_data;
+	EBackend *backend;
+
+	g_return_if_fail (weak_ref != NULL);
+
+	backend = g_weak_ref_get (weak_ref);
+	if (!backend)
+		return;
+
 	if (network_available) {
 		backend_update_online_state (backend);
 	} else {
@@ -321,6 +330,8 @@ backend_network_changed_cb (GNetworkMonitor *network_monitor,
 		e_backend_set_online (backend, !connectable);
 		g_clear_object (&connectable);
 	}
+
+	g_object_unref (backend);
 }
 
 static ESourceAuthenticationResult
@@ -698,9 +709,10 @@ backend_constructed (GObject *object)
 	/* Chain up to parent's constructed() method. */
 	G_OBJECT_CLASS (e_backend_parent_class)->constructed (object);
 
-	handler_id = g_signal_connect (
+	handler_id = g_signal_connect_data (
 		backend->priv->network_monitor, "network-changed",
-		G_CALLBACK (backend_network_changed_cb), backend);
+		G_CALLBACK (backend_network_changed_cb), e_weak_ref_new (backend),
+		(GClosureNotify) e_weak_ref_free, 0);
 	backend->priv->network_changed_handler_id = handler_id;
 
 	/* Get an initial GSocketConnectable from the data
