@@ -709,10 +709,16 @@ void
 e_cal_component_bag_set_timezone (ECalComponentBag *self,
 				  ICalTimezone *zone)
 {
+	gboolean changed;
+
 	g_return_if_fail (E_IS_CAL_COMPONENT_BAG (self));
 	g_return_if_fail (I_CAL_IS_TIMEZONE (zone));
 
-	if (g_set_object (&self->timezone, zone))
+	LOCK (self);
+	changed = g_set_object (&self->timezone, zone);
+	UNLOCK (self);
+
+	if (changed)
 		g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_TIMEZONE]);
 }
 

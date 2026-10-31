@@ -2692,6 +2692,160 @@ test_component_bag_sort_func_changes (void)
 	g_clear_object (&client);
 }
 
+typedef struct _TimezoneRace {
+	GMutex lock;
+	GCond cond;
+	ECalComponentBag *bag;
+	ECalClient *client;
+	ECalComponent *comp;
+	ICalTimezone *old_zone;
+	gboolean in_lookup;
+	gboolean setter_done;
+	gboolean resume;
+} TimezoneRace;
+
+typedef struct _TestTzClient {
+	ECalClient parent;
+	TimezoneRace *race;
+} TestTzClient;
+
+typedef ECalClientClass TestTzClientClass;
+
+GType test_tz_client_get_type (void);
+static void test_tz_client_timezone_cache_init (ETimezoneCacheInterface *iface);
+
+G_DEFINE_TYPE_WITH_CODE (TestTzClient, test_tz_client, E_TYPE_CAL_CLIENT,
+	G_IMPLEMENT_INTERFACE (E_TYPE_TIMEZONE_CACHE, test_tz_client_timezone_cache_init))
+
+static ICalTimezone *
+test_tz_client_get_timezone (ETimezoneCache *cache,
+			     const gchar *tzid)
+{
+	TimezoneRace *race = ((TestTzClient *) cache)->race;
+
+	g_mutex_lock (&race->lock);
+	if (!race->in_lookup) {
+		race->in_lookup = TRUE;
+		g_cond_broadcast (&race->cond);
+
+		while (!race->resume) {
+			g_cond_wait (&race->cond, &race->lock);
+		}
+
+		/* the bag converts into its time zone after this returns */
+		g_assert_nonnull (race->old_zone);
+	}
+	g_mutex_unlock (&race->lock);
+
+	return i_cal_timezone_get_builtin_timezone (tzid);
+}
+
+static void
+test_tz_client_timezone_cache_init (ETimezoneCacheInterface *iface)
+{
+	iface->tzcache_get_timezone = test_tz_client_get_timezone;
+}
+
+static void
+test_tz_client_class_init (TestTzClientClass *klass)
+{
+}
+
+static void
+test_tz_client_init (TestTzClient *client)
+{
+}
+
+static gpointer
+test_tz_race_add_thread (gpointer user_data)
+{
+	TimezoneRace *race = user_data;
+
+	e_cal_component_bag_add (race->bag, race->client, race->comp);
+
+	return NULL;
+}
+
+static gpointer
+test_tz_race_set_timezone_thread (gpointer user_data)
+{
+	TimezoneRace *race = user_data;
+
+	e_cal_component_bag_set_timezone (race->bag, i_cal_timezone_get_utc_timezone ());
+
+	g_mutex_lock (&race->lock);
+	race->setter_done = TRUE;
+	g_cond_broadcast (&race->cond);
+	g_mutex_unlock (&race->lock);
+
+	return NULL;
+}
+
+static void
+test_component_bag_set_timezone_while_adding (void)
+{
+	TimezoneRace race = { 0, };
+	ESource *source;
+	ICalTimezone *zone;
+	GThread *adder, *setter;
+	gint64 end_time;
+	GError *local_error = NULL;
+
+	g_mutex_init (&race.lock);
+	g_cond_init (&race.cond);
+
+	source = e_source_new_with_uid ("cl1", NULL, &local_error);
+	g_assert_no_error (local_error);
+	race.client = g_object_new (test_tz_client_get_type (), "source", source, NULL);
+	((TestTzClient *) race.client)->race = &race;
+	g_clear_object (&source);
+
+	race.comp = create_component (E_CAL_COMPONENT_EVENT, "A", NULL, "A", "Europe/Berlin",
+		20261022, 80000, 20261022, 90000,
+		SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL);
+	g_assert_nonnull (race.comp);
+
+	race.bag = e_cal_component_bag_new ();
+
+	zone = i_cal_timezone_copy (i_cal_timezone_get_builtin_timezone ("America/New_York"));
+	e_cal_component_bag_set_timezone (race.bag, zone);
+	race.old_zone = zone;
+	g_object_add_weak_pointer (G_OBJECT (zone), (gpointer *) &race.old_zone);
+	g_object_unref (zone);
+
+	adder = g_thread_new ("adder", test_tz_race_add_thread, &race);
+
+	g_mutex_lock (&race.lock);
+	while (!race.in_lookup) {
+		g_cond_wait (&race.cond, &race.lock);
+	}
+	g_mutex_unlock (&race.lock);
+
+	setter = g_thread_new ("setter", test_tz_race_set_timezone_thread, &race);
+
+	g_mutex_lock (&race.lock);
+	end_time = g_get_monotonic_time () + G_TIME_SPAN_SECOND / 4;
+	while (!race.setter_done && g_cond_wait_until (&race.cond, &race.lock, end_time)) {
+	}
+	race.resume = TRUE;
+	g_cond_broadcast (&race.cond);
+	g_mutex_unlock (&race.lock);
+
+	g_thread_join (adder);
+	g_thread_join (setter);
+
+	g_assert_cmpuint (e_cal_component_bag_get_n_items (race.bag), ==, 1);
+	g_assert_true (e_cal_component_bag_get_timezone (race.bag) == i_cal_timezone_get_utc_timezone ());
+	g_assert_null (race.old_zone);
+
+	g_clear_object (&race.bag);
+	g_clear_object (&race.comp);
+	g_clear_object (&race.client);
+
+	g_cond_clear (&race.cond);
+	g_mutex_clear (&race.lock);
+}
+
 gint
 main (gint argc,
       gchar **argv)
@@ -2713,6 +2867,7 @@ main (gint argc,
 	g_test_add_func ("/ECalComponentBag/SortFunc", test_component_bag_sort_func);
 	g_test_add_func ("/ECalComponentBag/SortFunc/WholeDay", test_component_bag_sort_func_whole_day);
 	g_test_add_func ("/ECalComponentBag/SortFunc/Changes", test_component_bag_sort_func_changes);
+	g_test_add_func ("/ECalComponentBag/SetTimezoneWhileAdding", test_component_bag_set_timezone_while_adding);
 
 	return e_test_server_utils_run (argc, argv);
 }
