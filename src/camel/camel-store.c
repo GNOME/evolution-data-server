@@ -1462,8 +1462,13 @@ camel_store_vfolder_rebuild_done_cb (GObject *source_object,
 static gboolean
 camel_store_schedule_vfolder_rebuild_cb (gpointer user_data)
 {
-	CamelStore *store = user_data;
+	GWeakRef *weak_ref = user_data;
+	CamelStore *store;
 	CamelSession *session;
+
+	store = g_weak_ref_get (weak_ref);
+	if (!store)
+		return G_SOURCE_REMOVE;
 
 	g_mutex_lock (&store->priv->lock);
 	store->priv->schedule_vfolder_rebuild_id = 0;
@@ -1492,6 +1497,8 @@ camel_store_schedule_vfolder_rebuild_cb (gpointer user_data)
 	g_clear_object (&session);
 
 	g_mutex_unlock (&store->priv->lock);
+
+	g_object_unref (store);
 
 	return G_SOURCE_REMOVE;
 }
@@ -1645,7 +1652,8 @@ try_again:
 		g_mutex_lock (&store->priv->lock);
 		if (store->priv->schedule_vfolder_rebuild_id)
 			g_source_remove (store->priv->schedule_vfolder_rebuild_id);
-		store->priv->schedule_vfolder_rebuild_id = g_timeout_add (500, camel_store_schedule_vfolder_rebuild_cb, store);
+		store->priv->schedule_vfolder_rebuild_id = g_timeout_add_full (G_PRIORITY_DEFAULT, 500, camel_store_schedule_vfolder_rebuild_cb,
+			camel_utils_weak_ref_new (store), (GDestroyNotify) camel_utils_weak_ref_free);
 		g_mutex_unlock (&store->priv->lock);
 	}
 
