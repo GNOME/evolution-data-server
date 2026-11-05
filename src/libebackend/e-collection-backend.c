@@ -571,6 +571,35 @@ collection_backend_source_removed_cb (ESourceRegistryServer *server,
 	g_object_unref (parent_source);
 }
 
+/* the server emits these in the thread adding or removing a source */
+static void
+collection_backend_source_added_weak_cb (ESourceRegistryServer *server,
+                                         ESource *source,
+                                         GWeakRef *backend_weak_ref)
+{
+	ECollectionBackend *backend;
+
+	backend = g_weak_ref_get (backend_weak_ref);
+	if (backend) {
+		collection_backend_source_added_cb (server, source, backend);
+		g_object_unref (backend);
+	}
+}
+
+static void
+collection_backend_source_removed_weak_cb (ESourceRegistryServer *server,
+                                           ESource *source,
+                                           GWeakRef *backend_weak_ref)
+{
+	ECollectionBackend *backend;
+
+	backend = g_weak_ref_get (backend_weak_ref);
+	if (backend) {
+		collection_backend_source_removed_cb (server, source, backend);
+		g_object_unref (backend);
+	}
+}
+
 static void
 collection_backend_source_enabled_cb (ESource *source,
 				      GParamSpec *spec,
@@ -954,15 +983,17 @@ collection_backend_constructed (GObject *object)
 	 * from the server, which may trigger our own "child-added"
 	 * and "child-removed" signals. */
 
-	handler_id = g_signal_connect (
+	handler_id = g_signal_connect_data (
 		server, "source-added",
-		G_CALLBACK (collection_backend_source_added_cb), backend);
+		G_CALLBACK (collection_backend_source_added_weak_cb),
+		e_weak_ref_new (backend), (GClosureNotify) e_weak_ref_free, 0);
 
 	backend->priv->source_added_handler_id = handler_id;
 
-	handler_id = g_signal_connect (
+	handler_id = g_signal_connect_data (
 		server, "source-removed",
-		G_CALLBACK (collection_backend_source_removed_cb), backend);
+		G_CALLBACK (collection_backend_source_removed_weak_cb),
+		e_weak_ref_new (backend), (GClosureNotify) e_weak_ref_free, 0);
 
 	backend->priv->source_removed_handler_id = handler_id;
 
