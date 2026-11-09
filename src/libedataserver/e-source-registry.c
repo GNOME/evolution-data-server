@@ -2115,8 +2115,8 @@ source_registry_create_sources_object_added_cb (GDBusObjectManager *object_manag
 		g_source_set_callback (
 			idle_source,
 			source_registry_create_sources_main_loop_quit_cb,
-			g_main_loop_ref (create_context->main_loop),
-			(GDestroyNotify) g_main_loop_unref);
+			create_context->main_loop, NULL);
+		/* Unreferenced: an undispatched source would keep the loop and its context alive */
 		g_source_attach (idle_source, create_context->main_context);
 		g_source_unref (idle_source);
 	}
@@ -2184,11 +2184,12 @@ e_source_registry_create_sources_sync (ESourceRegistry *registry,
 
 	/* Use G_CONNECT_AFTER so source_registry_object_added_cb()
 	 * runs first and actually adds the ESource to the internal
-	 * hash table before we go quitting our main loop. */
-	object_added_id = g_signal_connect_after (
+	 * hash table before we go quitting our main loop. A handler
+	 * already running in the manager thread outlives the disconnect. */
+	object_added_id = g_signal_connect_data (
 		registry->priv->dbus_object_manager, "object-added",
 		G_CALLBACK (source_registry_create_sources_object_added_cb),
-		create_context);
+		create_context, (GClosureNotify) create_context_free, G_CONNECT_AFTER);
 
 	/* This function sinks the floating GVariant reference. */
 	e_dbus_source_manager_call_create_sources_sync (
@@ -2218,11 +2219,10 @@ e_source_registry_create_sources_sync (ESourceRegistry *registry,
 		g_source_unref (timeout_source);
 	}
 
+	g_main_context_pop_thread_default (create_context->main_context);
+
 	g_signal_handler_disconnect (
 		registry->priv->dbus_object_manager, object_added_id);
-
-	g_main_context_pop_thread_default (create_context->main_context);
-	create_context_free (create_context);
 
 	if (local_error != NULL) {
 		g_dbus_error_strip_remote_error (local_error);
