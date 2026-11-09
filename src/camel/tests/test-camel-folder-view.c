@@ -659,6 +659,255 @@ wait_for_folder_changed (CamelFolderView *view)
 	g_signal_handler_disconnect (view, handler_id);
 }
 
+typedef struct _CancelledRebuildData {
+	CamelFolderView *view;
+	GCancellable *cancellable;
+	GError *error;
+	gboolean success;
+	gint done;
+} CancelledRebuildData;
+
+static gpointer
+cancelled_rebuild_thread (gpointer user_data)
+{
+	CancelledRebuildData *data = user_data;
+
+	data->success = camel_folder_view_rebuild_sync (data->view, data->cancellable, &data->error);
+	g_atomic_int_set (&data->done, 1);
+	g_main_context_wakeup (NULL);
+
+	return NULL;
+}
+
+static void
+test_folder_view_rebuild_cancelled_before_swap (void)
+{
+	CancelledRebuildData data = { 0, };
+	CamelStore *store;
+	CamelFolder *folder;
+	CamelFolderView *view;
+	GThread *thread;
+	gchar *part_h;
+
+	store = test_store_new ();
+	folder = create_test_folder (store, "f1");
+	add_flat_messages (folder);
+
+	view = camel_folder_view_new (folder, TRUE);
+	camel_folder_view_set_threading (view, CAMEL_FOLDER_VIEW_THREADING_NONE);
+	camel_folder_view_rebuild_sync (view, NULL, NULL);
+	g_assert_cmpuint (camel_folder_view_get_row_count (view), ==, 7);
+
+	part_h = test_build_part_string (800, NULL, 0);
+	test_add_messages (folder,
+		"uid", "h", "subject", "Hotel", "from", "harry@test.com",
+		"dsent", (gint64) 1000700, "dreceived", (gint64) 1000710,
+		"part", part_h, "",
+		NULL);
+	g_free (part_h);
+
+	/* owning the main context makes the rebuild wait for its swap in this thread */
+	g_assert_true (g_main_context_acquire (NULL));
+
+	while (g_main_context_pending (NULL)) {
+		g_main_context_iteration (NULL, FALSE);
+	}
+
+	data.view = view;
+	data.cancellable = g_cancellable_new ();
+	thread = g_thread_new (NULL, cancelled_rebuild_thread, &data);
+
+	/* the tree is built and its swap is queued, then a newer rebuild cancels it */
+	while (!g_main_context_pending (NULL)) {
+		g_usleep (G_USEC_PER_SEC / 1000);
+	}
+
+	g_cancellable_cancel (data.cancellable);
+
+	while (!g_atomic_int_get (&data.done)) {
+		g_main_context_iteration (NULL, TRUE);
+	}
+
+	g_thread_join (thread);
+	g_main_context_release (NULL);
+
+	g_assert_error (data.error, G_IO_ERROR, G_IO_ERROR_CANCELLED);
+	g_assert_false (data.success);
+	g_assert_cmpuint (camel_folder_view_get_row_count (view), ==, 7);
+
+	g_clear_error (&data.error);
+	g_clear_object (&data.cancellable);
+	g_clear_object (&view);
+	g_clear_object (&folder);
+	g_clear_object (&store);
+}
+
+typedef struct _RowCountData {
+	guint count;
+	guint last_count;
+} RowCountData;
+
+static void
+rebuild_row_count_changed_cb (CamelFolderView *view,
+			      gpointer user_data)
+{
+	RowCountData *data = user_data;
+
+	data->count++;
+	data->last_count = camel_folder_view_get_row_count (view);
+}
+
+typedef struct _RebuildOnFolderChangeData {
+	CancelledRebuildData first;
+	CancelledRebuildData second;
+	CancelledRebuildData *active;
+	GThread *first_thread;
+	GThread *second_thread;
+	guint n_changes;
+} RebuildOnFolderChangeData;
+
+static void
+rebuild_on_folder_changed_cb (CamelFolderView *view,
+			      gpointer user_data)
+{
+	RebuildOnFolderChangeData *data = user_data;
+	CancelledRebuildData *next;
+	GThread *thread;
+
+	g_assert_cmpuint (data->n_changes, <, 2);
+
+	if (data->active)
+		g_cancellable_cancel (data->active->cancellable);
+
+	next = data->n_changes == 0 ? &data->first : &data->second;
+
+	next->view = view;
+	next->cancellable = g_cancellable_new ();
+	thread = g_thread_new (NULL, cancelled_rebuild_thread, next);
+
+	if (data->n_changes == 0)
+		data->first_thread = thread;
+	else
+		data->second_thread = thread;
+
+	data->active = next;
+	data->n_changes++;
+}
+
+static void
+test_folder_view_rebuild_cancelled_then_rebuilt (void)
+{
+	RebuildOnFolderChangeData data = { 0, };
+	RowCountData row_count = { 0, };
+	CamelStore *store;
+	CamelFolder *folder;
+	CamelFolderView *view;
+	CamelFolderViewRow *row;
+	CamelFolderChangeInfo *changes;
+	gulong folder_changed_handler_id;
+	gulong row_count_handler_id;
+	gchar *part_h;
+	gchar *part_i;
+
+	store = test_store_new ();
+	folder = create_test_folder (store, "f1");
+	add_flat_messages (folder);
+
+	view = camel_folder_view_new (folder, TRUE);
+	camel_folder_view_set_threading (view, CAMEL_FOLDER_VIEW_THREADING_NONE);
+	camel_folder_view_set_sort (view, CAMEL_FOLDER_VIEW_COLUMN_DATE_SENT, CAMEL_SORT_ASCENDING);
+	camel_folder_view_rebuild_sync (view, NULL, NULL);
+	g_assert_cmpuint (camel_folder_view_get_row_count (view), ==, 7);
+
+	row_count_handler_id = g_signal_connect (view, "row-count-changed",
+		G_CALLBACK (rebuild_row_count_changed_cb), &row_count);
+	folder_changed_handler_id = g_signal_connect (view, "folder-changed",
+		G_CALLBACK (rebuild_on_folder_changed_cb), &data);
+
+	part_h = test_build_part_string (800, NULL, 0);
+	test_add_messages (folder,
+		"uid", "h", "subject", "Hotel", "from", "harry@test.com",
+		"dsent", (gint64) 1000700, "dreceived", (gint64) 1000710,
+		"part", part_h, "",
+		NULL);
+	g_free (part_h);
+
+	/* owning the main context makes the rebuilds wait for their swap in this thread */
+	g_assert_true (g_main_context_acquire (NULL));
+
+	while (g_main_context_pending (NULL)) {
+		g_main_context_iteration (NULL, FALSE);
+	}
+
+	/* the first folder change starts a rebuild, which sees only the "h" message;
+	 * emit the signal directly to keep the main context under this thread's control */
+	changes = camel_folder_change_info_new ();
+	camel_folder_change_info_add_uid (changes, "h");
+	g_signal_emit_by_name (folder, "changed", changes);
+	camel_folder_change_info_free (changes);
+
+	/* wait until its tree is built and its swap is queued */
+	while (!g_main_context_pending (NULL)) {
+		g_usleep (G_USEC_PER_SEC / 1000);
+	}
+
+	/* the second folder change arrives before the first swap could run,
+	 * cancels the first rebuild and starts a newer one */
+	part_i = test_build_part_string (802, NULL, 0);
+	test_add_messages (folder,
+		"uid", "i", "subject", "India", "from", "ivan@test.com",
+		"dsent", (gint64) 1000800, "dreceived", (gint64) 1000810,
+		"part", part_i, "",
+		NULL);
+	g_free (part_i);
+
+	changes = camel_folder_change_info_new ();
+	camel_folder_change_info_add_uid (changes, "i");
+	g_signal_emit_by_name (folder, "changed", changes);
+	camel_folder_change_info_free (changes);
+
+	g_assert_cmpuint (data.n_changes, ==, 2);
+
+	while (!g_atomic_int_get (&data.first.done) ||
+	       !g_atomic_int_get (&data.second.done)) {
+		g_main_context_iteration (NULL, TRUE);
+	}
+
+	g_thread_join (data.first_thread);
+	g_thread_join (data.second_thread);
+	g_main_context_release (NULL);
+
+	g_assert_error (data.first.error, G_IO_ERROR, G_IO_ERROR_CANCELLED);
+	g_assert_false (data.first.success);
+	g_assert_no_error (data.second.error);
+	g_assert_true (data.second.success);
+
+	/* the cancelled rebuild must not have replaced the newer tree,
+	 * which means only the newer rebuild changed the rows */
+	g_assert_cmpuint (row_count.count, ==, 1);
+	g_assert_cmpuint (row_count.last_count, ==, 9);
+	g_assert_cmpuint (camel_folder_view_get_row_count (view), ==, 9);
+
+	row = camel_folder_view_get_row (view, 7);
+	g_assert_nonnull (row);
+	g_assert_cmpstr (camel_folder_view_row_get_uid (row), ==, "h");
+
+	row = camel_folder_view_get_row (view, 8);
+	g_assert_nonnull (row);
+	g_assert_cmpstr (camel_folder_view_row_get_uid (row), ==, "i");
+
+	g_signal_handler_disconnect (view, folder_changed_handler_id);
+	g_signal_handler_disconnect (view, row_count_handler_id);
+
+	g_clear_error (&data.first.error);
+	g_clear_object (&data.first.cancellable);
+	g_clear_error (&data.second.error);
+	g_clear_object (&data.second.cancellable);
+	g_clear_object (&view);
+	g_clear_object (&folder);
+	g_clear_object (&store);
+}
+
 static void
 test_folder_view_folder_changed_add (void)
 {
@@ -5180,6 +5429,185 @@ test_folder_view_flat_thread_child_removed_immediately (void)
 	g_clear_object (&store);
 }
 
+typedef struct _ProcessChangesData {
+	CamelFolderView *view;
+	CamelFolderViewGeneration *generation;
+	GCancellable *cancellable;
+	GError *error;
+	gboolean success;
+	gint done;
+} ProcessChangesData;
+
+static gpointer
+process_changes_thread (gpointer user_data)
+{
+	ProcessChangesData *data = user_data;
+
+	data->success = camel_folder_view_process_pending_changes_sync (data->view, data->generation, data->cancellable, &data->error);
+	g_atomic_int_set (&data->done, 1);
+	g_main_context_wakeup (NULL);
+
+	return NULL;
+}
+
+/* processes the pending changes in a thread; with @cancel, cancels them
+ * after the thread queued their apply to the main thread */
+static void
+process_changes_in_thread (CamelFolderView *view,
+			   gboolean cancel)
+{
+	ProcessChangesData data = { 0, };
+	GThread *thread;
+
+	/* owning the main context makes the thread wait for its apply in this thread */
+	g_assert_true (g_main_context_acquire (NULL));
+
+	while (g_main_context_pending (NULL)) {
+		g_main_context_iteration (NULL, FALSE);
+	}
+
+	data.view = view;
+	data.generation = camel_folder_view_ref_current_generation (view);
+	data.cancellable = g_cancellable_new ();
+	thread = g_thread_new (NULL, process_changes_thread, &data);
+
+	if (cancel) {
+		while (!g_main_context_pending (NULL)) {
+			g_usleep (G_USEC_PER_SEC / 1000);
+		}
+
+		g_cancellable_cancel (data.cancellable);
+	}
+
+	while (!g_atomic_int_get (&data.done)) {
+		g_main_context_iteration (NULL, TRUE);
+	}
+
+	g_thread_join (thread);
+	g_main_context_release (NULL);
+
+	if (cancel) {
+		g_assert_error (data.error, G_IO_ERROR, G_IO_ERROR_CANCELLED);
+		g_assert_false (data.success);
+	} else {
+		g_assert_no_error (data.error);
+		g_assert_true (data.success);
+	}
+
+	g_clear_error (&data.error);
+	g_clear_object (&data.cancellable);
+	g_clear_pointer (&data.generation, camel_folder_view_generation_unref);
+}
+
+static void
+test_folder_view_changes_cancelled_before_apply (void)
+{
+	CamelStore *store;
+	CamelFolder *folder;
+	CamelFolderView *view;
+	CamelFolderChangeInfo *changes;
+	gchar *part_h;
+
+	store = test_store_new ();
+	folder = create_test_folder (store, "f1");
+	add_flat_messages (folder);
+
+	view = camel_folder_view_new (folder, TRUE);
+	camel_folder_view_set_threading (view, CAMEL_FOLDER_VIEW_THREADING_NONE);
+	camel_folder_view_rebuild_sync (view, NULL, NULL);
+	g_assert_cmpuint (camel_folder_view_get_row_count (view), ==, 7);
+
+	part_h = test_build_part_string (800, NULL, 0);
+	test_add_messages (folder,
+		"uid", "h", "subject", "Hotel", "from", "harry@test.com",
+		"dsent", (gint64) 1000700, "dreceived", (gint64) 1000710,
+		"part", part_h, "",
+		NULL);
+	g_free (part_h);
+
+	changes = camel_folder_change_info_new ();
+	camel_folder_change_info_add_uid (changes, "h");
+	g_signal_emit_by_name (folder, "changed", changes);
+	camel_folder_change_info_free (changes);
+
+	process_changes_in_thread (view, TRUE);
+
+	g_assert_cmpuint (camel_folder_view_get_row_count (view), ==, 7);
+	g_assert_false (folder_view_has_uid (view, "h"));
+
+	/* the cancelled changes stay pending for the next run */
+	process_changes_in_thread (view, FALSE);
+
+	g_assert_cmpuint (camel_folder_view_get_row_count (view), ==, 8);
+	g_assert_true (folder_view_has_uid (view, "h"));
+
+	g_clear_object (&view);
+	g_clear_object (&folder);
+	g_clear_object (&store);
+}
+
+static void
+test_folder_view_incremental_changes_cancelled_before_apply (void)
+{
+	CamelStore *store;
+	CamelFolder *folder;
+	CamelFolderView *view;
+	CamelFolderChangeInfo *changes;
+	CamelMessageInfo *info;
+	guint64 refs_b[] = { MSG_ID_A };
+	gchar *part_a = test_build_part_string (MSG_ID_A, NULL, 0);
+	gchar *part_b = test_build_part_string (MSG_ID_B, refs_b, 1);
+	gchar *part_c = test_build_part_string (MSG_ID_C, NULL, 0);
+
+	store = test_store_new ();
+	folder = create_test_folder (store, "f1");
+
+	test_add_messages (folder,
+		"uid", "a", "subject", "Root A",
+		"dsent", (gint64) 1000, "part", part_a, "",
+		"uid", "b", "subject", "Re: Root A",
+		"dsent", (gint64) 2000, "part", part_b, "",
+		"uid", "c", "subject", "Standalone C",
+		"dsent", (gint64) 3000, "part", part_c,
+		NULL);
+
+	g_free (part_a);
+	g_free (part_b);
+	g_free (part_c);
+
+	view = camel_folder_view_new (folder, TRUE);
+	camel_folder_view_set_threading (view, CAMEL_FOLDER_VIEW_THREADING_FLAT);
+	camel_folder_view_set_show_deleted (view, FALSE);
+	camel_folder_view_set_sort (view, CAMEL_FOLDER_VIEW_COLUMN_DATE_SENT, CAMEL_SORT_ASCENDING);
+	camel_folder_view_rebuild_sync (view, NULL, NULL);
+	g_assert_cmpuint (camel_folder_view_get_row_count (view), ==, 3);
+
+	/* a deleted reply in a flat thread is removed without a rebuild */
+	info = camel_folder_get_message_info (folder, "b");
+	g_assert_nonnull (info);
+	camel_message_info_set_flags (info, CAMEL_MESSAGE_DELETED, CAMEL_MESSAGE_DELETED);
+	g_clear_object (&info);
+
+	changes = camel_folder_change_info_new ();
+	camel_folder_change_info_change_uid (changes, "b");
+	g_signal_emit_by_name (folder, "changed", changes);
+	camel_folder_change_info_free (changes);
+
+	process_changes_in_thread (view, TRUE);
+
+	g_assert_cmpuint (camel_folder_view_get_row_count (view), ==, 3);
+	g_assert_true (folder_view_has_uid (view, "b"));
+
+	process_changes_in_thread (view, FALSE);
+
+	g_assert_cmpuint (camel_folder_view_get_row_count (view), ==, 2);
+	g_assert_false (folder_view_has_uid (view, "b"));
+
+	g_clear_object (&view);
+	g_clear_object (&folder);
+	g_clear_object (&store);
+}
+
 static void
 test_folder_view_ensure_uid_survives_filter (void)
 {
@@ -5565,6 +5993,10 @@ main (gint argc,
 	g_test_add_func ("/Camel/CamelFolderView/ExpandStateSaveSmallerAndFlip", test_folder_view_expand_state_save_smaller_and_flip);
 	g_test_add_func ("/Camel/CamelFolderView/ExpandStateDeep", test_folder_view_expand_state_deep);
 	g_test_add_func ("/Camel/CamelFolderView/ExpandDefaultOnChildAdd", test_folder_view_expand_default_on_child_add);
+	g_test_add_func ("/Camel/CamelFolderView/RebuildCancelledBeforeSwap", test_folder_view_rebuild_cancelled_before_swap);
+	g_test_add_func ("/Camel/CamelFolderView/RebuildCancelledThenRebuilt", test_folder_view_rebuild_cancelled_then_rebuilt);
+	g_test_add_func ("/Camel/CamelFolderView/ChangesCancelledBeforeApply", test_folder_view_changes_cancelled_before_apply);
+	g_test_add_func ("/Camel/CamelFolderView/IncrementalChangesCancelledBeforeApply", test_folder_view_incremental_changes_cancelled_before_apply);
 	g_test_add_func ("/Camel/CamelFolderView/FolderChangedAdd", test_folder_view_folder_changed_add);
 	g_test_add_func ("/Camel/CamelFolderView/FolderChangedRemove", test_folder_view_folder_changed_remove);
 	g_test_add_func ("/Camel/CamelFolderView/FolderChangedModify", test_folder_view_folder_changed_modify);

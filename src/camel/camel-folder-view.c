@@ -2911,6 +2911,11 @@ folder_view_build_tree (CamelFolderView *self,
 		for (ii = 0; ii < infos->len; ii++) {
 			CamelMessageInfo *info = g_ptr_array_index (infos, ii);
 
+			if (g_cancellable_set_error_if_cancelled (cancellable, error)) {
+				g_ptr_array_unref (infos);
+				return FALSE;
+			}
+
 			row = camel_memchunk_alloc0 (ctx->node_chunks);
 
 			row->view = self;
@@ -2951,12 +2956,23 @@ folder_view_build_tree (CamelFolderView *self,
 
 typedef struct {
 	CamelFolderView *self;
+	GCancellable *cancellable; /* (nullable) (not owned) */
 	ViewBuildCtx workspace;
 	ViewRow *root;
 	GMutex done_lock;
 	GCond done_cond;
 	gboolean done;
 } RebuildSwapData;
+
+static void
+folder_view_free_workspace (ViewBuildCtx *workspace,
+                            ViewRow *root)
+{
+	folder_view_free_node_fields (root);
+	camel_memchunk_destroy (workspace->node_chunks);
+	g_hash_table_destroy (workspace->uid_to_node);
+	g_hash_table_destroy (workspace->id_table);
+}
 
 static void
 folder_view_swap_tree (CamelFolderView *self,
@@ -2993,7 +3009,11 @@ folder_view_rebuild_swap_cb (gpointer user_data)
 	if (g_atomic_int_get (&data->self->incremental_pending) > 0)
 		return G_SOURCE_CONTINUE;
 
-	folder_view_rebuild_swap (data->self, &data->workspace, data->root);
+	/* a newer rebuild can be running already, do not let this one win */
+	if (g_cancellable_is_cancelled (data->cancellable))
+		folder_view_free_workspace (&data->workspace, data->root);
+	else
+		folder_view_rebuild_swap (data->self, &data->workspace, data->root);
 
 	g_mutex_lock (&data->done_lock);
 	data->done = TRUE;
@@ -3021,15 +3041,13 @@ folder_view_rebuild (CamelFolderView *self,
 	success = folder_view_build_tree (self, &workspace, &root, cancellable, error);
 
 	if (!success) {
-		folder_view_free_node_fields (root);
-		camel_memchunk_destroy (workspace.node_chunks);
-		g_hash_table_destroy (workspace.uid_to_node);
-		g_hash_table_destroy (workspace.id_table);
+		folder_view_free_workspace (&workspace, root);
 		return;
 	}
 
 	memset (&swap_data, 0, sizeof (swap_data));
 	swap_data.self = self;
+	swap_data.cancellable = cancellable;
 	swap_data.workspace = workspace;
 	swap_data.root = root;
 	g_mutex_init (&swap_data.done_lock);
@@ -3451,8 +3469,24 @@ camel_folder_view_thaw (CamelFolderView *self)
 		g_signal_emit (self, signals[SIGNAL_REBUILD_NEEDED], 0);
 }
 
+static void
+folder_view_requeue_changes (CamelFolderView *self,
+                             CamelFolderChangeInfo *changes) /* (transfer full) */
+{
+	g_mutex_lock (&self->pending_changes_lock);
+	if (self->pending_changes) {
+		camel_folder_change_info_cat (self->pending_changes, changes);
+		camel_folder_change_info_free (changes);
+	} else {
+		self->pending_changes = changes;
+	}
+	g_mutex_unlock (&self->pending_changes_lock);
+}
+
 typedef struct _ThreadedApplyData {
 	CamelFolderView *self;
+	GCancellable *cancellable; /* (nullable) (not owned) */
+	gboolean applied;
 	ViewBuildCtx workspace;
 	ViewRow *new_root;
 	GPtrArray *new_visible_rows; /* (element-type ViewRow) (owned) */
@@ -3469,6 +3503,8 @@ typedef struct _ThreadedApplyData {
 
 typedef struct _ThreadedIncrementalApplyData {
 	CamelFolderView *self;
+	GCancellable *cancellable; /* (nullable) (not owned) */
+	gboolean applied;
 	GPtrArray *changed_uids; /* (element-type utf8) (not owned) */
 	GMutex done_lock;
 	GCond done_cond;
@@ -3841,6 +3877,14 @@ folder_view_apply_threaded_changes_in_main_thread (gpointer user_data)
 	guint old_count = self->visible_rows->len;
 	guint ii;
 
+	/* a newer change or rebuild can be running already, do not let this one win */
+	if (g_cancellable_is_cancelled (data->cancellable)) {
+		folder_view_free_workspace (&data->workspace, data->new_root);
+		goto done;
+	}
+
+	data->applied = TRUE;
+
 	removed_positions = g_array_new (FALSE, FALSE, sizeof (guint));
 	inserted_positions = g_array_new (FALSE, FALSE, sizeof (guint));
 	changed_positions = g_array_new (FALSE, FALSE, sizeof (guint));
@@ -3893,6 +3937,7 @@ folder_view_apply_threaded_changes_in_main_thread (gpointer user_data)
 	g_array_unref (inserted_positions);
 	g_array_unref (changed_positions);
 
+ done:
 	g_atomic_int_add (&self->incremental_pending, -1);
 
 	g_mutex_lock (&data->done_lock);
@@ -3915,6 +3960,11 @@ folder_view_apply_threaded_incremental_in_main_thread (gpointer user_data)
 	GArray *changed_positions;
 	gboolean has_removes = FALSE;
 	guint ii;
+
+	if (g_cancellable_is_cancelled (data->cancellable))
+		goto done;
+
+	data->applied = TRUE;
 
 	removed_positions = g_array_new (FALSE, FALSE, sizeof (guint));
 	changed_positions = g_array_new (FALSE, FALSE, sizeof (guint));
@@ -3963,6 +4013,7 @@ folder_view_apply_threaded_incremental_in_main_thread (gpointer user_data)
 	g_array_unref (removed_positions);
 	g_array_unref (changed_positions);
 
+ done:
 	g_atomic_int_add (&self->incremental_pending, -1);
 
 	g_mutex_lock (&data->done_lock);
@@ -3986,6 +4037,7 @@ folder_view_process_threaded_incremental (CamelFolderView *self,
 
 	memset (&data, 0, sizeof (data));
 	data.self = self;
+	data.cancellable = cancellable;
 	data.changed_uids = changed_uids;
 	g_mutex_init (&data.done_lock);
 	g_cond_init (&data.done_cond);
@@ -4001,6 +4053,11 @@ folder_view_process_threaded_incremental (CamelFolderView *self,
 
 	g_mutex_clear (&data.done_lock);
 	g_cond_clear (&data.done_cond);
+
+	if (!data.applied) {
+		g_cancellable_set_error_if_cancelled (cancellable, error);
+		return FALSE;
+	}
 
 	return TRUE;
 }
@@ -4046,6 +4103,7 @@ folder_view_process_pending_changes_threaded (CamelFolderView *self,
 
 	memset (&data, 0, sizeof (data));
 	data.self = self;
+	data.cancellable = cancellable;
 	data.removed_uids = g_ptr_array_new_with_free_func ((GDestroyNotify) camel_pstring_free);
 	data.added_uids = g_ptr_array_new_with_free_func ((GDestroyNotify) camel_pstring_free);
 	data.changed_uids = g_ptr_array_new_with_free_func ((GDestroyNotify) camel_pstring_free);
@@ -4073,11 +4131,14 @@ folder_view_process_pending_changes_threaded (CamelFolderView *self,
 	data.has_removes = data.removed_uids->len > 0;
 	data.has_adds = data.added_uids->len > 0;
 
-	camel_folder_change_info_free (changes);
-
 	if (!data.has_adds && !data.has_removes &&
 	    !folder_view_threaded_change_needs_rebuild (self, old_generation, data.changed_uids)) {
 		success = folder_view_process_threaded_incremental (self, data.changed_uids, cancellable, error);
+
+		if (success)
+			camel_folder_change_info_free (changes);
+		else
+			folder_view_requeue_changes (self, changes);
 
 		g_ptr_array_unref (data.removed_uids);
 		g_ptr_array_unref (data.added_uids);
@@ -4104,6 +4165,7 @@ folder_view_process_pending_changes_threaded (CamelFolderView *self,
 		g_ptr_array_unref (data.changed_uids);
 		g_mutex_clear (&data.done_lock);
 		g_cond_clear (&data.done_cond);
+		folder_view_requeue_changes (self, changes);
 		return FALSE;
 	}
 
@@ -4136,6 +4198,14 @@ folder_view_process_pending_changes_threaded (CamelFolderView *self,
 	g_ptr_array_unref (data.new_visible_rows);
 	g_mutex_clear (&data.done_lock);
 	g_cond_clear (&data.done_cond);
+
+	if (!data.applied) {
+		folder_view_requeue_changes (self, changes);
+		g_cancellable_set_error_if_cancelled (cancellable, error);
+		return FALSE;
+	}
+
+	camel_folder_change_info_free (changes);
 
 	return TRUE;
 }
@@ -4180,13 +4250,7 @@ camel_folder_view_process_pending_changes_sync (CamelFolderView *self,
 	}
 
 	if (g_cancellable_set_error_if_cancelled (cancellable, error)) {
-		g_mutex_lock (&self->pending_changes_lock);
-		if (self->pending_changes)
-			camel_folder_change_info_cat (self->pending_changes, changes);
-		else
-			self->pending_changes = g_steal_pointer (&changes);
-		g_mutex_unlock (&self->pending_changes_lock);
-		g_clear_pointer (&changes, camel_folder_change_info_free);
+		folder_view_requeue_changes (self, changes);
 		return FALSE;
 	}
 
