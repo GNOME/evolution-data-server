@@ -36,6 +36,7 @@ set(TESTS
 	test-cal-component-bag
 	test-cal-recur
 	test-cal-reminders
+	test-cal-reminder-watcher
 	test-cal-utils
 )
 

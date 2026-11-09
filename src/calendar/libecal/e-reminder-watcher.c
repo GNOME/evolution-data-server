@@ -3489,7 +3489,7 @@ e_reminder_watcher_timer_elapsed (EReminderWatcher *watcher)
 		GSList *past;
 		gpointer key, value;
 
-		last_notifies = g_hash_table_new_full (g_str_hash, g_str_equal, NULL, g_free);
+		last_notifies = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_free);
 
 		past = e_reminder_watcher_dup_past (watcher);
 
@@ -3507,7 +3507,7 @@ e_reminder_watcher_timer_elapsed (EReminderWatcher *watcher)
 					} else {
 						ptrigger = g_new0 (time_t, 1);
 						*ptrigger = e_cal_component_alarm_instance_get_time (rd->instance);
-						g_hash_table_insert (last_notifies, rd->source_uid, ptrigger);
+						g_hash_table_insert (last_notifies, g_strdup (rd->source_uid), ptrigger);
 					}
 				}
 			}
@@ -3527,7 +3527,7 @@ e_reminder_watcher_timer_elapsed (EReminderWatcher *watcher)
 					} else {
 						ptrigger = g_new0 (time_t, 1);
 						*ptrigger = e_cal_component_alarm_instance_get_time (rd->instance);
-						g_hash_table_insert (last_notifies, rd->source_uid, ptrigger);
+						g_hash_table_insert (last_notifies, g_strdup (rd->source_uid), ptrigger);
 					}
 				}
 			}
@@ -3550,7 +3550,6 @@ e_reminder_watcher_timer_elapsed (EReminderWatcher *watcher)
 			}
 		}
 
-		/* Destroy before the 'past', because keys are from its data */
 		g_hash_table_destroy (last_notifies);
 		g_slist_free_full (past, e_reminder_data_free);
 	}
