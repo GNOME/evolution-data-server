@@ -1853,25 +1853,40 @@ client_wait_for_connected_cancelled_cb (GCancellable *cancellable,
 }
 
 static void
+client_wait_for_connected_flag_clear (gpointer ptr)
+{
+	EFlag **pflag = ptr;
+
+	e_flag_free (*pflag);
+}
+
+static void
+client_wait_for_connected_flag_release (gpointer ptr,
+					GClosure *closure)
+{
+	g_atomic_rc_box_release_full (ptr, client_wait_for_connected_flag_clear);
+}
+
+static void
 client_wait_for_connected_notify_cb (ESource *source,
 				     GParamSpec *param,
-				     EFlag *flag)
+				     EFlag **pflag)
 {
-	g_return_if_fail (flag != NULL);
+	g_return_if_fail (pflag != NULL);
 
 	if (e_source_get_connection_status (source) == E_SOURCE_CONNECTION_STATUS_CONNECTED)
-		e_flag_set (flag);
+		e_flag_set (*pflag);
 }
 
 static void
 client_wait_for_connected_notify_online_cb (EClient *client,
 					    GParamSpec *param,
-					    EFlag *flag)
+					    EFlag **pflag)
 {
-	g_return_if_fail (flag != NULL);
+	g_return_if_fail (pflag != NULL);
 
 	if (!e_client_is_online (client))
-		e_flag_set (flag);
+		e_flag_set (*pflag);
 }
 
 /**
@@ -1899,6 +1914,7 @@ e_client_wait_for_connected_sync (EClient *client,
 				  GError **error)
 {
 	ESource *source;
+	EFlag **pflag;
 	EFlag *flag;
 	gulong cancellable_handler_id = 0;
 	gulong notify_connection_status_handler_id;
@@ -1909,7 +1925,10 @@ e_client_wait_for_connected_sync (EClient *client,
 	g_return_val_if_fail (E_IS_CLIENT (client), FALSE);
 
 	end_time = g_get_monotonic_time () + timeout_seconds * G_TIME_SPAN_SECOND;
-	flag = e_flag_new ();
+	/* a handler already running in another thread outlives the disconnect */
+	pflag = g_atomic_rc_box_new0 (EFlag *);
+	*pflag = e_flag_new ();
+	flag = *pflag;
 
 	if (cancellable) {
 		cancellable_handler_id = g_cancellable_connect (cancellable,
@@ -1918,10 +1937,12 @@ e_client_wait_for_connected_sync (EClient *client,
 
 	source = e_client_get_source (client);
 
-	notify_connection_status_handler_id = g_signal_connect (source, "notify::connection-status",
-		G_CALLBACK (client_wait_for_connected_notify_cb), flag);
-	notify_online_handler_id = g_signal_connect (client, "notify::online",
-		G_CALLBACK (client_wait_for_connected_notify_online_cb), flag);
+	notify_connection_status_handler_id = g_signal_connect_data (source, "notify::connection-status",
+		G_CALLBACK (client_wait_for_connected_notify_cb), g_atomic_rc_box_acquire (pflag),
+		client_wait_for_connected_flag_release, 0);
+	notify_online_handler_id = g_signal_connect_data (client, "notify::online",
+		G_CALLBACK (client_wait_for_connected_notify_online_cb), g_atomic_rc_box_acquire (pflag),
+		client_wait_for_connected_flag_release, 0);
 
 	while (success = e_source_get_connection_status (source) == E_SOURCE_CONNECTION_STATUS_CONNECTED ||
 			!e_client_is_online (client),
@@ -1944,7 +1965,7 @@ e_client_wait_for_connected_sync (EClient *client,
 	if (cancellable_handler_id > 0 && cancellable)
 		g_cancellable_disconnect (cancellable, cancellable_handler_id);
 
-	e_flag_free (flag);
+	g_atomic_rc_box_release_full (pflag, client_wait_for_connected_flag_clear);
 
 	success = e_source_get_connection_status (source) == E_SOURCE_CONNECTION_STATUS_CONNECTED;
 
