@@ -1388,8 +1388,8 @@ source_remove_notify_dbus_object_cb (ESource *source,
 		g_source_set_callback (
 			idle_source,
 			source_remove_main_loop_quit_cb,
-			g_main_loop_ref (remove_context->main_loop),
-			(GDestroyNotify) g_main_loop_unref);
+			remove_context->main_loop, NULL);
+		/* Unreferenced: an undispatched source would keep the loop and its context alive */
 		g_source_attach (idle_source, remove_context->main_context);
 		g_source_unref (idle_source);
 	}
@@ -1428,10 +1428,11 @@ source_remove_sync (ESource *source,
 	remove_context = remove_context_new ();
 	g_main_context_push_thread_default (remove_context->main_context);
 
-	notify_dbus_object_id = g_signal_connect (
+	/* A handler already running in the registry thread outlives the disconnect */
+	notify_dbus_object_id = g_signal_connect_data (
 		source, "notify::dbus-object",
 		G_CALLBACK (source_remove_notify_dbus_object_cb),
-		remove_context);
+		remove_context, (GClosureNotify) remove_context_free, 0);
 
 	e_dbus_source_removable_call_remove_sync (
 		dbus_interface, G_DBUS_CALL_FLAGS_NONE, -1, cancellable, &local_error);
@@ -1456,10 +1457,9 @@ source_remove_sync (ESource *source,
 		g_source_unref (timeout_source);
 	}
 
-	g_signal_handler_disconnect (source, notify_dbus_object_id);
-
 	g_main_context_pop_thread_default (remove_context->main_context);
-	remove_context_free (remove_context);
+
+	g_signal_handler_disconnect (source, notify_dbus_object_id);
 
 	g_object_unref (dbus_interface);
 
