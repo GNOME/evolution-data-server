@@ -713,6 +713,82 @@ test_multiple_messages (void)
 }
 
 static void
+test_refresh_after_prefetch (void)
+{
+	CamelSession *session;
+	CamelService *service;
+	CamelStore *store;
+	CamelFolder *folder;
+	CamelMimeMessage *fetched;
+	GPtrArray *uids;
+	gchar *uid_a, *uid;
+	GError *error = NULL;
+	gboolean success;
+
+	test_pop3_purge_mailbox ("test-prefetch-purge");
+	inject_message_into_maildir ("Prefetch Message A", "Body A.\n");
+
+	session = test_pop3_session_new ();
+	service = test_pop3_create_service (session, "test-prefetch-1");
+	store = CAMEL_STORE (service);
+
+	test_pop3_connect_service (service);
+
+	folder = camel_store_get_folder_sync (store, "inbox", 0, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_nonnull (folder);
+
+	uid_a = get_single_uid (folder);
+	g_object_unref (folder);
+
+	/* the server numbers A before B and C exist, so A is the first POP3 message */
+	inject_message_into_maildir ("Prefetch Message B", "Body B.\n");
+	inject_message_into_maildir ("Prefetch Message C", "Body C.\n");
+
+	test_pop3_reconnect_service (session, &service, "test-prefetch-2");
+	store = CAMEL_STORE (service);
+
+	folder = camel_store_get_folder_sync (store, "inbox", 0, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_nonnull (folder);
+
+	uids = camel_folder_dup_uids (folder);
+	g_assert_cmpint (uids->len, ==, 3);
+	g_ptr_array_unref (uids);
+
+	/* auto-fetch pipelines RETR for B and C and leaves them pending */
+	fetched = camel_folder_get_message_sync (folder, uid_a, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_nonnull (fetched);
+	g_assert_cmpstr (camel_mime_message_get_subject (fetched), ==, "Prefetch Message A");
+	g_object_unref (fetched);
+
+	success = camel_folder_refresh_info_sync (folder, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_true (success);
+	g_assert_cmpint (camel_folder_get_message_count (folder), ==, 3);
+
+	uids = camel_folder_dup_uids (folder);
+	g_assert_cmpint (uids->len, ==, 3);
+
+	uid = find_uid_by_subject (folder, uids, "Prefetch Message C");
+	g_assert_nonnull (uid);
+
+	fetched = camel_folder_get_message_sync (folder, uid, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_nonnull (fetched);
+	g_assert_cmpstr (camel_mime_message_get_subject (fetched), ==, "Prefetch Message C");
+	g_object_unref (fetched);
+	g_free (uid);
+
+	g_ptr_array_unref (uids);
+	g_free (uid_a);
+	g_object_unref (folder);
+
+	test_pop3_teardown (session, service);
+}
+
+static void
 test_invalid_uid_fetch (void)
 {
 	CamelSession *session;
@@ -1017,6 +1093,7 @@ main (gint argc,
 	g_test_add_func ("/Camel/POP3/FetchMessage", test_fetch_message);
 	g_test_add_func ("/Camel/POP3/UidStableAcrossReconnect", test_uid_stable_across_reconnect);
 	g_test_add_func ("/Camel/POP3/MultipleMessages", test_multiple_messages);
+	g_test_add_func ("/Camel/POP3/RefreshAfterPrefetch", test_refresh_after_prefetch);
 	g_test_add_func ("/Camel/POP3/InvalidUidFetch", test_invalid_uid_fetch);
 	g_test_add_func ("/Camel/POP3/OfflineOperations", test_offline_operations);
 	g_test_add_func ("/Camel/POP3/DeleteAndExpunge", test_delete_and_expunge);

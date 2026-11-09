@@ -627,7 +627,7 @@ pop3_folder_refresh_info_sync (CamelFolder *folder,
 	CamelPOP3Store *pop3_store;
 	CamelPOP3Folder *pop3_folder = (CamelPOP3Folder *) folder;
 	CamelPOP3Engine *pop3_engine;
-	CamelPOP3Command *pcl, *pcu = NULL;
+	CamelPOP3Command *pcl = NULL, *pcu = NULL;
 	gboolean success = TRUE;
 	GError *local_error = NULL;
 	gint i;
@@ -669,6 +669,9 @@ pop3_folder_refresh_info_sync (CamelFolder *folder,
 		for (i = 0; i < pop3_folder->uids->len; i++) {
 			CamelPOP3FolderInfo *fi = pop3_folder->uids->pdata[i];
 			if (fi->cmd) {
+				while (!local_error && camel_pop3_engine_iterate (pop3_engine, fi->cmd, cancellable, &local_error) > 0) {
+					; /* do nothing - iterating until end */
+				}
 				camel_pop3_engine_command_free (pop3_engine, fi->cmd);
 				fi->cmd = NULL;
 			}
@@ -688,12 +691,14 @@ pop3_folder_refresh_info_sync (CamelFolder *folder,
 	/* only used during setup */
 	pop3_folder->uids_id = g_hash_table_new (NULL, NULL);
 
-	pcl = camel_pop3_engine_command_new (
-		pop3_engine,
-		CAMEL_POP3_COMMAND_MULTI,
-		cmd_list, folder,
-		cancellable, &local_error,
-		"LIST\r\n");
+	if (!local_error) {
+		pcl = camel_pop3_engine_command_new (
+			pop3_engine,
+			CAMEL_POP3_COMMAND_MULTI,
+			cmd_list, folder,
+			cancellable, &local_error,
+			"LIST\r\n");
+	}
 	if (!local_error && pop3_engine && (pop3_engine->capa & CAMEL_POP3_CAP_UIDL) != 0)
 		pcu = camel_pop3_engine_command_new (
 			pop3_engine,
