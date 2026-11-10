@@ -147,13 +147,14 @@ cmd_list (CamelPOP3Engine *pe,
 				fi->size = size;
 				fi->id = id;
 				fi->index = ((CamelPOP3Folder *) folder)->uids->len;
-				if ((pe->capa & CAMEL_POP3_CAP_UIDL) == 0)
+				if ((pe->capa & CAMEL_POP3_CAP_UIDL) == 0) {
 					fi->cmd = camel_pop3_engine_command_new (
 						pe,
 						CAMEL_POP3_COMMAND_MULTI,
 						cmd_builduid, fi,
 						cancellable, error,
 						"TOP %u 0\r\n", id);
+				}
 				g_ptr_array_add (pop3_folder->uids, fi);
 				g_hash_table_insert (
 					pop3_folder->uids_id,
@@ -232,8 +233,9 @@ pop3_folder_dispose (GObject *object)
 
 				pop3_engine = camel_pop3_store_ref_engine (pop3_store);
 
-				while (camel_pop3_engine_iterate (pop3_engine, fi[0]->cmd, NULL, NULL) > 0)
-					;
+				while (camel_pop3_engine_iterate (pop3_engine, fi[0]->cmd, NULL, NULL) > 0) {
+					; /* do nothing - iterating until end */
+				}
 				camel_pop3_engine_command_free (pop3_engine, fi[0]->cmd);
 
 				g_clear_object (&pop3_engine);
@@ -459,8 +461,9 @@ pop3_folder_get_message_internal_sync (CamelFolder *folder,
 	 * & then retrieve from cache, otherwise, start a new one, and similar */
 
 	if (fi->cmd != NULL) {
-		while ((i = camel_pop3_engine_iterate (pop3_engine, fi->cmd, cancellable, error)) > 0)
-			;
+		while ((i = camel_pop3_engine_iterate (pop3_engine, fi->cmd, cancellable, error)) > 0) {
+			; /* do nothing - iterating until end */
+		}
 
 		/* getting error code? */
 		/*g_warn_if_fail (fi->cmd->state == CAMEL_POP3_COMMAND_DATA);*/
@@ -544,8 +547,9 @@ pop3_folder_get_message_internal_sync (CamelFolder *folder,
 		}
 
 		/* now wait for the first one to finish */
-		while (!local_error && (i = camel_pop3_engine_iterate (pop3_engine, pcr, cancellable, &local_error)) > 0)
-			;
+		while (!local_error && (i = camel_pop3_engine_iterate (pop3_engine, pcr, cancellable, &local_error)) > 0) {
+			; /* do nothing - iterating until end */
+		}
 
 		/* getting error code? */
 		/*g_warn_if_fail (pcr->state == CAMEL_POP3_COMMAND_DATA);*/
@@ -564,14 +568,15 @@ pop3_folder_get_message_internal_sync (CamelFolder *folder,
 			g_clear_object (&stream);
 			stream = camel_pop3_store_cache_get (pop3_store, fi->uid, error);
 			if (stream == NULL) {
-				if (!*error)
+				if (!*error) {
 					g_set_error (
 						error, CAMEL_ERROR, CAMEL_ERROR_GENERIC,
 						_("Cannot get message %s: %s"), uid,
 						_("Unknown reason"));
-				else
+				} else {
 					g_prefix_error (
 						error, _("Cannot get message %s: "), uid);
+				}
 				goto done;
 			}
 		} else {
@@ -699,15 +704,17 @@ pop3_folder_refresh_info_sync (CamelFolder *folder,
 			cancellable, &local_error,
 			"LIST\r\n");
 	}
-	if (!local_error && pop3_engine && (pop3_engine->capa & CAMEL_POP3_CAP_UIDL) != 0)
+	if (!local_error && pop3_engine && (pop3_engine->capa & CAMEL_POP3_CAP_UIDL) != 0) {
 		pcu = camel_pop3_engine_command_new (
 			pop3_engine,
 			CAMEL_POP3_COMMAND_MULTI,
 			cmd_uidl, folder,
 			cancellable, &local_error,
 			"UIDL\r\n");
-	while (!local_error && (i = camel_pop3_engine_iterate (pop3_engine, NULL, cancellable, &local_error)) > 0)
-		;
+	}
+	while (!local_error && (i = camel_pop3_engine_iterate (pop3_engine, NULL, cancellable, &local_error)) > 0) {
+		; /* do nothing - iterating until end */
+	}
 
 	if (local_error) {
 		g_propagate_error (error, local_error);
@@ -962,8 +969,9 @@ pop3_folder_synchronize_sync (CamelFolder *folder,
 		fi = pop3_folder->uids->pdata[i];
 		/* busy already?  wait for that to finish first */
 		if (fi->cmd) {
-			while (camel_pop3_engine_iterate (pop3_engine, fi->cmd, cancellable, NULL) > 0)
-				;
+			while (camel_pop3_engine_iterate (pop3_engine, fi->cmd, cancellable, NULL) > 0) {
+				; /* do nothing - iterating until end */
+			}
 			camel_pop3_engine_command_free (pop3_engine, fi->cmd);
 			fi->cmd = NULL;
 		}
@@ -995,8 +1003,9 @@ pop3_folder_synchronize_sync (CamelFolder *folder,
 		fi = pop3_folder->uids->pdata[i];
 		/* wait for delete commands to finish */
 		if (fi->cmd) {
-			while (camel_pop3_engine_iterate (pop3_engine, fi->cmd, cancellable, NULL) > 0)
-				;
+			while (camel_pop3_engine_iterate (pop3_engine, fi->cmd, cancellable, NULL) > 0) {
+				; /* do nothing - iterating until end */
+			}
 			camel_pop3_engine_command_free (pop3_engine, fi->cmd);
 			fi->cmd = NULL;
 		}
@@ -1257,8 +1266,9 @@ camel_pop3_folder_delete_old (CamelFolder *folder,
 		fi = pop3_folder->uids->pdata[i];
 		/* wait for delete commands to finish */
 		if (fi->cmd) {
-			while (camel_pop3_engine_iterate (pop3_engine, fi->cmd, cancellable, NULL) > 0)
-				;
+			while (camel_pop3_engine_iterate (pop3_engine, fi->cmd, cancellable, NULL) > 0) {
+				; /* do nothing - iterating until end */
+			}
 			camel_pop3_engine_command_free (pop3_engine, fi->cmd);
 			fi->cmd = NULL;
 		}
