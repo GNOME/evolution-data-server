@@ -1806,45 +1806,102 @@ test_folder_view_rows_inserted_into_collapsed_thread (void)
 
 static gint64 make_timestamp (gint year, gint month, gint day, gint hour);
 
+typedef struct {
+	gboolean inserted;
+	guint first;
+	guint last;
+} RowOp;
+
 static void
-test_folder_view_rows_grouped_header_churn (void)
+capture_rows_inserted_op_cb (CamelFolderView *view,
+			     guint first_row,
+			     guint last_row,
+			     gpointer user_data)
 {
-	CamelStore *store;
-	CamelFolder *folder;
-	CamelFolderView *view;
-	CamelFolderChangeInfo *changes;
-	GArray *inserted_ranges;
-	GArray *removed_ranges;
-	gulong inserted_id, removed_id;
-	gchar *part_h;
+	RowOp op = { TRUE, first_row, last_row };
+
+	g_array_append_val ((GArray *) user_data, op);
+}
+
+static void
+capture_rows_removed_op_cb (CamelFolderView *view,
+			    guint first_row,
+			    guint last_row,
+			    gpointer user_data)
+{
+	RowOp op = { FALSE, first_row, last_row };
+
+	g_array_append_val ((GArray *) user_data, op);
+}
+
+static gchar *
+row_identity (CamelFolderView *view,
+	      guint row)
+{
+	if (camel_folder_view_is_group_row (view, row))
+		return g_strconcat ("group:", camel_folder_view_get_group_label (view, row), NULL);
+
+	return g_strdup (camel_folder_view_row_get_uid (camel_folder_view_get_row (view, row)));
+}
+
+static GPtrArray *
+snapshot_rows (CamelFolderView *view)
+{
+	GPtrArray *rows = g_ptr_array_new_with_free_func (g_free);
+	guint ii;
+
+	for (ii = 0; ii < camel_folder_view_get_row_count (view); ii++) {
+		g_ptr_array_add (rows, row_identity (view, ii));
+	}
+
+	return rows;
+}
+
+/* Applies the row signals to the old rows; the result must equal the new rows */
+static void
+assert_row_ops_replay (CamelFolderView *view,
+		       GPtrArray *old_rows,
+		       GArray *ops)
+{
+	GPtrArray *new_rows = snapshot_rows (view);
+	guint ii, jj;
+
+	for (ii = 0; ii < ops->len; ii++) {
+		RowOp op = g_array_index (ops, RowOp, ii);
+
+		g_assert_cmpuint (op.first, <=, op.last);
+
+		if (op.inserted) {
+			g_assert_cmpuint (op.first, <=, old_rows->len);
+			g_assert_cmpuint (op.last, <, new_rows->len);
+
+			for (jj = op.first; jj <= op.last; jj++) {
+				g_ptr_array_insert (old_rows, jj, g_strdup (g_ptr_array_index (new_rows, jj)));
+			}
+		} else {
+			g_assert_cmpuint (op.last, <, old_rows->len);
+			g_ptr_array_remove_range (old_rows, op.first, op.last - op.first + 1);
+		}
+	}
+
+	g_assert_cmpuint (old_rows->len, ==, new_rows->len);
+
+	for (ii = 0; ii < new_rows->len; ii++) {
+		g_assert_cmpstr (g_ptr_array_index (old_rows, ii), ==, g_ptr_array_index (new_rows, ii));
+	}
+
+	g_ptr_array_unref (new_rows);
+}
+
+static void
+add_message_h (CamelFolder *folder)
+{
 	gint64 now, new_dsent;
 	gint now_year;
 	GDateTime *dt_now;
-	const RowRange expected_removed[] = { { 0, 0 } };
-	const RowRange expected_inserted[] = { { 0, 2 } };
+	gchar *part_h;
 
-	store = test_store_new ();
-	folder = create_test_folder (store, "f1");
-	add_flat_messages (folder);
-
-	view = camel_folder_view_new (folder, TRUE);
-	camel_folder_view_set_threading (view, CAMEL_FOLDER_VIEW_THREADING_NONE);
-	camel_folder_view_set_group_by (view, CAMEL_FOLDER_VIEW_GROUP_BY_DATE_SENT);
-	camel_folder_view_set_sort (view, CAMEL_FOLDER_VIEW_COLUMN_DATE_SENT, CAMEL_SORT_DESCENDING);
-	camel_folder_view_rebuild_sync (view, NULL, NULL);
-
-	/* All 7 messages are from 1970 ("Older"): one header + 7 rows */
-	g_assert_cmpuint (camel_folder_view_get_row_count (view), ==, 8);
-	g_assert_true (camel_folder_view_is_group_row (view, 0));
-
-	inserted_ranges = g_array_new (FALSE, FALSE, sizeof (RowRange));
-	removed_ranges = g_array_new (FALSE, FALSE, sizeof (RowRange));
-	inserted_id = g_signal_connect (view, "rows-inserted", G_CALLBACK (capture_row_range_cb), inserted_ranges);
-	removed_id = g_signal_connect (view, "rows-removed", G_CALLBACK (capture_row_range_cb), removed_ranges);
-
-	/* Add a message dated a few years ago: a brand new group that, under
-	 * descending sort, lands *before* "Older" - pushing its header (and
-	 * all 7 of its messages) down, even though none of them changed. */
+	/* dated a few years ago: a group of its own before "Older" under descending sort */
 	now = g_get_real_time () / G_USEC_PER_SEC;
 	dt_now = g_date_time_new_from_unix_local (now);
 	now_year = g_date_time_get_year (dt_now);
@@ -1858,23 +1915,196 @@ test_folder_view_rows_grouped_header_churn (void)
 		"part", part_h, "",
 		NULL);
 	g_free (part_h);
+}
+
+/* Adds (or with shrink removes) message "h", which opens (or empties) a group
+ * before "Older". Without expected_ops, the signals are checked by replaying
+ * them, and only the header and the message may be reported. */
+static void
+rows_grouped_header_churn_run (CamelFolderViewThreading threading,
+			       gboolean shrink,
+			       const RowOp *expected_ops,
+			       guint n_expected_ops)
+{
+	CamelStore *store;
+	CamelFolder *folder;
+	CamelFolderView *view;
+	CamelFolderChangeInfo *changes;
+	GPtrArray *old_rows;
+	GArray *ops;
+	gulong inserted_id, removed_id;
+
+	store = test_store_new ();
+	folder = create_test_folder (store, "f1");
+	add_flat_messages (folder);
+
+	if (shrink)
+		add_message_h (folder);
+
+	view = camel_folder_view_new (folder, TRUE);
+	camel_folder_view_set_threading (view, threading);
+	camel_folder_view_set_group_by (view, CAMEL_FOLDER_VIEW_GROUP_BY_DATE_SENT);
+	camel_folder_view_set_sort (view, CAMEL_FOLDER_VIEW_COLUMN_DATE_SENT, CAMEL_SORT_DESCENDING);
+	camel_folder_view_rebuild_sync (view, NULL, NULL);
+
+	/* the 7 flat messages are from 1970 ("Older"); "h" adds a header and a row */
+	g_assert_cmpuint (camel_folder_view_get_row_count (view), ==, shrink ? 10 : 8);
+	g_assert_true (camel_folder_view_is_group_row (view, 0));
+
+	old_rows = snapshot_rows (view);
+	ops = g_array_new (FALSE, FALSE, sizeof (RowOp));
+	inserted_id = g_signal_connect (view, "rows-inserted", G_CALLBACK (capture_rows_inserted_op_cb), ops);
+	removed_id = g_signal_connect (view, "rows-removed", G_CALLBACK (capture_rows_removed_op_cb), ops);
 
 	changes = camel_folder_change_info_new ();
-	camel_folder_change_info_add_uid (changes, "h");
+
+	if (shrink) {
+		camel_folder_summary_remove_uid (camel_folder_get_folder_summary (folder), "h");
+		camel_folder_change_info_remove_uid (changes, "h");
+	} else {
+		add_message_h (folder);
+		camel_folder_change_info_add_uid (changes, "h");
+	}
+
 	camel_folder_changed (folder, changes);
 	camel_folder_change_info_free (changes);
 
 	wait_for_folder_changed (view);
 
-	/* 2 headers + 8 messages */
-	g_assert_cmpuint (camel_folder_view_get_row_count (view), ==, 10);
-	assert_row_ranges (removed_ranges, expected_removed, G_N_ELEMENTS (expected_removed), "rows_grouped_header_churn (removed)");
-	assert_row_ranges (inserted_ranges, expected_inserted, G_N_ELEMENTS (expected_inserted), "rows_grouped_header_churn (inserted)");
+	g_assert_cmpuint (camel_folder_view_get_row_count (view), ==, shrink ? 8 : 10);
+
+	if (expected_ops) {
+		guint ii;
+
+		g_assert_cmpuint (ops->len, ==, n_expected_ops);
+
+		for (ii = 0; ii < n_expected_ops; ii++) {
+			RowOp op = g_array_index (ops, RowOp, ii);
+
+			g_assert_cmpint (op.inserted, ==, expected_ops[ii].inserted);
+			g_assert_cmpuint (op.first, ==, expected_ops[ii].first);
+			g_assert_cmpuint (op.last, ==, expected_ops[ii].last);
+		}
+	} else {
+		guint ii, n_rows = 0;
+
+		for (ii = 0; ii < ops->len; ii++) {
+			RowOp op = g_array_index (ops, RowOp, ii);
+
+			g_assert_cmpint (op.inserted, ==, !shrink);
+			n_rows += op.last - op.first + 1;
+		}
+
+		g_assert_cmpuint (n_rows, ==, 2);
+		assert_row_ops_replay (view, old_rows, ops);
+	}
 
 	g_signal_handler_disconnect (view, inserted_id);
 	g_signal_handler_disconnect (view, removed_id);
-	g_array_unref (inserted_ranges);
-	g_array_unref (removed_ranges);
+	g_array_unref (ops);
+	g_ptr_array_unref (old_rows);
+
+	g_clear_object (&view);
+	g_clear_object (&folder);
+	g_clear_object (&store);
+}
+
+static void
+test_folder_view_rows_grouped_header_churn (void)
+{
+	const RowOp expected_ops[] = { { FALSE, 0, 0 }, { TRUE, 0, 2 } };
+
+	rows_grouped_header_churn_run (CAMEL_FOLDER_VIEW_THREADING_NONE, FALSE, expected_ops, G_N_ELEMENTS (expected_ops));
+}
+
+static void
+test_folder_view_rows_grouped_header_churn_threaded (void)
+{
+	rows_grouped_header_churn_run (CAMEL_FOLDER_VIEW_THREADING_FULL, FALSE, NULL, 0);
+}
+
+static void
+test_folder_view_rows_grouped_header_shrink_threaded (void)
+{
+	rows_grouped_header_churn_run (CAMEL_FOLDER_VIEW_THREADING_FULL, TRUE, NULL, 0);
+}
+
+/* Sorted by subject, "m" splits "Older" into two groups with the same label;
+ * adding "z" at the end must not report the first "Older" header. */
+static void
+test_folder_view_rows_grouped_repeated_label_threaded (void)
+{
+	CamelStore *store;
+	CamelFolder *folder;
+	CamelFolderView *view;
+	CamelFolderChangeInfo *changes;
+	GDateTime *dt_now;
+	GPtrArray *old_rows;
+	GArray *ops;
+	RowOp op;
+	gchar *part;
+	gint64 dsent;
+	gulong inserted_id, removed_id;
+
+	store = test_store_new ();
+	folder = create_test_folder (store, "f1");
+	add_flat_messages (folder);
+
+	dt_now = g_date_time_new_now_local ();
+	dsent = make_timestamp (g_date_time_get_year (dt_now) - 3, 6, 15, 12);
+	g_date_time_unref (dt_now);
+
+	part = test_build_part_string (831, NULL, 0);
+	test_add_messages (folder,
+		"uid", "m", "subject", "Dolly", "from", "molly@test.com",
+		"dsent", dsent, "dreceived", dsent,
+		"part", part, "",
+		NULL);
+	g_free (part);
+
+	view = camel_folder_view_new (folder, TRUE);
+	camel_folder_view_set_threading (view, CAMEL_FOLDER_VIEW_THREADING_FULL);
+	camel_folder_view_set_group_by (view, CAMEL_FOLDER_VIEW_GROUP_BY_DATE_SENT);
+	camel_folder_view_set_sort (view, CAMEL_FOLDER_VIEW_COLUMN_SUBJECT, CAMEL_SORT_ASCENDING);
+	camel_folder_view_rebuild_sync (view, NULL, NULL);
+
+	/* Older, a-d, <year>, m, Older, e-g */
+	g_assert_cmpuint (camel_folder_view_get_row_count (view), ==, 11);
+	g_assert_true (camel_folder_view_is_group_row (view, 7));
+	g_assert_cmpstr (camel_folder_view_get_group_label (view, 7), ==, camel_folder_view_get_group_label (view, 0));
+
+	old_rows = snapshot_rows (view);
+	ops = g_array_new (FALSE, FALSE, sizeof (RowOp));
+	inserted_id = g_signal_connect (view, "rows-inserted", G_CALLBACK (capture_rows_inserted_op_cb), ops);
+	removed_id = g_signal_connect (view, "rows-removed", G_CALLBACK (capture_rows_removed_op_cb), ops);
+
+	part = test_build_part_string (832, NULL, 0);
+	test_add_messages (folder,
+		"uid", "z", "subject", "Zulu", "from", "zoe@test.com",
+		"dsent", (gint64) 1000700, "dreceived", (gint64) 1000710,
+		"part", part, "",
+		NULL);
+	g_free (part);
+
+	changes = camel_folder_change_info_new ();
+	camel_folder_change_info_add_uid (changes, "z");
+	camel_folder_changed (folder, changes);
+	camel_folder_change_info_free (changes);
+
+	wait_for_folder_changed (view);
+
+	g_assert_cmpuint (camel_folder_view_get_row_count (view), ==, 12);
+	g_assert_cmpuint (ops->len, ==, 1);
+	op = g_array_index (ops, RowOp, 0);
+	g_assert_true (op.inserted);
+	g_assert_cmpuint (op.first, ==, 11);
+	g_assert_cmpuint (op.last, ==, 11);
+	assert_row_ops_replay (view, old_rows, ops);
+
+	g_signal_handler_disconnect (view, inserted_id);
+	g_signal_handler_disconnect (view, removed_id);
+	g_array_unref (ops);
+	g_ptr_array_unref (old_rows);
 
 	g_clear_object (&view);
 	g_clear_object (&folder);
@@ -5145,6 +5375,9 @@ main (gint argc,
 	g_test_add_func ("/Camel/CamelFolderView/ThreadSubjectIncremental", test_folder_view_thread_subject_incremental);
 	g_test_add_func ("/Camel/CamelFolderView/RowsInsertedIntoCollapsedThread", test_folder_view_rows_inserted_into_collapsed_thread);
 	g_test_add_func ("/Camel/CamelFolderView/RowsGroupedHeaderChurn", test_folder_view_rows_grouped_header_churn);
+	g_test_add_func ("/Camel/CamelFolderView/RowsGroupedHeaderChurnThreaded", test_folder_view_rows_grouped_header_churn_threaded);
+	g_test_add_func ("/Camel/CamelFolderView/RowsGroupedHeaderShrinkThreaded", test_folder_view_rows_grouped_header_shrink_threaded);
+	g_test_add_func ("/Camel/CamelFolderView/RowsGroupedRepeatedLabelThreaded", test_folder_view_rows_grouped_repeated_label_threaded);
 	g_test_add_func ("/Camel/CamelFolderView/ThreadLatest", test_folder_view_thread_latest);
 	g_test_add_func ("/Camel/CamelFolderView/FlatThreadLatestRoot", test_folder_view_flat_thread_latest_root);
 	g_test_add_func ("/Camel/CamelFolderView/FlatThreadsRootIsStarter", test_folder_view_flat_threads_root_is_starter);

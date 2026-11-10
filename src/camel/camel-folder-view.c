@@ -3982,6 +3982,109 @@ folder_view_gather_reposition_candidates (GHashTable *old_uid_to_node,
 	return candidates;
 }
 
+static const gchar *
+view_row_diff_key (ViewRow *row)
+{
+	return row->is_group ? row->group_label : camel_message_info_get_uid (row->info);
+}
+
+/* Rows kept in the same relative order (a longest increasing subsequence
+ * of their new positions) get no signal; all other old rows are removed
+ * and all other new rows are inserted. */
+static void
+folder_view_diff_visible_rows (GPtrArray *old_rows,
+                               GPtrArray *new_rows,
+                               GArray *removed_positions,
+                               GArray *inserted_positions)
+{
+	GHashTable *new_messages, *new_groups;
+	guint *new_index, *next_same, *tails, *prev;
+	gboolean *old_kept, *new_kept;
+	guint ii, n_tails = 0;
+
+	new_messages = g_hash_table_new (g_str_hash, g_str_equal);
+	new_groups = g_hash_table_new (g_str_hash, g_str_equal);
+	next_same = g_new0 (guint, new_rows->len);
+
+	/* each key maps to its first new position, next_same chains repeated group labels */
+	for (ii = new_rows->len; ii > 0; ii--) {
+		ViewRow *row = g_ptr_array_index (new_rows, ii - 1);
+		GHashTable *table = row->is_group ? new_groups : new_messages;
+		const gchar *key = view_row_diff_key (row);
+
+		next_same[ii - 1] = GPOINTER_TO_UINT (g_hash_table_lookup (table, key));
+		g_hash_table_insert (table, (gpointer) key, GUINT_TO_POINTER (ii));
+	}
+
+	new_index = g_new (guint, old_rows->len);
+	tails = g_new (guint, old_rows->len);
+	prev = g_new (guint, old_rows->len);
+	old_kept = g_new0 (gboolean, old_rows->len);
+	new_kept = g_new0 (gboolean, new_rows->len);
+
+	for (ii = 0; ii < old_rows->len; ii++) {
+		ViewRow *row = g_ptr_array_index (old_rows, ii);
+		GHashTable *table = row->is_group ? new_groups : new_messages;
+		const gchar *key = view_row_diff_key (row);
+		guint lo = 0, hi = n_tails;
+
+		new_index[ii] = GPOINTER_TO_UINT (g_hash_table_lookup (table, key));
+
+		if (!new_index[ii])
+			continue;
+
+		if (next_same[new_index[ii] - 1])
+			g_hash_table_insert (table, (gpointer) key, GUINT_TO_POINTER (next_same[new_index[ii] - 1]));
+		else
+			g_hash_table_remove (table, key);
+
+		while (lo < hi) {
+			guint mid = (lo + hi) / 2;
+
+			if (new_index[tails[mid]] < new_index[ii])
+				lo = mid + 1;
+			else
+				hi = mid;
+		}
+
+		prev[ii] = lo > 0 ? tails[lo - 1] : G_MAXUINT;
+		tails[lo] = ii;
+
+		if (lo == n_tails)
+			n_tails++;
+	}
+
+	for (ii = n_tails ? tails[n_tails - 1] : G_MAXUINT; ii != G_MAXUINT; ii = prev[ii]) {
+		old_kept[ii] = TRUE;
+		new_kept[new_index[ii] - 1] = TRUE;
+	}
+
+	for (ii = 0; ii < old_rows->len; ii++) {
+		if (!old_kept[ii])
+			g_array_append_val (removed_positions, ii);
+	}
+
+	for (ii = 0; ii < new_rows->len; ii++) {
+		if (!new_kept[ii])
+			g_array_append_val (inserted_positions, ii);
+	}
+
+	g_hash_table_destroy (new_messages);
+	g_hash_table_destroy (new_groups);
+	g_free (new_index);
+	g_free (next_same);
+	g_free (tails);
+	g_free (prev);
+	g_free (old_kept);
+	g_free (new_kept);
+}
+
+static gboolean
+view_rows_have_groups (GPtrArray *rows)
+{
+	return rows->len > 0 && ((ViewRow *) g_ptr_array_index (rows, 0))->is_group;
+}
+
 static gboolean
 folder_view_apply_threaded_changes_in_main_thread (gpointer user_data)
 {
@@ -3990,26 +4093,32 @@ folder_view_apply_threaded_changes_in_main_thread (gpointer user_data)
 	GArray *removed_positions;
 	GArray *inserted_positions;
 	GArray *changed_positions;
+	guint old_count = self->visible_rows->len;
 	guint ii;
 
 	removed_positions = g_array_new (FALSE, FALSE, sizeof (guint));
 	inserted_positions = g_array_new (FALSE, FALSE, sizeof (guint));
 	changed_positions = g_array_new (FALSE, FALSE, sizeof (guint));
 
-	for (ii = 0; ii < data->candidate_uids->len; ii++) {
-		const gchar *uid = g_ptr_array_index (data->candidate_uids, ii);
-		ViewRow *old_row = g_hash_table_lookup (self->current_gen->uid_to_node, uid);
-		ViewRow *new_row = g_hash_table_lookup (data->workspace.uid_to_node, uid);
-		gboolean was_visible = old_row && view_row_is_visible_in (self->visible_rows, old_row);
-		gboolean is_visible = new_row && view_row_is_visible_in (data->new_visible_rows, new_row);
+	if (view_rows_have_groups (self->visible_rows) || view_rows_have_groups (data->new_visible_rows)) {
+		/* the candidates do not cover the group header rows */
+		folder_view_diff_visible_rows (self->visible_rows, data->new_visible_rows, removed_positions, inserted_positions);
+	} else {
+		for (ii = 0; ii < data->candidate_uids->len; ii++) {
+			const gchar *uid = g_ptr_array_index (data->candidate_uids, ii);
+			ViewRow *old_row = g_hash_table_lookup (self->current_gen->uid_to_node, uid);
+			ViewRow *new_row = g_hash_table_lookup (data->workspace.uid_to_node, uid);
+			gboolean was_visible = old_row && view_row_is_visible_in (self->visible_rows, old_row);
+			gboolean is_visible = new_row && view_row_is_visible_in (data->new_visible_rows, new_row);
 
-		if (was_visible && !is_visible) {
-			g_array_append_val (removed_positions, old_row->visible_index);
-		} else if (!was_visible && is_visible) {
-			g_array_append_val (inserted_positions, new_row->visible_index);
-		} else if (was_visible && is_visible && old_row->visible_index != new_row->visible_index) {
-			g_array_append_val (removed_positions, old_row->visible_index);
-			g_array_append_val (inserted_positions, new_row->visible_index);
+			if (was_visible && !is_visible) {
+				g_array_append_val (removed_positions, old_row->visible_index);
+			} else if (!was_visible && is_visible) {
+				g_array_append_val (inserted_positions, new_row->visible_index);
+			} else if (was_visible && is_visible && old_row->visible_index != new_row->visible_index) {
+				g_array_append_val (removed_positions, old_row->visible_index);
+				g_array_append_val (inserted_positions, new_row->visible_index);
+			}
 		}
 	}
 
@@ -4032,7 +4141,7 @@ folder_view_apply_threaded_changes_in_main_thread (gpointer user_data)
 	emit_row_range_signals (self, inserted_positions, SIGNAL_ROWS_INSERTED, FALSE);
 	emit_row_range_signals (self, changed_positions, SIGNAL_ROWS_CHANGED, FALSE);
 
-	if (data->has_removes || data->has_adds)
+	if (data->has_removes || data->has_adds || old_count != self->visible_rows->len)
 		g_signal_emit (self, signals[SIGNAL_ROW_COUNT_CHANGED], 0);
 
 	g_array_unref (removed_positions);
