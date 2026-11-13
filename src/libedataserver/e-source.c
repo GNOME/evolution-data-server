@@ -2525,7 +2525,7 @@ __e_source_private_replace_dbus_object (ESource *source,
 			g_object_unref (dbus_source);
 		}
 
-		g_signal_handlers_disconnect_by_func (source->priv->dbus_object, e_source_dbus_object_notify_source_cb, source);
+		g_signal_handlers_disconnect_by_data (source->priv->dbus_object, source);
 	}
 
 	g_clear_object (&source->priv->dbus_object);

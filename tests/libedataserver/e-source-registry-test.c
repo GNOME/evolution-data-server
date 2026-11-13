@@ -119,6 +119,41 @@ test_remove_source (ETestServerFixture *fixture,
 }
 
 static gboolean
+test_remove_source_dbus_handlers_idle_cb (gpointer user_data)
+{
+	ETestServerFixture *fixture = user_data;
+	GDBusObject *dbus_object;
+	ESource *source;
+
+	source = create_source (fixture->registry);
+	g_assert_nonnull (source);
+
+	dbus_object = e_source_ref_dbus_object (source);
+	g_assert_nonnull (dbus_object);
+
+	g_assert_true (remove_source (fixture->registry, source));
+	g_assert_null (e_source_ref_dbus_object (source));
+
+	/* The ESource must not keep any handler on the D-Bus object it dropped */
+	g_assert_cmpuint (g_signal_handler_find (dbus_object, G_SIGNAL_MATCH_DATA, 0, 0, NULL, NULL, source), ==, 0);
+
+	g_clear_object (&dbus_object);
+	g_clear_object (&source);
+
+	g_main_loop_quit (fixture->loop);
+
+	return G_SOURCE_REMOVE;
+}
+
+static void
+test_remove_source_dbus_handlers (ETestServerFixture *fixture,
+                                  gconstpointer user_data)
+{
+	g_idle_add (test_remove_source_dbus_handlers_idle_cb, fixture);
+	g_main_loop_run (fixture->loop);
+}
+
+static gboolean
 test_source_groups_idle_cb (gpointer user_data)
 {
 	ETestServerFixture *fixture = user_data;
@@ -240,6 +275,13 @@ main (gint argc,
 		ETestServerFixture, &test_closure,
 		e_test_server_utils_setup,
 		test_remove_source,
+		e_test_server_utils_teardown);
+
+	g_test_add (
+		"/e-source-registry-test/RemoveSourceDBusHandlers",
+		ETestServerFixture, &test_closure,
+		e_test_server_utils_setup,
+		test_remove_source_dbus_handlers,
 		e_test_server_utils_teardown);
 
 	g_test_add (
