@@ -2,6 +2,8 @@
  * SPDX-License-Identifier: LGPL-2.0-or-later
  */
 
+#include "evolution-data-server-config.h"
+
 #include "e-test-server-utils.h"
 
 #include <libedataserver/libedataserver.h>
@@ -254,6 +256,100 @@ test_source_groups (ETestServerFixture *fixture,
 	g_main_loop_run (fixture->loop);
 }
 
+static void
+test_source_changed_cb (ESource *source,
+                        gpointer user_data)
+{
+	gboolean *changed = user_data;
+
+	*changed = TRUE;
+}
+
+static gboolean
+test_reload_interfaces_idle_cb (gpointer user_data)
+{
+	ETestServerFixture *fixture = user_data;
+	GDBusConnection *connection;
+	GDBusObject *old_dbus_object;
+	GDBusObject *new_dbus_object = NULL;
+	GDBusInterface *interface;
+	GVariant *result;
+	ESource *source;
+	gboolean changed = FALSE;
+	gulong handler_id;
+	gint64 end_time;
+	GError *local_error = NULL;
+
+	source = create_source (fixture->registry);
+	g_assert_nonnull (source);
+
+	old_dbus_object = e_source_ref_dbus_object (source);
+	g_assert_nonnull (old_dbus_object);
+
+	/* Restart the registry service */
+	connection = g_bus_get_sync (G_BUS_TYPE_SESSION, NULL, &local_error);
+	g_assert_no_error (local_error);
+
+	result = g_dbus_connection_call_sync (connection, SOURCES_DBUS_SERVICE_NAME,
+		"/org/gnome/evolution/dataserver/SourceManager", "org.gnome.evolution.dataserver.SourceManager",
+		"Reload", NULL, NULL, G_DBUS_CALL_FLAGS_NONE, -1, NULL, &local_error);
+	g_assert_no_error (local_error);
+	g_variant_unref (result);
+
+	end_time = g_get_monotonic_time () + 10 * G_USEC_PER_SEC;
+	while (g_get_monotonic_time () < end_time) {
+		new_dbus_object = e_source_ref_dbus_object (source);
+		if (new_dbus_object && new_dbus_object != old_dbus_object)
+			break;
+		g_clear_object (&new_dbus_object);
+		g_main_context_iteration (NULL, FALSE);
+		g_usleep (10000);
+	}
+
+	g_assert_nonnull (new_dbus_object);
+	g_assert_true (new_dbus_object != old_dbus_object);
+
+	while (g_main_context_iteration (NULL, FALSE)) {
+	}
+
+	handler_id = g_signal_connect (source, "changed", G_CALLBACK (test_source_changed_cb), &changed);
+
+	interface = g_dbus_object_get_interface (new_dbus_object, "org.gnome.evolution.dataserver.Source");
+	g_assert_nonnull (interface);
+
+	g_signal_emit_by_name (new_dbus_object, "interface-added", interface);
+
+	end_time = g_get_monotonic_time () + 2 * G_USEC_PER_SEC;
+	while (!changed && g_get_monotonic_time () < end_time) {
+		g_main_context_iteration (NULL, FALSE);
+		g_usleep (10000);
+	}
+
+	g_signal_handler_disconnect (source, handler_id);
+
+	g_assert_true (changed);
+
+	g_assert_true (remove_source (fixture->registry, source));
+
+	g_clear_object (&interface);
+	g_clear_object (&new_dbus_object);
+	g_clear_object (&old_dbus_object);
+	g_clear_object (&connection);
+	g_clear_object (&source);
+
+	g_main_loop_quit (fixture->loop);
+
+	return G_SOURCE_REMOVE;
+}
+
+static void
+test_reload_interfaces (ETestServerFixture *fixture,
+                        gconstpointer user_data)
+{
+	g_idle_add (test_reload_interfaces_idle_cb, fixture);
+	g_main_loop_run (fixture->loop);
+}
+
 gint
 main (gint argc,
       gchar **argv)
@@ -289,6 +385,13 @@ main (gint argc,
 		ETestServerFixture, &test_closure,
 		e_test_server_utils_setup,
 		test_source_groups,
+		e_test_server_utils_teardown);
+
+	g_test_add (
+		"/e-source-registry-test/ReloadInterfaces",
+		ETestServerFixture, &test_closure,
+		e_test_server_utils_setup,
+		test_reload_interfaces,
 		e_test_server_utils_teardown);
 
 	retval = e_test_server_utils_run (argc, argv);

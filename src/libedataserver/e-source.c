@@ -1087,6 +1087,17 @@ e_source_dbus_object_interfaces_changed_cb (GDBusObject *dbus_object,
 }
 
 static void
+source_connect_dbus_object_signals (ESource *source)
+{
+	g_signal_connect_object (source->priv->dbus_object, "notify::source",
+		G_CALLBACK (e_source_dbus_object_notify_source_cb), source, 0);
+	g_signal_connect_object (source->priv->dbus_object, "interface-added",
+		G_CALLBACK (e_source_dbus_object_interfaces_changed_cb), source, 0);
+	g_signal_connect_object (source->priv->dbus_object, "interface-removed",
+		G_CALLBACK (e_source_dbus_object_interfaces_changed_cb), source, 0);
+}
+
+static void
 source_set_dbus_object (ESource *source,
                         EDBusObject *dbus_object)
 {
@@ -1099,12 +1110,7 @@ source_set_dbus_object (ESource *source,
 
 	source->priv->dbus_object = G_DBUS_OBJECT (g_object_ref (dbus_object));
 
-	g_signal_connect_object (source->priv->dbus_object, "notify::source",
-		G_CALLBACK (e_source_dbus_object_notify_source_cb), source, 0);
-	g_signal_connect_object (source->priv->dbus_object, "interface-added",
-		G_CALLBACK (e_source_dbus_object_interfaces_changed_cb), source, 0);
-	g_signal_connect_object (source->priv->dbus_object, "interface-removed",
-		G_CALLBACK (e_source_dbus_object_interfaces_changed_cb), source, 0);
+	source_connect_dbus_object_signals (source);
 }
 
 static void
@@ -2532,8 +2538,7 @@ __e_source_private_replace_dbus_object (ESource *source,
 	source->priv->dbus_object = dbus_object;
 
 	if (source->priv->dbus_object) {
-		g_signal_connect_object (source->priv->dbus_object, "notify::source",
-			G_CALLBACK (e_source_dbus_object_notify_source_cb), source, 0);
+		source_connect_dbus_object_signals (source);
 	}
 
 	g_mutex_unlock (&source->priv->property_lock);
