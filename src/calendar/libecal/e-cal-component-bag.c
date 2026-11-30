@@ -327,6 +327,7 @@ e_cal_component_bag_item_read_times (ECalComponentBagItem *self,
 				     ICalTimezone *timezone)
 {
 	ICalComponent *icomp;
+	ICalTime *itt_start = NULL;
 	time_t old_start;
 	guint64 old_duration_minutes;
 
@@ -337,7 +338,7 @@ e_cal_component_bag_item_read_times (ECalComponentBagItem *self,
 	old_start = self->start;
 	old_duration_minutes = self->duration_minutes;
 
-	self->start = e_cal_util_comp_time_to_zone (icomp, I_CAL_DTSTART_PROPERTY, timezone, NULL, E_TIMEZONE_CACHE (self->client), NULL);
+	self->start = e_cal_util_comp_time_to_zone (icomp, I_CAL_DTSTART_PROPERTY, timezone, NULL, E_TIMEZONE_CACHE (self->client), &itt_start);
 	self->duration_minutes = 0;
 
 	if (self->start > (time_t) 0) {
@@ -373,6 +374,11 @@ e_cal_component_bag_item_read_times (ECalComponentBagItem *self,
 		}
 	}
 
+	if (!self->duration_minutes && self->start > (time_t) 0 &&
+	    itt_start && i_cal_time_is_date (itt_start)) {
+		self->duration_minutes = (time_add_day_with_zone (self->start, 1, timezone) - self->start) / 60;
+	}
+
 	if (self->duration_minutes < min_duration_minutes)
 		self->duration_minutes = min_duration_minutes;
 
@@ -391,6 +397,8 @@ e_cal_component_bag_item_read_times (ECalComponentBagItem *self,
 		self->start = start;
 		self->duration_minutes = (end - start) / 60;
 	}
+
+	g_clear_object (&itt_start);
 
 	return old_start != self->start || old_duration_minutes != self->duration_minutes;
 }

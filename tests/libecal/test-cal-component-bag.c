@@ -306,6 +306,55 @@ test_component_bag_item_read (void)
 	g_clear_object (&comp);
 
 	comp = create_component (E_CAL_COMPONENT_EVENT, "e1", NULL, "event 1", NULL,
+		20250326, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL);
+	item = e_cal_component_bag_item_new (client, comp, 0, FALSE, zone);
+	g_assert_nonnull (item);
+	g_assert_cmpint (item->start, ==, 1742947200);
+	g_assert_cmpint (item->duration_minutes, ==, 24 * 60);
+	g_clear_pointer (&item, e_cal_component_bag_item_free);
+	g_clear_object (&comp);
+
+	comp = create_component (E_CAL_COMPONENT_EVENT, "e1", NULL, "event 1", NULL,
+		20250326, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL);
+	item = e_cal_component_bag_item_new (client, comp, 30, FALSE, zone);
+	g_assert_nonnull (item);
+	g_assert_cmpint (item->start, ==, 1742947200);
+	g_assert_cmpint (item->duration_minutes, ==, 24 * 60);
+	g_clear_pointer (&item, e_cal_component_bag_item_free);
+	g_clear_object (&comp);
+
+	comp = create_component (E_CAL_COMPONENT_EVENT, "e1", NULL, "event 1", NULL,
+		20250326, 120000, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL);
+	item = e_cal_component_bag_item_new (client, comp, 15, FALSE, zone);
+	g_assert_nonnull (item);
+	g_assert_cmpint (item->start, ==, 1742990400);
+	g_assert_cmpint (item->duration_minutes, ==, 15);
+	g_clear_pointer (&item, e_cal_component_bag_item_free);
+	g_clear_object (&comp);
+
+	comp = create_component (E_CAL_COMPONENT_EVENT, "e1", NULL, "event 1", NULL,
+		20250326, 120000, 20250326, 120000, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL);
+	item = e_cal_component_bag_item_new (client, comp, 0, FALSE, zone);
+	g_assert_nonnull (item);
+	g_assert_cmpint (item->start, ==, 1742990400);
+	g_assert_cmpint (item->duration_minutes, ==, 0);
+	g_assert_true (e_cal_component_bag_item_read_times (item, 15, FALSE, zone));
+	g_assert_cmpint (item->duration_minutes, ==, 15);
+	g_clear_pointer (&item, e_cal_component_bag_item_free);
+	g_clear_object (&comp);
+
+	comp = create_component (E_CAL_COMPONENT_EVENT, "e1", NULL, "event 1", NULL,
+		20250326, 120000, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL, 0);
+	item = e_cal_component_bag_item_new (client, comp, 0, FALSE, zone);
+	g_assert_nonnull (item);
+	g_assert_cmpint (item->start, ==, 1742990400);
+	g_assert_cmpint (item->duration_minutes, ==, 0);
+	g_assert_true (e_cal_component_bag_item_read_times (item, 15, FALSE, zone));
+	g_assert_cmpint (item->duration_minutes, ==, 15);
+	g_clear_pointer (&item, e_cal_component_bag_item_free);
+	g_clear_object (&comp);
+
+	comp = create_component (E_CAL_COMPONENT_EVENT, "e1", NULL, "event 1", NULL,
 		20250326, 120000, 20250326, 130000, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL);
 	item = e_cal_component_bag_item_new (client, comp, 0, FALSE, zone);
 	g_assert_nonnull (item);
@@ -523,6 +572,30 @@ test_component_bag_item_use_whole_day (void)
 	g_clear_pointer (&item, e_cal_component_bag_item_free);
 	g_clear_object (&comp);
 
+	comp = create_component (E_CAL_COMPONENT_EVENT, "e1", NULL, "event 1", "UTC",
+		20261022, 0, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL);
+	item = e_cal_component_bag_item_new (client, comp, 1, TRUE, utc);
+
+	g_assert_nonnull (item);
+	g_assert_cmpint (item->start, ==, 1792627200);
+	g_assert_cmpint (item->duration_minutes, ==, 24 * 60);
+
+	g_clear_pointer (&item, e_cal_component_bag_item_free);
+	g_clear_object (&comp);
+
+	comp = create_component (E_CAL_COMPONENT_EVENT, "e1", NULL, "event 1", NULL,
+		20261022, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL);
+	item = e_cal_component_bag_item_new (client, comp, 0, TRUE, utc);
+
+	g_assert_nonnull (item);
+	g_assert_cmpint (item->start, ==, 1792627200);
+	g_assert_cmpint (item->duration_minutes, ==, 24 * 60);
+	g_assert_true (e_cal_component_bag_item_read_times (item, 0, TRUE, berlin));
+	g_assert_cmpint (item->start, ==, 1792620000);
+	g_assert_cmpint (item->duration_minutes, ==, 24 * 60);
+
+	g_clear_pointer (&item, e_cal_component_bag_item_free);
+	g_clear_object (&comp);
 
 	comp = create_component (E_CAL_COMPONENT_EVENT, "e2", NULL, "event 2", "UTC",
 		20261022, 110000, 20261022, 112500, SKIP_TIME_VAL, SKIP_TIME_VAL, SKIP_TIME_VAL);
