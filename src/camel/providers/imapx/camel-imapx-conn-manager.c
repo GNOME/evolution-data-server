@@ -3063,6 +3063,34 @@ camel_imapx_conn_manager_multimailbox_search_sync (CamelIMAPXConnManager *conn_m
 	return results;
 }
 
+gboolean
+camel_imapx_conn_manager_has_copy_move_job (CamelIMAPXConnManager *conn_man,
+					    CamelIMAPXMailbox *mailbox)
+{
+	GSList *slink;
+	gboolean found = FALSE;
+
+	g_return_val_if_fail (CAMEL_IS_IMAPX_CONN_MANAGER (conn_man), FALSE);
+	g_return_val_if_fail (CAMEL_IS_IMAPX_MAILBOX (mailbox), FALSE);
+
+	JOB_QUEUE_LOCK (conn_man);
+
+	for (slink = conn_man->priv->job_queue; slink && !found; slink = g_slist_next (slink)) {
+		CamelIMAPXJob *job = slink->data;
+		guint32 job_kind;
+
+		if (!job || camel_imapx_job_get_mailbox (job) != mailbox)
+			continue;
+
+		job_kind = camel_imapx_job_get_kind (job);
+		found = job_kind == CAMEL_IMAPX_JOB_COPY_MESSAGE || job_kind == CAMEL_IMAPX_JOB_MOVE_MESSAGE;
+	}
+
+	JOB_QUEUE_UNLOCK (conn_man);
+
+	return found;
+}
+
 /* for debugging purposes only */
 void
 camel_imapx_conn_manager_dump_queue_status (CamelIMAPXConnManager *conn_man)

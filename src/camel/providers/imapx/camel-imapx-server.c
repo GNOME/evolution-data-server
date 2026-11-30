@@ -24,6 +24,7 @@
 
 #include "camel-imapx-server.h"
 
+#include "camel-imapx-conn-manager.h"
 #include "camel-imapx-folder.h"
 #include "camel-imapx-input-stream.h"
 #include "camel-imapx-job.h"
@@ -248,6 +249,7 @@ struct _CamelIMAPXServerPrivate {
 	GWeakRef select_mailbox;
 	GWeakRef select_pending;
 	gint last_selected_mailbox_change_stamp;
+	CamelIMAPXMailbox *refresh_mailbox;
 	gboolean select_mailbox_closed; /* set to TRUE after "OK [CLOSED]" during SELECT command */
 
 	GMutex changes_lock;
@@ -310,6 +312,7 @@ struct _CamelIMAPXServerPrivate {
 	CamelIMAPXMailbox *fetch_changes_mailbox; /* not referenced */
 	CamelFolder *fetch_changes_folder; /* not referenced */
 	GHashTable *fetch_changes_infos; /* gchar *uid ~> FetchChangesInfo-s */
+	GHashTable *fetch_changes_vanished; /* gchar *uid ~> NULL, for the current fetch_changes command */
 	gint64 fetch_changes_last_progress; /* when was called last progress */
 	gboolean fetch_changes_with_headers; /* whether can preserve message headers in the message info */
 
@@ -773,107 +776,125 @@ imapx_untagged_capability (CamelIMAPXServer *is,
 }
 
 static gboolean
+imapx_server_has_copy_move_job (CamelIMAPXServer *is,
+				CamelIMAPXMailbox *mailbox)
+{
+	CamelIMAPXStore *imapx_store;
+	CamelIMAPXConnManager *conn_man;
+	gboolean has_job = FALSE;
+
+	imapx_store = camel_imapx_server_ref_store (is);
+	if (imapx_store) {
+		conn_man = camel_imapx_store_get_conn_manager (imapx_store);
+
+		if (conn_man)
+			has_job = camel_imapx_conn_manager_has_copy_move_job (conn_man, mailbox);
+
+		g_object_unref (imapx_store);
+	}
+
+	return has_job;
+}
+
+static gboolean
+imapx_server_handles_untagged_expunges (guint32 job_kind)
+{
+	switch (job_kind) {
+	case CAMEL_IMAPX_JOB_COPY_MESSAGE:
+	case CAMEL_IMAPX_JOB_MOVE_MESSAGE:
+	case CAMEL_IMAPX_JOB_EXPUNGE:
+	case CAMEL_IMAPX_JOB_REFRESH_INFO:
+	case CAMEL_IMAPX_JOB_SELECT:
+		return TRUE;
+	default:
+		return FALSE;
+	}
+}
+
+static void
+imapx_server_schedule_mailbox_refresh (CamelIMAPXServer *is,
+				       CamelIMAPXMailbox *mailbox)
+{
+	gboolean is_idle_command = FALSE;
+	gboolean is_handled_command = FALSE;
+
+	g_return_if_fail (CAMEL_IS_IMAPX_SERVER (is));
+	g_return_if_fail (CAMEL_IS_IMAPX_MAILBOX (mailbox));
+
+	COMMAND_LOCK (is);
+
+	if (is->priv->current_command) {
+		guint32 job_kind = is->priv->current_command->job_kind;
+
+		is_idle_command = job_kind == CAMEL_IMAPX_JOB_IDLE;
+		is_handled_command = imapx_server_handles_untagged_expunges (job_kind);
+	}
+
+	COMMAND_UNLOCK (is);
+
+	if (is_handled_command) {
+		c (is->priv->tagprefix, "skipping refresh of mailbox '%s', the untagged response is handled by the running command\n", camel_imapx_mailbox_get_name (mailbox));
+		return;
+	}
+
+	if (imapx_server_has_copy_move_job (is, mailbox)) {
+		c (is->priv->tagprefix, "skipping refresh of mailbox '%s', a copy/move job is running for it\n", camel_imapx_mailbox_get_name (mailbox));
+		return;
+	}
+
+	if (is_idle_command) {
+		c (is->priv->tagprefix, "going to refresh mailbox '%s' due to untagged response\n", camel_imapx_mailbox_get_name (mailbox));
+		g_signal_emit (is, signals[REFRESH_MAILBOX], 0, mailbox);
+		return;
+	}
+
+	g_mutex_lock (&is->priv->select_lock);
+
+	if (is->priv->refresh_mailbox != mailbox) {
+		g_clear_object (&is->priv->refresh_mailbox);
+		is->priv->refresh_mailbox = g_object_ref (mailbox);
+	}
+
+	g_mutex_unlock (&is->priv->select_lock);
+}
+
+static void
+imapx_server_emit_pending_refresh (CamelIMAPXServer *is)
+{
+	CamelIMAPXMailbox *mailbox;
+
+	g_mutex_lock (&is->priv->select_lock);
+	mailbox = g_steal_pointer (&is->priv->refresh_mailbox);
+	g_mutex_unlock (&is->priv->select_lock);
+
+	if (mailbox) {
+		c (is->priv->tagprefix, "going to refresh mailbox '%s' due to untagged responses\n", camel_imapx_mailbox_get_name (mailbox));
+		g_signal_emit (is, signals[REFRESH_MAILBOX], 0, mailbox);
+		g_object_unref (mailbox);
+	}
+}
+
+static gboolean
 imapx_untagged_expunge (CamelIMAPXServer *is,
                         GInputStream *input_stream,
                         GCancellable *cancellable,
                         GError **error)
 {
-	CamelIMAPXCommand *cmd;
+	CamelIMAPXMailbox *mailbox;
 	gulong expunged_idx;
 
 	g_return_val_if_fail (CAMEL_IS_IMAPX_SERVER (is), FALSE);
 
 	expunged_idx = is->priv->context->id;
 
-	COMMAND_LOCK (is);
+	mailbox = camel_imapx_server_ref_selected (is);
 
-	/* Ignore EXPUNGE responses when not running a COPY(MOVE)_MESSAGE job */
-	if (!is->priv->current_command || (is->priv->current_command->job_kind != CAMEL_IMAPX_JOB_COPY_MESSAGE &&
-	    is->priv->current_command->job_kind != CAMEL_IMAPX_JOB_MOVE_MESSAGE)) {
-		gboolean ignored = TRUE;
-		gboolean is_idle_command = is->priv->current_command && is->priv->current_command->job_kind == CAMEL_IMAPX_JOB_IDLE;
+	if (mailbox) {
+		imapx_server_schedule_mailbox_refresh (is, mailbox);
 
-		COMMAND_UNLOCK (is);
-
-		/* Process only untagged EXPUNGE responses within ongoing IDLE command */
-		if (is_idle_command) {
-			CamelIMAPXMailbox *mailbox;
-
-			mailbox = camel_imapx_server_ref_selected (is);
-			if (mailbox) {
-				guint32 messages;
-
-				messages = camel_imapx_mailbox_get_messages (mailbox);
-				if (messages > 0) {
-					camel_imapx_mailbox_set_messages (mailbox, messages - 1);
-
-					ignored = FALSE;
-					c (is->priv->tagprefix, "going to refresh mailbox '%s' due to untagged expunge: %lu\n", camel_imapx_mailbox_get_name (mailbox), expunged_idx);
-
-					g_signal_emit (is, signals[REFRESH_MAILBOX], 0, mailbox);
-				}
-
-				g_object_unref (mailbox);
-			}
-		}
-
-		if (ignored)
-			c (is->priv->tagprefix, "ignoring untagged expunge: %lu\n", expunged_idx);
-
-		return TRUE;
-	}
-
-	cmd = camel_imapx_command_ref (is->priv->current_command);
-
-	COMMAND_UNLOCK (is);
-
-	if (cmd->copy_move_summary) {
-		if (expunged_idx - 1 < cmd->copy_move_summary->len) {
-			const gchar *uid = g_ptr_array_index (cmd->copy_move_summary, expunged_idx - 1);
-			c (is->priv->tagprefix, "expunged idx %lu is uid '%s'\n", expunged_idx, uid);
-			if (!cmd->copy_move_expunged)
-				cmd->copy_move_expunged = g_ptr_array_new_with_free_func ((GDestroyNotify) camel_pstring_free);
-			g_ptr_array_add (cmd->copy_move_expunged, (gpointer) camel_pstring_strdup (uid));
-			g_ptr_array_remove_index (cmd->copy_move_summary, expunged_idx - 1);
-		} else {
-			c (is->priv->tagprefix, "expunged idx %lu is out of bounds (1..%u)\n", expunged_idx, cmd->copy_move_summary->len);
-		}
-	}
-
-	camel_imapx_command_unref (cmd);
-
-	return TRUE;
-}
-
-typedef struct _GatherExistingUidsData {
-	CamelIMAPXServer *is;
-	CamelFolderSummary *summary;
-	GPtrArray *uid_array;
-	guint32 n_uids;
-} GatherExistingUidsData;
-
-static gboolean
-imapx_gather_existing_uids_cb (guint32 uid,
-			       gpointer user_data)
-{
-	GatherExistingUidsData *geud = user_data;
-	gchar *uid_str;
-
-	g_return_val_if_fail (geud != NULL, FALSE);
-	g_return_val_if_fail (geud->is != NULL, FALSE);
-	g_return_val_if_fail (geud->summary != NULL, FALSE);
-
-	geud->n_uids++;
-
-	uid_str = g_strdup_printf ("%u", uid);
-
-	if (camel_folder_summary_check_uid (geud->summary, uid_str)) {
-		e (geud->is->priv->tagprefix, "vanished known UID: %u\n", uid);
-		g_ptr_array_add (geud->uid_array, uid_str);
-		camel_folder_change_info_remove_uid (geud->is->priv->changes, uid_str);
+		g_object_unref (mailbox);
 	} else {
-		e (geud->is->priv->tagprefix, "vanished unknown UID: %u\n", uid);
-		g_free (uid_str);
+		c (is->priv->tagprefix, "ignoring untagged expunge: %lu\n", expunged_idx);
 	}
 
 	return TRUE;
@@ -885,10 +906,8 @@ imapx_untagged_vanished (CamelIMAPXServer *is,
                          GCancellable *cancellable,
                          GError **error)
 {
-	CamelFolder *folder;
 	CamelIMAPXMailbox *mailbox;
-	GatherExistingUidsData geud;
-	gboolean unsolicited = TRUE;
+	GArray *uids;
 	guint len = 0;
 	guchar *token = NULL;
 	gint tok = 0;
@@ -901,7 +920,6 @@ imapx_untagged_vanished (CamelIMAPXServer *is,
 	if (tok < 0)
 		return FALSE;
 	if (tok == '(') {
-		unsolicited = FALSE;
 		while (tok != ')') {
 			/* We expect this to be 'EARLIER' */
 			tok = camel_imapx_input_stream_token (
@@ -916,86 +934,30 @@ imapx_untagged_vanished (CamelIMAPXServer *is,
 			tok, token, len);
 	}
 
-	g_return_val_if_fail (is->priv->changes != NULL, FALSE);
-
 	mailbox = camel_imapx_server_ref_pending_or_selected (is);
 	g_return_val_if_fail (mailbox != NULL, FALSE);
 
-	folder = imapx_server_ref_folder (is, mailbox);
-	g_return_val_if_fail (folder != NULL, FALSE);
-
-	geud.is = is;
-	geud.summary = camel_folder_get_folder_summary (folder);
-	geud.uid_array = g_ptr_array_new_with_free_func (g_free);
-	geud.n_uids = 0;
-
-	g_mutex_lock (&is->priv->changes_lock);
-
-	if (!imapx_parse_uids_with_callback (CAMEL_IMAPX_INPUT_STREAM (input_stream), imapx_gather_existing_uids_cb, &geud, cancellable, error)) {
+	uids = imapx_parse_uids (CAMEL_IMAPX_INPUT_STREAM (input_stream), cancellable, error);
+	if (uids == NULL) {
 		if (error && g_error_matches (*error, CAMEL_IMAPX_ERROR, CAMEL_IMAPX_ERROR_IGNORE))
 			(*error)->code = CAMEL_IMAPX_ERROR_SERVER_RESPONSE_MALFORMED;
 
-		g_mutex_unlock (&is->priv->changes_lock);
-		g_object_unref (folder);
 		g_object_unref (mailbox);
 		return FALSE;
 	}
 
-	g_mutex_unlock (&is->priv->changes_lock);
+	if (is->priv->fetch_changes_vanished != NULL) {
+		guint ii;
 
-	if (unsolicited) {
-		guint32 messages;
-
-		messages = camel_imapx_mailbox_get_messages (mailbox);
-
-		if (messages < geud.n_uids) {
-			c (
-				is->priv->tagprefix,
-				"Error: mailbox messages (%u) is "
-				"fewer than vanished %u\n",
-				messages, geud.n_uids);
-			messages = 0;
-		} else {
-			messages -= geud.n_uids;
+		for (ii = 0; ii < uids->len; ii++) {
+			g_hash_table_add (is->priv->fetch_changes_vanished,
+				g_strdup_printf ("%u", g_array_index (uids, guint32, ii)));
 		}
-
-		camel_imapx_mailbox_set_messages (mailbox, messages);
 	}
 
-	if (geud.uid_array->len > 0)
-		camel_folder_summary_remove_uids (geud.summary, geud.uid_array);
+	imapx_server_schedule_mailbox_refresh (is, mailbox);
 
-	g_ptr_array_unref (geud.uid_array);
-
-	/* If the response is truly unsolicited (e.g. via NOTIFY)
-	 * then go ahead and emit the change notification now. */
-	COMMAND_LOCK (is);
-	if (!is->priv->current_command) {
-		COMMAND_UNLOCK (is);
-
-		g_mutex_lock (&is->priv->changes_lock);
-		if (is->priv->changes->uid_removed &&
-		    is->priv->changes->uid_removed->len >= 100) {
-			CamelFolderChangeInfo *changes;
-
-			changes = is->priv->changes;
-			is->priv->changes = camel_folder_change_info_new ();
-
-			g_mutex_unlock (&is->priv->changes_lock);
-
-			camel_folder_summary_save (geud.summary, NULL);
-			imapx_update_store_summary (folder);
-
-			camel_folder_changed (folder, changes);
-			camel_folder_change_info_free (changes);
-		} else {
-			g_mutex_unlock (&is->priv->changes_lock);
-		}
-	} else {
-		COMMAND_UNLOCK (is);
-	}
-
-	g_object_unref (folder);
+	g_array_unref (uids);
 	g_object_unref (mailbox);
 
 	return TRUE;
@@ -3849,6 +3811,9 @@ imapx_server_finalize (GObject *object)
 {
 	CamelIMAPXServer *is = CAMEL_IMAPX_SERVER (object);
 
+	g_clear_object (&is->priv->refresh_mailbox);
+	g_clear_pointer (&is->priv->fetch_changes_vanished, g_hash_table_destroy);
+
 	g_mutex_clear (&is->priv->stream_lock);
 	g_mutex_clear (&is->priv->select_lock);
 	g_mutex_clear (&is->priv->changes_lock);
@@ -4407,6 +4372,8 @@ camel_imapx_server_process_command_sync (CamelIMAPXServer *is,
 		success = FALSE;
 	}
 
+	imapx_server_emit_pending_refresh (is);
+
 	g_clear_object (&input_stream);
 	g_clear_object (&output_stream);
 
@@ -4436,6 +4403,7 @@ imapx_disconnect (CamelIMAPXServer *is)
 
 	g_mutex_lock (&is->priv->select_lock);
 	is->priv->last_selected_mailbox_change_stamp = 0;
+	g_clear_object (&is->priv->refresh_mailbox);
 	is->priv->select_mailbox_closed = FALSE;
 	g_weak_ref_set (&is->priv->select_mailbox, NULL);
 	g_weak_ref_set (&is->priv->select_pending, NULL);
@@ -4924,11 +4892,6 @@ camel_imapx_server_copy_message_sync (CamelIMAPXServer *is,
 		imapx_uidset_done (&uidset, ic);
 
 		camel_imapx_command_add (ic, " %M", destination);
-		ic->copy_move_folder = folder;
-
-		ic->copy_move_summary = camel_folder_summary_dup_uids (camel_folder_get_folder_summary (folder));
-		if (ic->copy_move_summary)
-			camel_folder_sort_uids (folder, ic->copy_move_summary);
 
 		imapx_free_status (is->priv->copyuid_status);
 		is->priv->copyuid_status = NULL;
@@ -4949,19 +4912,6 @@ camel_imapx_server_copy_message_sync (CamelIMAPXServer *is,
 			is->priv->changes = camel_folder_change_info_new ();
 		}
 		g_mutex_unlock (&is->priv->changes_lock);
-
-		if (ic->copy_move_expunged) {
-			camel_folder_summary_remove_uids (source_summary, ic->copy_move_expunged);
-
-			for (ii = 0; ii < ic->copy_move_expunged->len; ii++) {
-				const gchar *uid = g_ptr_array_index (ic->copy_move_expunged, ii);
-
-				if (!changes)
-					changes = camel_folder_change_info_new ();
-
-				camel_folder_change_info_remove_uid (changes, uid);
-			}
-		}
 
 		if (success) {
 			struct _status_info *copyuid_status = is->priv->copyuid_status;
@@ -5493,6 +5443,48 @@ imapx_server_process_fetch_changes_infos (CamelIMAPXServer *is,
 	}
 }
 
+static void
+imapx_server_apply_vanished_uids (CamelIMAPXServer *is,
+				  CamelFolder *folder,
+				  GHashTable *uids)
+{
+	CamelFolderSummary *summary;
+	GPtrArray *removed;
+	GHashTableIter iter;
+	gpointer key;
+
+	g_return_if_fail (CAMEL_IS_IMAPX_SERVER (is));
+	g_return_if_fail (CAMEL_IS_FOLDER (folder));
+	g_return_if_fail (uids != NULL);
+
+	if (g_hash_table_size (uids) == 0)
+		return;
+
+	summary = camel_folder_get_folder_summary (folder);
+	removed = NULL;
+
+	g_mutex_lock (&is->priv->changes_lock);
+
+	g_hash_table_iter_init (&iter, uids);
+	while (g_hash_table_iter_next (&iter, &key, NULL)) {
+		const gchar *uid = key;
+
+		if (camel_folder_summary_check_uid (summary, uid)) {
+			if (!removed)
+				removed = g_ptr_array_new ();
+			g_ptr_array_add (removed, key);
+			camel_folder_change_info_remove_uid (is->priv->changes, uid);
+		}
+	}
+
+	g_mutex_unlock (&is->priv->changes_lock);
+
+	if (removed) {
+		camel_folder_summary_remove_uids (summary, removed);
+		g_ptr_array_unref (removed);
+	}
+}
+
 /* One would use `g_slist_length()`, but the actual length is not needed here,
    thus this is quicker for large lists, due to not traversing all the items. */
 static gboolean
@@ -5548,12 +5540,14 @@ imapx_server_fetch_changes (CamelIMAPXServer *is,
 	g_return_val_if_fail (is->priv->fetch_changes_mailbox == NULL, FALSE);
 	g_return_val_if_fail (is->priv->fetch_changes_folder == NULL, FALSE);
 	g_return_val_if_fail (is->priv->fetch_changes_infos == NULL, FALSE);
+	g_return_val_if_fail (is->priv->fetch_changes_vanished == NULL, FALSE);
 
 	infos = g_hash_table_new_full (g_str_hash, g_str_equal, (GDestroyNotify) camel_pstring_free, fetch_changes_info_free);
 
 	is->priv->fetch_changes_mailbox = mailbox;
 	is->priv->fetch_changes_folder = folder;
 	is->priv->fetch_changes_infos = infos;
+	is->priv->fetch_changes_vanished = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
 	is->priv->fetch_changes_last_progress = 0;
 	is->priv->fetch_changes_with_headers = TRUE;
 
@@ -5669,6 +5663,11 @@ imapx_server_fetch_changes (CamelIMAPXServer *is,
 	is->priv->fetch_changes_mailbox = NULL;
 	is->priv->fetch_changes_folder = NULL;
 	is->priv->fetch_changes_infos = NULL;
+
+	if (is->priv->fetch_changes_vanished != NULL) {
+		imapx_server_apply_vanished_uids (is, folder, is->priv->fetch_changes_vanished);
+		g_clear_pointer (&is->priv->fetch_changes_vanished, g_hash_table_destroy);
+	}
 
 	g_slist_free_full (fetch_summary_uids, (GDestroyNotify) camel_pstring_free);
 	g_hash_table_destroy (infos);

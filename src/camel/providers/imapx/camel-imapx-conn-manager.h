@@ -182,6 +182,9 @@ GHashTable *	camel_imapx_conn_manager_multimailbox_search_sync
 						 const GPtrArray *words,
 						 GCancellable *cancellable,
 						 GError **error);
+gboolean	camel_imapx_conn_manager_has_copy_move_job
+						(CamelIMAPXConnManager *conn_man,
+						 CamelIMAPXMailbox *mailbox);
 
 /* for debugging purposes only */
 void		camel_imapx_conn_manager_dump_queue_status
