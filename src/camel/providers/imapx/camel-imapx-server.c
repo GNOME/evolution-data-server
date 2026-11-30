@@ -890,6 +890,13 @@ imapx_untagged_expunge (CamelIMAPXServer *is,
 	mailbox = camel_imapx_server_ref_selected (is);
 
 	if (mailbox) {
+		guint32 messages;
+
+		messages = camel_imapx_mailbox_get_messages (mailbox);
+
+		if (messages > 0)
+			camel_imapx_mailbox_set_messages (mailbox, messages - 1);
+
 		imapx_server_schedule_mailbox_refresh (is, mailbox);
 
 		g_object_unref (mailbox);
@@ -908,6 +915,7 @@ imapx_untagged_vanished (CamelIMAPXServer *is,
 {
 	CamelIMAPXMailbox *mailbox;
 	GArray *uids;
+	gboolean is_earlier = FALSE;
 	guint len = 0;
 	guchar *token = NULL;
 	gint tok = 0;
@@ -920,6 +928,8 @@ imapx_untagged_vanished (CamelIMAPXServer *is,
 	if (tok < 0)
 		return FALSE;
 	if (tok == '(') {
+		is_earlier = TRUE;
+
 		while (tok != ')') {
 			/* We expect this to be 'EARLIER' */
 			tok = camel_imapx_input_stream_token (
@@ -953,6 +963,21 @@ imapx_untagged_vanished (CamelIMAPXServer *is,
 			g_hash_table_add (is->priv->fetch_changes_vanished,
 				g_strdup_printf ("%u", g_array_index (uids, guint32, ii)));
 		}
+	}
+
+	if (!is_earlier) {
+		guint32 messages;
+
+		messages = camel_imapx_mailbox_get_messages (mailbox);
+
+		if (messages < uids->len) {
+			c (is->priv->tagprefix, "Error: mailbox messages (%u) is fewer than vanished %u\n", messages, uids->len);
+			messages = 0;
+		} else {
+			messages -= uids->len;
+		}
+
+		camel_imapx_mailbox_set_messages (mailbox, messages);
 	}
 
 	imapx_server_schedule_mailbox_refresh (is, mailbox);
@@ -5941,9 +5966,14 @@ camel_imapx_server_refresh_info_sync (CamelIMAPXServer *is,
 	}
 
 	if (changedsince_modseq) {
-		/* Use the whole 1:* range on purpose, to receive VANISHED responses for
-		   the whole mailbox, not only for the not-yet-locally-known messages. */
-		success = imapx_server_fetch_changes (is, mailbox, folder, known_uids, 1, 0, changedsince_modseq, cancellable, error);
+		/* Use the whole known UID range on purpose, to receive VANISHED responses
+		   for the whole mailbox, not only for the not-yet-locally-known messages.
+		   A '*' also does not necessarily cover UIDs expunged above the highest
+		   existing UID, thus the new messages are fetched separately. */
+		success = imapx_server_fetch_changes (is, mailbox, folder, known_uids, 1, uidl, changedsince_modseq, cancellable, error);
+
+		if (success)
+			success = imapx_server_fetch_changes (is, mailbox, folder, known_uids, uidl, 0, 0, cancellable, error);
 	} else {
 		success = imapx_server_fetch_changes (is, mailbox, folder, known_uids, uidl, 0, 0, cancellable, error);
 		if (success && uidl != 1 && do_old_flags_update)

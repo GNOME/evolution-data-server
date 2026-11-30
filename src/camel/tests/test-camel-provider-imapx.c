@@ -330,8 +330,14 @@ test_imapx_reconnect_service (CamelSession *session,
 			      CamelService **inout_service,
 			      const gchar *uid)
 {
+	CamelSettings *settings;
 	CamelFolderInfo *fi;
 	GError *error = NULL;
+	gboolean use_qresync;
+
+	settings = camel_service_ref_settings (*inout_service);
+	g_object_get (settings, "use-qresync", &use_qresync, NULL);
+	g_object_unref (settings);
 
 	test_imapx_disconnect_service (*inout_service);
 	camel_session_remove_service (session, *inout_service);
@@ -340,6 +346,11 @@ test_imapx_reconnect_service (CamelSession *session,
 	test_flush_main_context ();
 
 	*inout_service = test_imapx_create_service (session, uid);
+
+	settings = camel_service_ref_settings (*inout_service);
+	g_object_set (settings, "use-qresync", use_qresync, NULL);
+	g_object_unref (settings);
+
 	test_imapx_connect_service (*inout_service);
 
 	fi = camel_store_get_folder_info_sync (CAMEL_STORE (*inout_service),
@@ -1222,6 +1233,168 @@ test_expunge (void)
 
 	/* Cleanup */
 	test_imapx_delete_folder (store, "ExpungeTest");
+
+	g_free (folder_name);
+
+	test_imapx_teardown (session, service);
+}
+
+typedef struct _ExpungeExternalData {
+	gboolean use_qresync;
+	guint deleted_index;
+	const gchar *folder_name;
+	const gchar *service_uid;
+} ExpungeExternalData;
+
+static const ExpungeExternalData expunge_external_data[] = {
+	{ FALSE, 0, "ExpungeExternalFirstTest", "test-expunge-external-first" },
+	{ TRUE, 0, "ExpungeExternalFirstQResyncTest", "test-expunge-external-first-qresync" },
+	{ FALSE, 2, "ExpungeExternalLastTest", "test-expunge-external-last" },
+	{ TRUE, 2, "ExpungeExternalLastQResyncTest", "test-expunge-external-last-qresync" }
+};
+
+static void
+test_expunge_external (gconstpointer user_data)
+{
+	const ExpungeExternalData *data = user_data;
+	CamelSession *session;
+	CamelService *service;
+	CamelStore *store;
+	CamelFolder *folder;
+	CamelSession *session2;
+	CamelService *service2;
+	CamelFolder *folder2;
+	CamelMimeMessage *msg;
+	CamelSettings *settings;
+	GPtrArray *uids;
+	GPtrArray *new_uids;
+	gchar *folder_name;
+	gchar *service_uid;
+	gchar *deleted_uid;
+	GError *error = NULL;
+	gboolean success;
+	gboolean deleted_uid_found;
+	guint uid_index;
+	gint ii;
+
+	if (data->use_qresync && !test_server_has_capability ("QRESYNC")) {
+		g_test_skip ("Server lacks QRESYNC");
+		return;
+	}
+
+	session = test_imapx_session_new ();
+	service = test_imapx_create_service (session, data->service_uid);
+	store = CAMEL_STORE (service);
+
+	if (data->use_qresync) {
+		settings = camel_service_ref_settings (service);
+		g_object_set (settings, "use-qresync", TRUE, NULL);
+		g_object_unref (settings);
+	}
+
+	test_imapx_connect_service (service);
+
+	test_imapx_create_folder (store, "", data->folder_name);
+
+	folder_name = test_folder_path (data->folder_name);
+	folder = camel_store_get_folder_sync (store, folder_name, 0, NULL, &error);
+	g_assert_no_error (error);
+
+	for (ii = 0; ii < 3; ii++) {
+		gchar *subject;
+
+		subject = g_strdup_printf ("Expunge external message %d", ii);
+		msg = test_create_message (subject, "Body.\n");
+		success = camel_folder_append_message_sync (folder, msg, NULL, NULL, NULL, &error);
+		g_assert_no_error (error);
+		g_assert_true (success);
+		g_object_unref (msg);
+		g_free (subject);
+	}
+
+	success = camel_folder_refresh_info_sync (folder, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_true (success);
+
+	g_assert_cmpint (camel_folder_get_message_count (folder), ==, 3);
+
+	g_object_unref (folder);
+
+	service_uid = g_strdup_printf ("%s-2", data->service_uid);
+	test_imapx_reconnect_service (session, &service, service_uid);
+	g_free (service_uid);
+	store = CAMEL_STORE (service);
+
+	folder = camel_store_get_folder_sync (store, folder_name, 0, NULL, &error);
+	g_assert_no_error (error);
+
+	success = camel_folder_refresh_info_sync (folder, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_true (success);
+
+	g_assert_cmpint (camel_folder_get_message_count (folder), ==, 3);
+
+	uids = camel_folder_dup_uids (folder);
+	g_assert_cmpint (uids->len, ==, 3);
+	deleted_uid = g_strdup (uids->pdata[data->deleted_index]);
+
+	session2 = test_imapx_session_new ();
+	service_uid = g_strdup_printf ("%s-3", data->service_uid);
+	service2 = test_imapx_create_service (session2, service_uid);
+	g_free (service_uid);
+
+	if (data->use_qresync) {
+		settings = camel_service_ref_settings (service2);
+		g_object_set (settings, "use-qresync", TRUE, NULL);
+		g_object_unref (settings);
+	}
+
+	test_imapx_connect_service (service2);
+
+	folder2 = camel_store_get_folder_sync (CAMEL_STORE (service2),
+		folder_name, 0, NULL, &error);
+	g_assert_no_error (error);
+
+	success = camel_folder_refresh_info_sync (folder2, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_true (success);
+
+	camel_folder_delete_message (folder2, deleted_uid);
+
+	success = camel_folder_expunge_sync (folder2, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_true (success);
+
+	g_object_unref (folder2);
+
+	test_imapx_teardown (session2, service2);
+
+	g_assert_cmpint (camel_folder_get_message_count (folder), ==, 3);
+
+	success = camel_folder_refresh_info_sync (folder, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_true (success);
+
+	g_assert_cmpint (camel_folder_get_message_count (folder), ==, 2);
+
+	new_uids = camel_folder_dup_uids (folder);
+	g_assert_cmpint (new_uids->len, ==, 2);
+
+	deleted_uid_found = FALSE;
+	for (uid_index = 0; uid_index < new_uids->len; uid_index++) {
+		if (g_strcmp0 (new_uids->pdata[uid_index], deleted_uid) == 0) {
+			deleted_uid_found = TRUE;
+			break;
+		}
+	}
+	g_assert_false (deleted_uid_found);
+
+	g_ptr_array_unref (new_uids);
+	g_ptr_array_unref (uids);
+	g_free (deleted_uid);
+	g_object_unref (folder);
+
+	test_imapx_delete_folder (store, data->folder_name);
 
 	g_free (folder_name);
 
@@ -3133,6 +3306,10 @@ main (gint argc,
 	g_test_add_func ("/Camel/IMAPx/FetchMessage", test_fetch_message);
 	g_test_add_func ("/Camel/IMAPx/MessageFlags", test_message_flags);
 	g_test_add_func ("/Camel/IMAPx/Expunge", test_expunge);
+	g_test_add_data_func ("/Camel/IMAPx/ExpungeExternalFirst", &expunge_external_data[0], test_expunge_external);
+	g_test_add_data_func ("/Camel/IMAPx/ExpungeExternalFirstQResync", &expunge_external_data[1], test_expunge_external);
+	g_test_add_data_func ("/Camel/IMAPx/ExpungeExternalLast", &expunge_external_data[2], test_expunge_external);
+	g_test_add_data_func ("/Camel/IMAPx/ExpungeExternalLastQResync", &expunge_external_data[3], test_expunge_external);
 	g_test_add_func ("/Camel/IMAPx/TransferMessages", test_transfer_messages);
 	g_test_add_func ("/Camel/IMAPx/RefreshInfo", test_refresh_info);
 	g_test_add_func ("/Camel/IMAPx/QResyncChangedSince", test_qresync_changedsince);
