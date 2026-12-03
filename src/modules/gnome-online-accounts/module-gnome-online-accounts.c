@@ -901,6 +901,49 @@ gnome_online_accounts_config_mail_transport (EGnomeOnlineAccounts *extension,
 }
 
 static void
+gnome_online_accounts_retry_waiting_auth (EGnomeOnlineAccounts *extension,
+					  ESource *collection_source)
+{
+	ESourceRegistryServer *server;
+	GList *list, *link;
+	const gchar *collection_uid;
+	GError *error = NULL;
+
+	server = gnome_online_accounts_get_server (extension);
+	collection_uid = e_source_get_uid (collection_source);
+
+	list = e_source_registry_server_list_sources (server, NULL);
+	for (link = list; link != NULL; link = g_list_next (link)) {
+		ESource *source = E_SOURCE (link->data);
+		ESourceConnectionStatus status;
+
+		if (g_strcmp0 (e_source_get_parent (source), collection_uid) != 0 ||
+		    !e_source_get_enabled (source) ||
+		    !e_source_has_extension (source, E_SOURCE_EXTENSION_AUTHENTICATION))
+			continue;
+
+		status = e_source_get_connection_status (source);
+		if (status == E_SOURCE_CONNECTION_STATUS_CONNECTED ||
+		    status == E_SOURCE_CONNECTION_STATUS_CONNECTING ||
+		    status == E_SOURCE_CONNECTION_STATUS_SSL_FAILED)
+			continue;
+
+		g_clear_error (&error);
+
+		e_goa_debug_printf ("Re-invoking authenticate for waiting source '%s'\n",
+			e_source_get_uid (source));
+
+		if (!e_source_invoke_authenticate_sync (source, NULL, NULL, &error) &&
+		    !g_error_matches (error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+			e_goa_debug_printf ("Failed to re-invoke authenticate for '%s': %s\n",
+				e_source_get_uid (source), error ? error->message : "Unknown error");
+	}
+
+	g_clear_error (&error);
+	g_list_free_full (list, g_object_unref);
+}
+
+static void
 gnome_online_accounts_config_sources (EGnomeOnlineAccounts *extension,
                                       ESource *source,
                                       GoaObject *goa_object)
@@ -914,6 +957,8 @@ gnome_online_accounts_config_sources (EGnomeOnlineAccounts *extension,
 	 *     but it may be useful for other types of migration. */
 
 	gnome_online_accounts_config_collection (extension, source, goa_object);
+
+	gnome_online_accounts_retry_waiting_auth (extension, source);
 
 	server = gnome_online_accounts_get_server (extension);
 	backend = e_source_registry_server_ref_backend (server, source);
@@ -1579,7 +1624,8 @@ gnome_online_accounts_files_loaded_cb (ESourceRegistryServer *server,
 		auth_extension = e_source_get_extension (source, E_SOURCE_EXTENSION_AUTHENTICATION);
 		method = e_source_authentication_dup_method (auth_extension);
 
-		if (e_oauth2_services_is_oauth2_alias_static (method))
+		if (g_strcmp0 (method, "OAuth2") == 0 ||
+		    e_oauth2_services_is_oauth2_alias_static (method))
 			e_server_side_source_set_oauth2_support (E_SERVER_SIDE_SOURCE (source), E_OAUTH2_SUPPORT (extension));
 
 		g_free (method);
@@ -1738,9 +1784,10 @@ gnome_online_accounts_get_access_token_sync (EOAuth2Support *support,
 
 	g_mutex_lock (&extension->goa_client_lock);
 	if (!extension->goa_client_creation_done || !extension->goa_accounts_loaded) {
-		gint64 end_time = g_get_monotonic_time () + 30 * G_TIME_SPAN_SECOND;
+		gint64 end_time = g_get_monotonic_time () + 20 * G_TIME_SPAN_SECOND;
 
 		while ((!extension->goa_client_creation_done || !extension->goa_accounts_loaded) &&
+		       extension->goa_client_error == NULL &&
 		       !g_cancellable_is_cancelled (cancellable)) {
 			if (!g_cond_wait_until (&extension->goa_client_cond, &extension->goa_client_lock, end_time))
 				break;
