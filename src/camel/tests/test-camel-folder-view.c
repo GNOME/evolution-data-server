@@ -942,6 +942,15 @@ capture_row_range_cb (CamelFolderView *view,
 }
 
 static void
+capture_row_count_changed_cb (CamelFolderView *view,
+			      gpointer user_data)
+{
+	guint *count = user_data;
+
+	(*count)++;
+}
+
+static void
 assert_row_ranges (GArray *ranges,
 		   const RowRange *expected,
 		   guint n_expected,
@@ -2200,7 +2209,7 @@ test_folder_view_rows_grouped_header_shrink_threaded (void)
 /* Sorted by subject, "m" splits "Older" into two groups with the same label;
  * adding "z" at the end must not report the first "Older" header. */
 static void
-test_folder_view_rows_grouped_repeated_label_threaded (void)
+rows_grouped_repeated_label_run (CamelFolderViewThreading threading)
 {
 	CamelStore *store;
 	CamelFolder *folder;
@@ -2231,7 +2240,7 @@ test_folder_view_rows_grouped_repeated_label_threaded (void)
 	g_free (part);
 
 	view = camel_folder_view_new (folder, TRUE);
-	camel_folder_view_set_threading (view, CAMEL_FOLDER_VIEW_THREADING_FULL);
+	camel_folder_view_set_threading (view, threading);
 	camel_folder_view_set_group_by (view, CAMEL_FOLDER_VIEW_GROUP_BY_DATE_SENT);
 	camel_folder_view_set_sort (view, CAMEL_FOLDER_VIEW_COLUMN_SUBJECT, CAMEL_SORT_ASCENDING);
 	camel_folder_view_rebuild_sync (view, NULL, NULL);
@@ -2277,6 +2286,18 @@ test_folder_view_rows_grouped_repeated_label_threaded (void)
 	g_clear_object (&view);
 	g_clear_object (&folder);
 	g_clear_object (&store);
+}
+
+static void
+test_folder_view_rows_grouped_repeated_label (void)
+{
+	rows_grouped_repeated_label_run (CAMEL_FOLDER_VIEW_THREADING_NONE);
+}
+
+static void
+test_folder_view_rows_grouped_repeated_label_threaded (void)
+{
+	rows_grouped_repeated_label_run (CAMEL_FOLDER_VIEW_THREADING_FULL);
 }
 
 static void
@@ -4959,13 +4980,15 @@ folder_view_has_uid (CamelFolderView *view,
 }
 
 static void
-test_folder_view_threaded_show_deleted_removes_immediately (void)
+show_deleted_removes_immediately_run (CamelFolderViewThreading threading)
 {
 	CamelStore *store;
 	CamelFolder *folder;
 	CamelFolderView *view;
 	CamelFolderChangeInfo *changes;
 	CamelMessageInfo *info;
+	guint row_count_changed = 0;
+	gulong row_count_id;
 	gchar *part_a = test_build_part_string (MSG_ID_A, NULL, 0);
 	gchar *part_b = test_build_part_string (MSG_ID_B, NULL, 0);
 	gchar *part_c = test_build_part_string (MSG_ID_C, NULL, 0);
@@ -4987,13 +5010,16 @@ test_folder_view_threaded_show_deleted_removes_immediately (void)
 	g_free (part_c);
 
 	view = camel_folder_view_new (folder, TRUE);
-	camel_folder_view_set_threading (view, CAMEL_FOLDER_VIEW_THREADING_FULL);
+	camel_folder_view_set_threading (view, threading);
 	camel_folder_view_set_show_deleted (view, FALSE);
 	camel_folder_view_set_sort (view, CAMEL_FOLDER_VIEW_COLUMN_DATE_SENT, CAMEL_SORT_ASCENDING);
 	camel_folder_view_rebuild_sync (view, NULL, NULL);
 
 	g_assert_cmpuint (camel_folder_view_get_row_count (view), ==, 3);
 	g_assert_true (folder_view_has_uid (view, "b"));
+
+	row_count_id = g_signal_connect (view, "row-count-changed",
+		G_CALLBACK (capture_row_count_changed_cb), &row_count_changed);
 
 	info = camel_folder_get_message_info (folder, "b");
 	g_assert_nonnull (info);
@@ -5011,10 +5037,25 @@ test_folder_view_threaded_show_deleted_removes_immediately (void)
 	g_assert_false (folder_view_has_uid (view, "b"));
 	g_assert_true (folder_view_has_uid (view, "a"));
 	g_assert_true (folder_view_has_uid (view, "c"));
+	g_assert_cmpuint (row_count_changed, ==, 1);
+
+	g_signal_handler_disconnect (view, row_count_id);
 
 	g_clear_object (&view);
 	g_clear_object (&folder);
 	g_clear_object (&store);
+}
+
+static void
+test_folder_view_show_deleted_removes_immediately (void)
+{
+	show_deleted_removes_immediately_run (CAMEL_FOLDER_VIEW_THREADING_NONE);
+}
+
+static void
+test_folder_view_threaded_show_deleted_removes_immediately (void)
+{
+	show_deleted_removes_immediately_run (CAMEL_FOLDER_VIEW_THREADING_FULL);
 }
 
 static void
@@ -5548,6 +5589,7 @@ main (gint argc,
 	g_test_add_func ("/Camel/CamelFolderView/RowsGroupedHeaderShrink", test_folder_view_rows_grouped_header_shrink);
 	g_test_add_func ("/Camel/CamelFolderView/RowsGroupedHeaderChurnThreaded", test_folder_view_rows_grouped_header_churn_threaded);
 	g_test_add_func ("/Camel/CamelFolderView/RowsGroupedHeaderShrinkThreaded", test_folder_view_rows_grouped_header_shrink_threaded);
+	g_test_add_func ("/Camel/CamelFolderView/RowsGroupedRepeatedLabel", test_folder_view_rows_grouped_repeated_label);
 	g_test_add_func ("/Camel/CamelFolderView/RowsGroupedRepeatedLabelThreaded", test_folder_view_rows_grouped_repeated_label_threaded);
 	g_test_add_func ("/Camel/CamelFolderView/ThreadLatest", test_folder_view_thread_latest);
 	g_test_add_func ("/Camel/CamelFolderView/FlatThreadLatestRoot", test_folder_view_flat_thread_latest_root);
@@ -5578,6 +5620,7 @@ main (gint argc,
 	g_test_add_func ("/Camel/CamelFolderView/Vee/FolderChangedModify", test_folder_view_vee_folder_changed_modify);
 	g_test_add_func ("/Camel/CamelFolderView/Vee/GroupByDate", test_folder_view_vee_group_by_date);
 
+	g_test_add_func ("/Camel/CamelFolderView/ShowDeletedRemovesImmediately", test_folder_view_show_deleted_removes_immediately);
 	g_test_add_func ("/Camel/CamelFolderView/Threading/ShowDeletedRemovesImmediately", test_folder_view_threaded_show_deleted_removes_immediately);
 	g_test_add_func ("/Camel/CamelFolderView/Threading/ArbitraryFilterChangeStaysLazy", test_folder_view_threaded_arbitrary_filter_change_stays_lazy);
 	g_test_add_func ("/Camel/CamelFolderView/Threading/FlatThreadChildRemovedImmediately", test_folder_view_flat_thread_child_removed_immediately);
