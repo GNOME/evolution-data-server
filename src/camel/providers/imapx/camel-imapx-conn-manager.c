@@ -99,6 +99,7 @@ imapx_conn_manager_copy_message_sync (CamelIMAPXConnManager *conn_man,
 typedef struct _MailboxRefreshData {
 	CamelIMAPXConnManager *conn_man;
 	CamelIMAPXMailbox *mailbox;
+	CamelIMAPXStore *store;
 } MailboxRefreshData;
 
 static void
@@ -107,6 +108,7 @@ mailbox_refresh_data_free (MailboxRefreshData *data)
 	if (data) {
 		g_clear_object (&data->conn_man);
 		g_clear_object (&data->mailbox);
+		g_clear_object (&data->store);
 		g_slice_free (MailboxRefreshData, data);
 	}
 }
@@ -159,6 +161,7 @@ imapx_conn_manager_refresh_mailbox_cb (CamelIMAPXServer *is,
 	data = g_slice_new0 (MailboxRefreshData);
 	data->conn_man = g_object_ref (conn_man);
 	data->mailbox = g_object_ref (mailbox);
+	data->store = camel_imapx_conn_manager_ref_store (conn_man);
 
 	thread = g_thread_try_new (NULL, imapx_conn_manager_idle_mailbox_refresh_thread, data, &local_error);
 	if (!thread) {
