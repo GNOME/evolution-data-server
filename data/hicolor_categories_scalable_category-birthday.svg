@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 48 48">
+	<defs>
+		<linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#ff7b72"/>
+			<stop offset="0.5" stop-color="#e01b24"/>
+			<stop offset="1" stop-color="#8f0f1c"/>
+		</linearGradient>
+		<linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#62a0ea"/>
+			<stop offset="0.5" stop-color="#3584e4"/>
+			<stop offset="1" stop-color="#1a5fb4"/>
+		</linearGradient>
+		<linearGradient id="amber" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#ffd86b"/>
+			<stop offset="0.5" stop-color="#f9c440"/>
+			<stop offset="1" stop-color="#b57600"/>
+		</linearGradient>
+		<linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#ffffff"/>
+			<stop offset="0.5" stop-color="#f1f0ee"/>
+			<stop offset="1" stop-color="#d5d3cf"/>
+		</linearGradient>
+		<filter id="s" x="-15%" y="-15%" width="130%" height="135%">
+			<feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#000000" flood-opacity="0.3"/>
+		</filter>
+	</defs>
+	<g filter="url(#s)">
+		<rect x="3" y="39" width="42" height="5.5" rx="2.75" fill="url(#blue)" stroke="#241f31" stroke-opacity="0.5" stroke-width="1.1"/>
+		<rect x="8" y="25" width="32" height="14" rx="1.5" fill="url(#amber)" stroke="#241f31" stroke-opacity="0.5" stroke-width="1.1"/>
+		<rect x="8" y="25" width="32" height="7" rx="1.5" fill="url(#paper)" stroke="#241f31" stroke-opacity="0.5" stroke-width="1.1"/>
+		<rect x="17" y="13" width="4.2" height="12" rx="2.1" fill="url(#red)"/>
+		<rect x="27" y="13" width="4.2" height="12" rx="2.1" fill="#a03eaf"/>
+		<ellipse cx="19.1" cy="9.5" rx="2.4" ry="3.2" fill="#fef08a"/>
+		<ellipse cx="19.1" cy="10.5" rx="1.4" ry="1.9" fill="#f5c211"/>
+		<ellipse cx="29.1" cy="9.5" rx="2.4" ry="3.2" fill="#fef08a"/>
+		<ellipse cx="29.1" cy="10.5" rx="1.4" ry="1.9" fill="#f5c211"/>
+	</g>
+</svg>

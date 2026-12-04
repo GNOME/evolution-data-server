@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 48 48">
+	<defs>
+		<linearGradient id="yellow" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#fef08a"/>
+			<stop offset="0.5" stop-color="#f5c211"/>
+			<stop offset="1" stop-color="#c48a00"/>
+		</linearGradient>
+		<filter id="s" x="-15%" y="-15%" width="130%" height="135%">
+			<feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#000000" flood-opacity="0.3"/>
+		</filter>
+	</defs>
+	<g filter="url(#s)">
+		<path fill="url(#yellow)" fill-rule="evenodd" stroke="#241f31" stroke-opacity="0.5" stroke-width="1.1" stroke-linejoin="round" d="M24 4A11 11 0 0 1 27 25.583V34H34V38.5H27V40H32V43.5H27V44H21V25.583A11 11 0 0 1 24 4ZM18.5 15a5.5 5.5 0 1 1 11 0a5.5 5.5 0 1 1-11 0Z"/>
+	</g>
+</svg>

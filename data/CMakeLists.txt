@@ -105,32 +105,46 @@ install(FILES evolution-data-server.convert
 )
 
 # ********************************
-# Images
+# Category icons
 # ********************************
 
-set(IMAGES
-	category_birthday_16.png
-	category_business_16.png
-	category_favorites_16.png
-	category_gifts_16.png
-	category_goals_16.png
-	category_holiday_16.png
-	category_holiday-cards_16.png
-	category_hot-contacts_16.png
-	category_ideas_16.png
-	category_international_16.png
-	category_key-customer_16.png
-	category_miscellaneous_16.png
-	category_personal_16.png
-	category_phonecalls_16.png
-	category_status_16.png
-	category_strategies_16.png
-	category_suppliers_16.png
-	category_time-and-expenses_16.png
-)
-
-install(FILES ${IMAGES}
-	DESTINATION ${imagesdir}
+set(category_icons
+	hicolor_categories_scalable_category-birthday.svg
+	hicolor_categories_scalable_category-birthday-symbolic.svg
+	hicolor_categories_scalable_category-business.svg
+	hicolor_categories_scalable_category-business-symbolic.svg
+	hicolor_categories_scalable_category-favorites.svg
+	hicolor_categories_scalable_category-favorites-symbolic.svg
+	hicolor_categories_scalable_category-gifts.svg
+	hicolor_categories_scalable_category-gifts-symbolic.svg
+	hicolor_categories_scalable_category-goals.svg
+	hicolor_categories_scalable_category-goals-symbolic.svg
+	hicolor_categories_scalable_category-holiday.svg
+	hicolor_categories_scalable_category-holiday-symbolic.svg
+	hicolor_categories_scalable_category-holiday-cards.svg
+	hicolor_categories_scalable_category-holiday-cards-symbolic.svg
+	hicolor_categories_scalable_category-hot-contacts.svg
+	hicolor_categories_scalable_category-hot-contacts-symbolic.svg
+	hicolor_categories_scalable_category-ideas.svg
+	hicolor_categories_scalable_category-ideas-symbolic.svg
+	hicolor_categories_scalable_category-international.svg
+	hicolor_categories_scalable_category-international-symbolic.svg
+	hicolor_categories_scalable_category-key-customer.svg
+	hicolor_categories_scalable_category-key-customer-symbolic.svg
+	hicolor_categories_scalable_category-miscellaneous.svg
+	hicolor_categories_scalable_category-miscellaneous-symbolic.svg
+	hicolor_categories_scalable_category-personal.svg
+	hicolor_categories_scalable_category-personal-symbolic.svg
+	hicolor_categories_scalable_category-phonecalls.svg
+	hicolor_categories_scalable_category-phonecalls-symbolic.svg
+	hicolor_categories_scalable_category-status.svg
+	hicolor_categories_scalable_category-status-symbolic.svg
+	hicolor_categories_scalable_category-strategies.svg
+	hicolor_categories_scalable_category-strategies-symbolic.svg
+	hicolor_categories_scalable_category-suppliers.svg
+	hicolor_categories_scalable_category-suppliers-symbolic.svg
+	hicolor_categories_scalable_category-time-and-expenses.svg
+	hicolor_categories_scalable_category-time-and-expenses-symbolic.svg
 )
 
 # ********************************
@@ -138,30 +152,14 @@ install(FILES ${IMAGES}
 # ********************************
 
 set(private_icons
-	hicolor_status_16x16_appointment-missed.png
-	hicolor_status_22x22_appointment-missed.png
-	hicolor_status_24x24_appointment-missed.png
-	hicolor_status_32x32_appointment-missed.png
-	hicolor_status_48x48_appointment-missed.png
-	hicolor_status_256x256_appointment-missed.png
-	hicolor_status_16x16_appointment-soon.png
-	hicolor_status_22x22_appointment-soon.png
-	hicolor_status_24x24_appointment-soon.png
-	hicolor_status_32x32_appointment-soon.png
-	hicolor_status_48x48_appointment-soon.png
-	hicolor_status_256x256_appointment-soon.png
-	hicolor_status_16x16_dialog-password.png
-	hicolor_status_22x22_dialog-password.png
-	hicolor_status_24x24_dialog-password.png
-	hicolor_status_32x32_dialog-password.png
-	hicolor_status_48x48_dialog-password.png
-	hicolor_status_256x256_dialog-password.png
-	hicolor_status_16x16_dialog-warning.png
-	hicolor_status_22x22_dialog-warning.png
-	hicolor_status_24x24_dialog-warning.png
-	hicolor_status_32x32_dialog-warning.png
-	hicolor_status_48x48_dialog-warning.png
-	hicolor_status_256x256_dialog-warning.png
+	hicolor_status_scalable_appointment-missed.svg
+	hicolor_status_scalable_appointment-missed-symbolic.svg
+	hicolor_status_scalable_appointment-soon.svg
+	hicolor_status_scalable_appointment-soon-symbolic.svg
+	hicolor_status_scalable_dialog-password.svg
+	hicolor_status_scalable_dialog-password-symbolic.svg
+	hicolor_status_scalable_dialog-warning.svg
+	hicolor_status_scalable_dialog-warning-symbolic.svg
 )
 
-add_icon_cache_files("${privdatadir}" private_icons)
+add_icon_cache_files("${privdatadir}" category_icons private_icons)

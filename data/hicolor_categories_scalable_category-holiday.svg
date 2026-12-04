@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 48 48">
+	<defs>
+		<linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#62a0ea"/>
+			<stop offset="0.5" stop-color="#3584e4"/>
+			<stop offset="1" stop-color="#1a5fb4"/>
+		</linearGradient>
+		<linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#57e389"/>
+			<stop offset="0.5" stop-color="#2ec27e"/>
+			<stop offset="1" stop-color="#26a269"/>
+		</linearGradient>
+		<linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#f3d9a4"/>
+			<stop offset="0.5" stop-color="#e6c28c"/>
+			<stop offset="1" stop-color="#c99a5b"/>
+		</linearGradient>
+		<filter id="s" x="-15%" y="-15%" width="130%" height="135%">
+			<feDropShadow dx="0" dy="1.5" stdDeviation="1.2" flood-color="#000000" flood-opacity="0.3"/>
+		</filter>
+	</defs>
+	<g filter="url(#s)">
+		<rect x="3" y="32" width="42" height="5" rx="1" fill="url(#blue)" stroke="#241f31" stroke-opacity="0.5" stroke-width="1.1"/>
+		<path d="M3 36h42v6.5a2.5 2.5 0 0 1-2.5 2.5h-37A2.5 2.5 0 0 1 3 42.5z" fill="url(#sand)" stroke="#241f31" stroke-opacity="0.5" stroke-width="1.1"/>
+		<path d="M21 44c0-9 1.5-17 4.5-25" fill="none" stroke="#8b5e34" stroke-width="3" stroke-linecap="round"/>
+		<path d="M25.5 19c-4-5.5-9.5-7.5-16-6.5 4.5 4.5 10 6.5 16 6.5z" fill="url(#green)"/>
+		<path d="M25.5 19c4-5.5 9.5-7.5 16-6.5-4.5 4.5-10 6.5-16 6.5z" fill="url(#green)"/>
+		<path d="M25.5 19c-1.5-6.5 0-12 4.5-15.5-.5 7-2 12-4.5 15.5z" fill="url(#green)"/>
+		<path d="M25.5 19c-6-2.5-10-7.5-10.5-13 5 4 8.5 8.5 10.5 13z" fill="url(#green)"/>
+		<circle cx="23" cy="20.5" r="1.6" fill="#8b5e34"/>
+		<circle cx="27.5" cy="21" r="1.6" fill="#8b5e34"/>
+	</g>
+</svg>

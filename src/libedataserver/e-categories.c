@@ -27,32 +27,33 @@ typedef struct {
 
 typedef struct {
 	const gchar *category;
-	const gchar *icon_file;
+	const gchar *icon_name;
+	const gchar *legacy_icon_file;
 } DefaultCategory;
 
 static DefaultCategory default_categories[] = {
 	{ NC_("CategoryName", "Anniversary") },
-	{ NC_("CategoryName", "Birthday"), "category_birthday_16.png" },
-	{ NC_("CategoryName", "Business"), "category_business_16.png" },
+	{ NC_("CategoryName", "Birthday"), "category-birthday", "category_birthday_16.png" },
+	{ NC_("CategoryName", "Business"), "category-business", "category_business_16.png" },
 	{ NC_("CategoryName", "Competition") },
-	{ NC_("CategoryName", "Favorites"), "category_favorites_16.png" },
-	{ NC_("CategoryName", "Gifts"), "category_gifts_16.png" },
-	{ NC_("CategoryName", "Goals/Objectives"), "category_goals_16.png" },
-	{ NC_("CategoryName", "Holiday"), "category_holiday_16.png" },
-	{ NC_("CategoryName", "Holiday Cards"), "category_holiday-cards_16.png" },
+	{ NC_("CategoryName", "Favorites"), "category-favorites", "category_favorites_16.png" },
+	{ NC_("CategoryName", "Gifts"), "category-gifts", "category_gifts_16.png" },
+	{ NC_("CategoryName", "Goals/Objectives"), "category-goals", "category_goals_16.png" },
+	{ NC_("CategoryName", "Holiday"), "category-holiday", "category_holiday_16.png" },
+	{ NC_("CategoryName", "Holiday Cards"), "category-holiday-cards", "category_holiday-cards_16.png" },
 	/* important people (e.g. new business partners) */
-	{ NC_("CategoryName", "Hot Contacts"), "category_hot-contacts_16.png" },
-	{ NC_("CategoryName", "Ideas"), "category_ideas_16.png" },
-	{ NC_("CategoryName", "International"), "category_international_16.png" },
-	{ NC_("CategoryName", "Key Customer"), "category_key-customer_16.png" },
-	{ NC_("CategoryName", "Miscellaneous"), "category_miscellaneous_16.png" },
-	{ NC_("CategoryName", "Personal"), "category_personal_16.png" },
-	{ NC_("CategoryName", "Phone Calls"), "category_phonecalls_16.png" },
+	{ NC_("CategoryName", "Hot Contacts"), "category-hot-contacts", "category_hot-contacts_16.png" },
+	{ NC_("CategoryName", "Ideas"), "category-ideas", "category_ideas_16.png" },
+	{ NC_("CategoryName", "International"), "category-international", "category_international_16.png" },
+	{ NC_("CategoryName", "Key Customer"), "category-key-customer", "category_key-customer_16.png" },
+	{ NC_("CategoryName", "Miscellaneous"), "category-miscellaneous", "category_miscellaneous_16.png" },
+	{ NC_("CategoryName", "Personal"), "category-personal", "category_personal_16.png" },
+	{ NC_("CategoryName", "Phone Calls"), "category-phonecalls", "category_phonecalls_16.png" },
 	/* Translators: "Status" is a category name; it can mean anything user wants to */
-	{ NC_("CategoryName", "Status"), "category_status_16.png" },
-	{ NC_("CategoryName", "Strategies"), "category_strategies_16.png" },
-	{ NC_("CategoryName", "Suppliers"), "category_suppliers_16.png" },
-	{ NC_("CategoryName", "Time & Expenses"), "category_time-and-expenses_16.png" },
+	{ NC_("CategoryName", "Status"), "category-status", "category_status_16.png" },
+	{ NC_("CategoryName", "Strategies"), "category-strategies", "category_strategies_16.png" },
+	{ NC_("CategoryName", "Suppliers"), "category-suppliers", "category_suppliers_16.png" },
+	{ NC_("CategoryName", "Time & Expenses"), "category-time-and-expenses", "category_time-and-expenses_16.png" },
 	{ NC_("CategoryName", "VIP") },
 	{ NC_("CategoryName", "Waiting") },
 	{ NULL }
@@ -457,18 +458,61 @@ load_default_categories (void)
 	DefaultCategory *cat_info = default_categories;
 
 	while (cat_info->category != NULL) {
-		gchar *icon_file = NULL;
-
-		if (cat_info->icon_file != NULL)
-			icon_file = g_build_filename (
-				E_DATA_SERVER_IMAGESDIR,
-				cat_info->icon_file, NULL);
-
-		categories_add_full (cat_info->category, icon_file, TRUE, TRUE);
-
-		g_free (icon_file);
+		categories_add_full (cat_info->category, cat_info->icon_name, TRUE, TRUE);
 		cat_info++;
 	}
+}
+
+static DefaultCategory *
+lookup_default_category (const gchar *category)
+{
+	DefaultCategory *cat_info = default_categories;
+
+	while (cat_info->category != NULL) {
+		if (g_strcmp0 (cat_info->category, category) == 0)
+			return cat_info;
+
+		cat_info++;
+	}
+
+	return NULL;
+}
+
+/* This must be called with the @categories lock held. */
+static gboolean
+migrate_default_icons (void)
+{
+	GHashTableIter iter;
+	gboolean migrated = FALSE;
+	gpointer key, value;
+
+	g_hash_table_iter_init (&iter, categories_table);
+
+	while (g_hash_table_iter_next (&iter, &key, &value)) {
+		CategoryInfo *cat_info = value;
+		DefaultCategory *def_info;
+		gchar *basename;
+
+		if (!cat_info->is_default || !cat_info->icon_file ||
+		    !g_path_is_absolute (cat_info->icon_file))
+			continue;
+
+		def_info = lookup_default_category (cat_info->clocale_name);
+		if (!def_info || !def_info->icon_name || !def_info->legacy_icon_file)
+			continue;
+
+		basename = g_path_get_basename (cat_info->icon_file);
+
+		if (g_strcmp0 (basename, def_info->legacy_icon_file) == 0) {
+			g_free (cat_info->icon_file);
+			cat_info->icon_file = g_strdup (def_info->icon_name);
+			migrated = TRUE;
+		}
+
+		g_free (basename);
+	}
+
+	return migrated;
 }
 
 static void
@@ -518,6 +562,10 @@ initialize_categories (void)
 	if (n_added > 0) {
 		d (g_debug ("Loaded %d categories", n_added));
 		save_is_pending = FALSE;
+
+		if (migrate_default_icons ())
+			save_categories ();
+
 		return;
 	}
 
@@ -710,7 +758,8 @@ e_categories_exist (const gchar *category)
  * Deprecated: 3.16: This function is not entirely thread safe. Use
  * e_categories_dup_icon_file_for() instead.
  *
- * Returns: icon file name.
+ * Returns: (nullable): icon file name, or %NULL when the category has
+ *    no icon file set (it may use an icon theme name instead).
  */
 const gchar *
 e_categories_get_icon_file_for (const gchar *category)
@@ -728,7 +777,8 @@ e_categories_get_icon_file_for (const gchar *category)
 
 	G_UNLOCK (categories);
 
-	if (cat_info == NULL)
+	if (cat_info == NULL || cat_info->icon_file == NULL ||
+	    !g_path_is_absolute (cat_info->icon_file))
 		return NULL;
 
 	return cat_info->icon_file;
@@ -739,11 +789,12 @@ e_categories_get_icon_file_for (const gchar *category)
  * @category: category to retrieve the icon file for.
  *
  * Gets the icon file associated with the given category and returns a copy of
- * it.
+ * it. Categories with no icon file set return %NULL, which includes
+ * categories using an icon theme name instead of a file.
  *
  * This function is thread safe.
  *
- * Returns: (transfer full): icon file name; free with g_free().
+ * Returns: (transfer full) (nullable): icon file name; free with g_free().
  *
  * Since: 3.16
  */
@@ -762,12 +813,51 @@ e_categories_dup_icon_file_for (const gchar *category)
 
 	cat_info = categories_lookup (category);
 
-	if (cat_info != NULL)
+	if (cat_info != NULL && cat_info->icon_file != NULL &&
+	    g_path_is_absolute (cat_info->icon_file))
 		icon_file = g_strdup (cat_info->icon_file);
 
 	G_UNLOCK (categories);
 
 	return icon_file;
+}
+
+/**
+ * e_categories_dup_icon_name_for:
+ * @category: category to retrieve the icon name for.
+ *
+ * Gets the icon theme name associated with the given category and returns
+ * a copy of it. Categories with no icon theme name set return %NULL, which
+ * includes categories using a custom icon file instead of a theme icon.
+ *
+ * This function is thread safe.
+ *
+ * Returns: (transfer full) (nullable): icon theme name; free with g_free().
+ *
+ * Since: 3.64
+ */
+gchar *
+e_categories_dup_icon_name_for (const gchar *category)
+{
+	CategoryInfo *cat_info;
+	gchar *icon_name = NULL;
+
+	g_return_val_if_fail (category != NULL, NULL);
+
+	G_LOCK (categories);
+
+	if (!initialized)
+		initialize_categories ();
+
+	cat_info = categories_lookup (category);
+
+	if (cat_info != NULL && cat_info->icon_file != NULL &&
+	    !g_path_is_absolute (cat_info->icon_file))
+		icon_name = g_strdup (cat_info->icon_file);
+
+	G_UNLOCK (categories);
+
+	return icon_name;
 }
 
 /**

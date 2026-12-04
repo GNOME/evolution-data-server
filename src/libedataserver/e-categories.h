@@ -29,6 +29,7 @@ gboolean	e_categories_exist		(const gchar *category);
 G_DEPRECATED_FOR (e_categories_dup_icon_file_for)
 const gchar *	e_categories_get_icon_file_for	(const gchar *category);
 gchar *		e_categories_dup_icon_file_for	(const gchar *category);
+gchar *		e_categories_dup_icon_name_for	(const gchar *category);
 void		e_categories_set_icon_file_for	(const gchar *category,
 						 const gchar *icon_file);
 gboolean	e_categories_is_searchable	(const gchar *category);
