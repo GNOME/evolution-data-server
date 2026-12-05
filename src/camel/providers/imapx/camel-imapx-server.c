@@ -553,35 +553,23 @@ imapx_uidset_add (struct _uidset_state *ss,
 
 static CamelFolder *
 imapx_server_ref_folder (CamelIMAPXServer *is,
-                         CamelIMAPXMailbox *mailbox)
+                         CamelIMAPXMailbox *mailbox,
+                         GError **error)
 {
 	CamelFolder *folder;
 	CamelIMAPXStore *store;
 	gchar *folder_path;
-	GError *local_error = NULL;
 
 	store = camel_imapx_server_ref_store (is);
 
 	folder_path = camel_imapx_mailbox_dup_folder_path (mailbox);
 
 	folder = camel_store_get_folder_sync (
-		CAMEL_STORE (store), folder_path, 0, NULL, &local_error);
+		CAMEL_STORE (store), folder_path, 0, NULL, error);
 
 	g_free (folder_path);
 
 	g_object_unref (store);
-
-	/* Sanity check. */
-	g_warn_if_fail (
-		((folder != NULL) && (local_error == NULL)) ||
-		((folder == NULL) && (local_error != NULL)));
-
-	if (local_error != NULL) {
-		g_warning (
-			"%s: Failed to get folder for '%s': %s",
-			G_STRFUNC, camel_imapx_mailbox_get_name (mailbox), local_error->message);
-		g_error_free (local_error);
-	}
 
 	return folder;
 }
@@ -1244,9 +1232,9 @@ imapx_untagged_fetch (CamelIMAPXServer *is,
 			c (is->priv->tagprefix, "flag changed: %lu\n", is->priv->context->id);
 
 			if (select_mailbox_closed && select_pending)
-				select_folder = imapx_server_ref_folder (is, select_pending);
+				select_folder = imapx_server_ref_folder (is, select_pending, NULL);
 			else
-				select_folder = imapx_server_ref_folder (is, select_mailbox);
+				select_folder = imapx_server_ref_folder (is, select_mailbox, NULL);
 			if (!select_folder) {
 				g_warn_if_fail (select_folder != NULL);
 
@@ -1357,7 +1345,7 @@ imapx_untagged_fetch (CamelIMAPXServer *is,
 			mailbox = g_object_ref (is->priv->fetch_changes_mailbox);
 		} else {
 			mailbox = camel_imapx_server_ref_selected (is);
-			folder = mailbox ? imapx_server_ref_folder (is, mailbox) : NULL;
+			folder = mailbox ? imapx_server_ref_folder (is, mailbox, NULL) : NULL;
 		}
 
 		if (!mailbox || !folder || (!(finfo->got & FETCH_FLAGS) && !is->priv->fetch_changes_infos)) {
@@ -2690,7 +2678,7 @@ imapx_completion (CamelIMAPXServer *is,
 			g_warn_if_fail (mailbox != NULL);
 
 			if (mailbox) {
-				folder = imapx_server_ref_folder (is, mailbox);
+				folder = imapx_server_ref_folder (is, mailbox, NULL);
 				g_return_val_if_fail (folder != NULL, FALSE);
 
 				camel_folder_summary_save (camel_folder_get_folder_summary (folder), NULL);
@@ -4190,8 +4178,9 @@ camel_imapx_server_ensure_selected_sync (CamelIMAPXServer *is,
 	if (is->priv->use_qresync) {
 		CamelFolder *folder;
 
-		folder = imapx_server_ref_folder (is, mailbox);
-		camel_imapx_command_add_qresync_parameter (ic, folder);
+		folder = imapx_server_ref_folder (is, mailbox, NULL);
+		if (folder)
+			camel_imapx_command_add_qresync_parameter (ic, folder);
 		g_clear_object (&folder);
 	}
 
@@ -4857,8 +4846,9 @@ camel_imapx_server_copy_message_sync (CamelIMAPXServer *is,
 	if (!camel_imapx_server_ensure_selected_sync (is, mailbox, cancellable, error))
 		return FALSE;
 
-	folder = imapx_server_ref_folder (is, mailbox);
-	g_return_val_if_fail (folder != NULL, FALSE);
+	folder = imapx_server_ref_folder (is, mailbox, error);
+	if (!folder)
+		return FALSE;
 
 	source_summary = camel_folder_get_folder_summary (folder);
 	remove_deleted_flags = remove_deleted_flags || (camel_folder_get_flags (folder) & CAMEL_FOLDER_IS_TRASH) != 0;
@@ -4949,7 +4939,7 @@ camel_imapx_server_copy_message_sync (CamelIMAPXServer *is,
 			    copyuid_status->u.copyuid.uids->len == copyuid_status->u.copyuid.copied_uids->len) {
 				CamelFolder *destination_folder;
 
-				destination_folder = imapx_server_ref_folder (is, destination);
+				destination_folder = imapx_server_ref_folder (is, destination, NULL);
 				if (destination_folder) {
 					CamelFolderSummary *destination_summary;
 					CamelMessageInfo *source_info, *destination_info;
@@ -5265,8 +5255,9 @@ camel_imapx_server_append_message_sync (CamelIMAPXServer *is,
 		gchar *cur, *old_uid;
 		guint32 uidvalidity;
 
-		folder = imapx_server_ref_folder (is, mailbox);
-		g_return_val_if_fail (folder != NULL, FALSE);
+		folder = imapx_server_ref_folder (is, mailbox, error);
+		if (!folder)
+			return FALSE;
 
 		uidvalidity = camel_imapx_mailbox_get_uidvalidity (mailbox);
 
@@ -5856,8 +5847,9 @@ camel_imapx_server_refresh_info_sync (CamelIMAPXServer *is,
 	if (!success)
 		return FALSE;
 
-	folder = imapx_server_ref_folder (is, mailbox);
-	g_return_val_if_fail (folder != NULL, FALSE);
+	folder = imapx_server_ref_folder (is, mailbox, error);
+	if (!folder)
+		return FALSE;
 
 	imapx_summary = CAMEL_IMAPX_SUMMARY (camel_folder_get_folder_summary (folder));
 
@@ -6166,8 +6158,9 @@ camel_imapx_server_sync_changes_sync (CamelIMAPXServer *is,
 	g_return_val_if_fail (CAMEL_IS_IMAPX_SERVER (is), FALSE);
 	g_return_val_if_fail (CAMEL_IS_IMAPX_MAILBOX (mailbox), FALSE);
 
-	folder = imapx_server_ref_folder (is, mailbox);
-	g_return_val_if_fail (folder != NULL, FALSE);
+	folder = imapx_server_ref_folder (is, mailbox, error);
+	if (!folder)
+		return FALSE;
 
 	/* We calculate two masks, a mask of all flags which have been
 	 * turned off and a mask of all flags which have been turned
@@ -6805,8 +6798,9 @@ camel_imapx_server_expunge_sync (CamelIMAPXServer *is,
 	g_return_val_if_fail (CAMEL_IS_IMAPX_SERVER (is), FALSE);
 	g_return_val_if_fail (CAMEL_IS_IMAPX_MAILBOX (mailbox), FALSE);
 
-	folder = imapx_server_ref_folder (is, mailbox);
-	g_return_val_if_fail (folder != NULL, FALSE);
+	folder = imapx_server_ref_folder (is, mailbox, error);
+	if (!folder)
+		return FALSE;
 
 	success = camel_imapx_server_ensure_selected_sync (is, mailbox, cancellable, error);
 
