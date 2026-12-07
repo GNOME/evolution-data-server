@@ -1916,27 +1916,18 @@ cfs_schedule_info_release_timer (CamelFolderSummary *summary)
 		return;
 
 	if (!summary->priv->timeout_handle) {
-		static gboolean know_can_do = FALSE, can_do = TRUE;
-
-		if (!know_can_do) {
-			can_do = !g_getenv ("CAMEL_FREE_INFOS");
-			know_can_do = TRUE;
-		}
+		GWeakRef *weakref;
+		GSource *source;
 
 		/* FIXME[disk-summary] LRU please and not timeouts */
-		if (can_do) {
-			GWeakRef *weakref;
-			GSource *source;
+		weakref = g_slice_new0 (GWeakRef);
+		g_weak_ref_init (weakref, summary);
 
-			weakref = g_slice_new0 (GWeakRef);
-			g_weak_ref_init (weakref, summary);
-
-			source = g_timeout_source_new_seconds (SUMMARY_CACHE_DROP);
-			g_source_set_callback (source, cfs_try_release_memory, weakref, cfs_free_weakref);
-			g_source_set_name (source, "[camel] cfs_try_release_memory");
-			summary->priv->timeout_handle = g_source_attach (source, NULL);
-			g_source_unref (source);
-		}
+		source = g_timeout_source_new_seconds (SUMMARY_CACHE_DROP);
+		g_source_set_callback (source, cfs_try_release_memory, weakref, cfs_free_weakref);
+		g_source_set_name (source, "[camel] cfs_try_release_memory");
+		summary->priv->timeout_handle = g_source_attach (source, NULL);
+		g_source_unref (source);
 	}
 
 	/* update also cache load time to the actual, to not release something just loaded */
