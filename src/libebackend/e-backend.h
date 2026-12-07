@@ -32,9 +32,6 @@
 
 G_BEGIN_DECLS
 
-/* forward declaration */
-struct _EUserPrompter;
-
 typedef struct _EBackend EBackend;
 typedef struct _EBackendClass EBackendClass;
 typedef struct _EBackendPrivate EBackendPrivate;
@@ -130,22 +127,6 @@ void		e_backend_schedule_authenticate	(EBackend *backend,
 						 const ENamedParameters *credentials);
 void		e_backend_ensure_source_status_connected
 						(EBackend *backend);
-struct _EUserPrompter *
-		e_backend_get_user_prompter	(EBackend *backend);
-ETrustPromptResponse
-		e_backend_trust_prompt_sync	(EBackend *backend,
-						 const ENamedParameters *parameters,
-						 GCancellable *cancellable,
-						 GError **error);
-void		e_backend_trust_prompt		(EBackend *backend,
-						 const ENamedParameters *parameters,
-						 GCancellable *cancellable,
-						 GAsyncReadyCallback callback,
-						 gpointer user_data);
-ETrustPromptResponse
-		e_backend_trust_prompt_finish	(EBackend *backend,
-						 GAsyncResult *result,
-						 GError **error);
 
 gboolean	e_backend_get_destination_address
 						(EBackend *backend,

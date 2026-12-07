@@ -22,7 +22,6 @@
     <xi:include href="xml/e-dbus-source-manager.xml"/>
     <xi:include href="xml/e-dbus-source.xml"/>
     <xi:include href="xml/e-dbus-subprocess-backend.xml"/>
-    <xi:include href="xml/e-dbus-user-prompter.xml"/>
   </chapter>
 
   <chapter>
@@ -41,7 +40,6 @@
     <xi:include href="@CMAKE_BINARY_DIR@/src/private/e-dbus-calendar-org.gnome.evolution.dataserver.Calendar.xml"/>
     <xi:include href="@CMAKE_BINARY_DIR@/src/private/e-dbus-calendar-view-org.gnome.evolution.dataserver.CalendarView.xml"/>
     <xi:include href="@CMAKE_BINARY_DIR@/src/private/e-dbus-calendar-factory-org.gnome.evolution.dataserver.CalendarFactory.xml"/>
-    <xi:include href="@CMAKE_BINARY_DIR@/src/private/e-dbus-user-prompter-org.gnome.evolution.dataserver.UserPrompter.xml"/>
   </chapter>
 
   <index id="api-index-full">

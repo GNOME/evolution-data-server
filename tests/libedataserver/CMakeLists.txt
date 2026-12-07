@@ -47,12 +47,6 @@ set(TESTS_SKIP
 	e-collator-test
 )
 
-if(HAVE_GTK)
-	list(APPEND TESTS_SKIP
-		e-user-prompter-test
-	)
-endif(HAVE_GTK)
-
 foreach(_test ${TESTS_SKIP})
 	set(SOURCES ${_test}.c)
 

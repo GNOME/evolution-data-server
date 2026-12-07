@@ -192,7 +192,6 @@ src/libebackend/e-data-factory.c
 src/libebackend/e-server-side-source.c
 src/libebackend/e-source-registry-server.c
 src/libebackend/e-subprocess-factory.c
-src/libebackend/e-user-prompter-server.c
 src/libedataserver/e-categories.c
 src/libedataserver/e-client.c
 src/libedataserver/e-gdata-session.c
@@ -225,15 +224,11 @@ src/modules/gnome-online-accounts/e-goa-password-based.c
 src/modules/gnome-online-accounts/goaewsclient.c
 src/modules/gnome-online-accounts/module-gnome-online-accounts.c
 src/modules/google-backend/module-google-backend.c
-src/modules/trust-prompt/module-trust-prompt.c
-src/modules/trust-prompt/trust-prompt-gtk.c
 src/modules/yahoo-backend/module-yahoo-backend.c
 src/services/evolution-addressbook-factory/evolution-addressbook-factory.c
 src/services/evolution-alarm-notify/e-alarm-notify.c
 src/services/evolution-calendar-factory/evolution-calendar-factory.c
 src/services/evolution-source-registry/evolution-source-registry.c
-src/services/evolution-user-prompter/evolution-user-prompter.c
-src/services/evolution-user-prompter/prompt-user-gtk.c
 src/tools/addressbook-export/addressbook-export.c
 src/tools/list-sources/list-sources.c
 

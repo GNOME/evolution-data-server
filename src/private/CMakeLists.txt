@@ -63,18 +63,6 @@ gdbus_codegen(org.gnome.evolution.dataserver.Authenticator.xml
 	e-dbus-authenticator
 	GENERATED_DBUS_AUTHENTICATOR)
 
-set(GENERATED_DBUS_USER_PROMPTER
-	e-dbus-user-prompter.c
-	e-dbus-user-prompter.h
-	e-dbus-user-prompter-org.gnome.evolution.dataserver.UserPrompter.xml
-)
-
-gdbus_codegen(org.gnome.evolution.dataserver.UserPrompter.xml
-	org.gnome.evolution.dataserver.
-	E_DBus
-	e-dbus-user-prompter
-	GENERATED_DBUS_USER_PROMPTER)
-
 set(GENERATED_DBUS_ADDRESS_BOOK
 	e-dbus-address-book.c
 	e-dbus-address-book.h
@@ -210,7 +198,6 @@ add_library(edbus-private SHARED
 	${GENERATED_DBUS_CALENDAR}
 	${GENERATED_DBUS_CALENDAR_FACTORY}
 	${GENERATED_DBUS_CALENDAR_VIEW}
-	${GENERATED_DBUS_USER_PROMPTER}
 	${GENERATED_DBUS_SUBPROCESS_BACKEND}
 	${GENERATED_DBUS_OAUTH2_RESPONSE}
 )

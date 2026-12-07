@@ -27,9 +27,6 @@ set(SOURCES
 	e-source-registry-server.c
 	e-sqlite3-vfs.c
 	e-subprocess-factory.c
-	e-user-prompter.c
-	e-user-prompter-server.c
-	e-user-prompter-server-extension.c
 	e-webdav-collection-backend.c
 	${CMAKE_CURRENT_BINARY_DIR}/e-backend-enumtypes.c
 )
@@ -55,9 +52,6 @@ set(HEADERS
 	e-source-registry-server.h
 	e-sqlite3-vfs.h
 	e-subprocess-factory.h
-	e-user-prompter.h
-	e-user-prompter-server.h
-	e-user-prompter-server-extension.h
 	e-webdav-collection-backend.h
 	${CMAKE_CURRENT_BINARY_DIR}/e-backend-enumtypes.h
 )

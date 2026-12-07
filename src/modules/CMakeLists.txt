@@ -69,10 +69,6 @@ add_subdirectory(webdav-backend)
 add_subdirectory(yahoo-backend)
 add_subdirectory(oauth2-services)
 
-if(HAVE_GTK)
-	add_subdirectory(trust-prompt)
-endif(HAVE_GTK)
-
 if(HAVE_GOA)
 	add_subdirectory(gnome-online-accounts)
 endif(HAVE_GOA)

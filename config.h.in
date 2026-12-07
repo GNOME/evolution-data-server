@@ -36,9 +36,6 @@
 /* D-Bus service name for the source registry */
 #define SOURCES_DBUS_SERVICE_NAME "@SOURCES_DBUS_SERVICE_NAME@"
 
-/* D-Bus service name for the user prompter */
-#define USER_PROMPTER_DBUS_SERVICE_NAME "@USER_PROMPTER_DBUS_SERVICE_NAME@"
-
 /* D-Bus service name for the private OAuth2 response */
 #define OAUTH2_RESPONSE_DBUS_SERVICE_NAME "@OAUTH2_RESPONSE_DBUS_SERVICE_NAME@"
 

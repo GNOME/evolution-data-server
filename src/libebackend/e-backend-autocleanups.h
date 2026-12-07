@@ -28,9 +28,6 @@ G_DEFINE_AUTOPTR_CLEANUP_FUNC(EOAuth2Support, g_object_unref)
 G_DEFINE_AUTOPTR_CLEANUP_FUNC(EServerSideSource, g_object_unref)
 G_DEFINE_AUTOPTR_CLEANUP_FUNC(ESourceRegistryServer, g_object_unref)
 G_DEFINE_AUTOPTR_CLEANUP_FUNC(ESubprocessFactory, g_object_unref)
-G_DEFINE_AUTOPTR_CLEANUP_FUNC(EUserPrompter, g_object_unref)
-G_DEFINE_AUTOPTR_CLEANUP_FUNC(EUserPrompterServer, g_object_unref)
-G_DEFINE_AUTOPTR_CLEANUP_FUNC(EUserPrompterServerExtension, g_object_unref)
 G_DEFINE_AUTOPTR_CLEANUP_FUNC(EWebDAVCollectionBackend, g_object_unref)
 
 #endif /* G_DEFINE_AUTOPTR_CLEANUP_FUNC */

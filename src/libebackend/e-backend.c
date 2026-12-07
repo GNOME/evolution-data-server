@@ -26,7 +26,6 @@
 #include <libedataserver/libedataserver.h>
 
 #include "e-backend.h"
-#include "e-user-prompter.h"
 
 #define G_IS_IO_ERROR(error, code) \
 	(g_error_matches ((error), G_IO_ERROR, (code)))
@@ -37,7 +36,6 @@
 struct _EBackendPrivate {
 	GMutex property_lock;
 	ESource *source;
-	EUserPrompter *prompter;
 	GMainContext *main_context;
 	GSocketConnectable *connectable;
 	gboolean online;
@@ -63,7 +61,6 @@ enum {
 	PROP_MAIN_CONTEXT,
 	PROP_ONLINE,
 	PROP_SOURCE,
-	PROP_USER_PROMPTER,
 	N_PROPS
 };
 
@@ -624,12 +621,6 @@ backend_get_property (GObject *object,
 				value, e_backend_get_source (
 				E_BACKEND (object)));
 			return;
-
-		case PROP_USER_PROMPTER:
-			g_value_set_object (
-				value, e_backend_get_user_prompter (
-				E_BACKEND (object)));
-			return;
 	}
 
 	G_OBJECT_WARN_INVALID_PROPERTY_ID (object, property_id, pspec);
@@ -670,7 +661,6 @@ backend_dispose (GObject *object)
 	g_mutex_unlock (&priv->authenticate_cancellable_lock);
 
 	g_clear_object (&priv->source);
-	g_clear_object (&priv->prompter);
 	g_clear_object (&priv->connectable);
 	g_clear_object (&priv->network_monitor);
 	g_clear_object (&priv->network_monitor_cancellable);
@@ -853,19 +843,6 @@ e_backend_class_init (EBackendClass *class)
 			G_PARAM_CONSTRUCT_ONLY |
 			G_PARAM_STATIC_STRINGS);
 
-	/**
-	 * EBackend:user-prompter
-	 *
-	 * User prompter instance
-	 **/
-	properties[PROP_USER_PROMPTER] =
-		g_param_spec_object (
-			"user-prompter",
-			NULL, NULL,
-			E_TYPE_USER_PROMPTER,
-			G_PARAM_READABLE |
-			G_PARAM_STATIC_STRINGS);
-
 	g_object_class_install_properties (object_class, N_PROPS, properties);
 }
 
@@ -875,7 +852,6 @@ e_backend_init (EBackend *backend)
 	GNetworkMonitor *network_monitor;
 
 	backend->priv = e_backend_get_instance_private (backend);
-	backend->priv->prompter = e_user_prompter_new ();
 	backend->priv->main_context = g_main_context_ref_thread_default ();
 	backend->priv->tried_with_empty_credentials = FALSE;
 
@@ -1434,163 +1410,6 @@ e_backend_ensure_source_status_connected (EBackend *backend)
 
 	if (e_source_get_connection_status (source) != E_SOURCE_CONNECTION_STATUS_CONNECTED)
 		e_source_set_connection_status (source, E_SOURCE_CONNECTION_STATUS_CONNECTED);
-}
-
-/**
- * e_backend_get_user_prompter:
- * @backend: an #EBackend
- *
- * Gets an instance of #EUserPrompter, associated with this @backend.
- *
- * The returned instance is owned by the @backend.
- *
- * Returns: (transfer none): an #EUserPrompter instance
- *
- * Since: 3.8
- **/
-EUserPrompter *
-e_backend_get_user_prompter (EBackend *backend)
-{
-	g_return_val_if_fail (E_IS_BACKEND (backend), NULL);
-
-	return backend->priv->prompter;
-}
-
-/**
- * e_backend_trust_prompt_sync:
- * @backend: an #EBackend
- * @parameters: an #ENamedParameters with values for the trust prompt
- * @cancellable: optional #GCancellable object, or %NULL
- * @error: return location for a #GError, or %NULL
- *
- * Asks a user a trust prompt with given @parameters, and returns what
- * user responded. This blocks until the response is delivered.
- *
- * Returns: an #ETrustPromptResponse what user responded
- *
- * Note: The function can return also %E_TRUST_PROMPT_RESPONSE_UNKNOWN,
- *    it's on error or if user closes the trust prompt dialog with other
- *    than the offered buttons. Usual behaviour in such case is to treat
- *    it as a temporary reject.
- *
- * Since: 3.8
- **/
-ETrustPromptResponse
-e_backend_trust_prompt_sync (EBackend *backend,
-                             const ENamedParameters *parameters,
-                             GCancellable *cancellable,
-                             GError **error)
-{
-	EUserPrompter *prompter;
-	gint response;
-
-	g_return_val_if_fail (
-		E_IS_BACKEND (backend), E_TRUST_PROMPT_RESPONSE_UNKNOWN);
-	g_return_val_if_fail (
-		parameters != NULL, E_TRUST_PROMPT_RESPONSE_UNKNOWN);
-
-	prompter = e_backend_get_user_prompter (backend);
-	g_return_val_if_fail (
-		prompter != NULL, E_TRUST_PROMPT_RESPONSE_UNKNOWN);
-
-	response = e_user_prompter_extension_prompt_sync (
-		prompter, "ETrustPrompt::trust-prompt",
-		parameters, NULL, cancellable, error);
-
-	if (response == 0)
-		return E_TRUST_PROMPT_RESPONSE_REJECT;
-	if (response == 1)
-		return E_TRUST_PROMPT_RESPONSE_ACCEPT;
-	if (response == 2)
-		return E_TRUST_PROMPT_RESPONSE_ACCEPT_TEMPORARILY;
-	if (response == -1)
-		return E_TRUST_PROMPT_RESPONSE_REJECT_TEMPORARILY;
-
-	return E_TRUST_PROMPT_RESPONSE_UNKNOWN;
-}
-
-/**
- * e_backend_trust_prompt:
- * @backend: an #EBackend
- * @parameters: an #ENamedParameters with values for the trust prompt
- * @cancellable: optional #GCancellable object, or %NULL
- * @callback: a #GAsyncReadyCallback to call when the request is satisfied
- * @user_data: data to pass to the callback function
- *
- * Initiates a user trust prompt with given @parameters.
- *
- * When the operation is finished, @callback will be called. You can then
- * call e_backend_trust_prompt_finish() to get the result of the operation.
- *
- * Since: 3.8
- **/
-void
-e_backend_trust_prompt (EBackend *backend,
-                        const ENamedParameters *parameters,
-                        GCancellable *cancellable,
-                        GAsyncReadyCallback callback,
-                        gpointer user_data)
-{
-	EUserPrompter *prompter;
-
-	g_return_if_fail (E_IS_BACKEND (backend));
-	g_return_if_fail (parameters != NULL);
-
-	prompter = e_backend_get_user_prompter (backend);
-	g_return_if_fail (prompter != NULL);
-
-	e_user_prompter_extension_prompt (
-		prompter, "ETrustPrompt::trust-prompt",
-		parameters, cancellable, callback, user_data);
-}
-
-/**
- * e_backend_trust_prompt_finish:
- * @backend: an #EBackend
- * @result: a #GAsyncResult
- * @error: return location for a #GError, or %NULL
- *
- * Finishes the operation started with e_backend_trust_prompt().
- * If an error occurred, the function will set @error and return
- * %E_TRUST_PROMPT_RESPONSE_UNKNOWN.
- *
- * Returns: an #ETrustPromptResponse what user responded
- *
- * Note: The function can return also %E_TRUST_PROMPT_RESPONSE_UNKNOWN,
- *    it's on error or if user closes the trust prompt dialog with other
- *    than the offered buttons. Usual behaviour in such case is to treat
- *    it as a temporary reject.
- *
- * Since: 3.8
- **/
-ETrustPromptResponse
-e_backend_trust_prompt_finish (EBackend *backend,
-                               GAsyncResult *result,
-                               GError **error)
-{
-	EUserPrompter *prompter;
-	gint response;
-
-	g_return_val_if_fail (
-		E_IS_BACKEND (backend), E_TRUST_PROMPT_RESPONSE_UNKNOWN);
-
-	prompter = e_backend_get_user_prompter (backend);
-	g_return_val_if_fail (
-		prompter != NULL, E_TRUST_PROMPT_RESPONSE_UNKNOWN);
-
-	response = e_user_prompter_extension_prompt_finish (
-		prompter, result, NULL, error);
-
-	if (response == 0)
-		return E_TRUST_PROMPT_RESPONSE_REJECT;
-	if (response == 1)
-		return E_TRUST_PROMPT_RESPONSE_ACCEPT;
-	if (response == 2)
-		return E_TRUST_PROMPT_RESPONSE_ACCEPT_TEMPORARILY;
-	if (response == -1)
-		return E_TRUST_PROMPT_RESPONSE_REJECT_TEMPORARILY;
-
-	return E_TRUST_PROMPT_RESPONSE_UNKNOWN;
 }
 
 /**
