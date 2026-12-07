@@ -22,12 +22,14 @@
 static sqlite3_vfs *old_vfs = NULL;
 static GThreadPool *sync_pool = NULL;
 
+/* Guards timeout_id and flags; it outlives the files. */
+G_LOCK_DEFINE_STATIC (sync_timeout);
+
 typedef struct {
 	sqlite3_file parent;
 	sqlite3_file *old_vfs_file; /* pointer to old_vfs' file */
-	GRecMutex sync_mutex;
-	guint timeout_id;
-	gint flags;
+	guint timeout_id; /* guarded by sync_timeout */
+	gint flags; /* guarded by sync_timeout */
 
 	/* Do know how many syncs are pending, to not close
 	   the file before the last sync is over */
@@ -82,6 +84,7 @@ sync_request_thread_cb (gpointer task_data,
 
 static void
 sync_push_request (ESqlite3File *cFile,
+                   gint flags,
                    gboolean wait_for_finish)
 {
 	struct SyncRequestData *data;
@@ -91,12 +94,9 @@ sync_push_request (ESqlite3File *cFile,
 	g_return_if_fail (cFile != NULL);
 	g_return_if_fail (sync_pool != NULL);
 
-	g_rec_mutex_lock (&cFile->sync_mutex);
-
-	if (!cFile->flags) {
+	if (!flags) {
 		/* nothing to sync, might be when xClose is called
 		   without any pending xSync request */
-		g_rec_mutex_unlock (&cFile->sync_mutex);
 		return;
 	}
 
@@ -105,16 +105,12 @@ sync_push_request (ESqlite3File *cFile,
 
 	data = g_slice_new0 (struct SyncRequestData);
 	data->cFile = cFile;
-	data->flags = cFile->flags;
+	data->flags = flags;
 	data->sync_op = sync_op;
-
-	cFile->flags = 0;
 
 	g_mutex_lock (&cFile->pending_syncs_lock);
 	cFile->pending_syncs++;
 	g_mutex_unlock (&cFile->pending_syncs_lock);
-
-	g_rec_mutex_unlock (&cFile->sync_mutex);
 
 	g_thread_pool_push (sync_pool, data, &error);
 
@@ -139,14 +135,16 @@ sync_push_request_timeout (gpointer user_data)
 {
 	ESqlite3File *cFile = user_data;
 
-	g_rec_mutex_lock (&cFile->sync_mutex);
+	G_LOCK (sync_timeout);
 
-	if (cFile->timeout_id != 0) {
-		sync_push_request (cFile, FALSE);
+	/* xClose() or xSync() removed the source; the file can be freed already */
+	if (!g_source_is_destroyed (g_main_current_source ())) {
 		cFile->timeout_id = 0;
+		sync_push_request (cFile, cFile->flags, FALSE);
+		cFile->flags = 0;
 	}
 
-	g_rec_mutex_unlock (&cFile->sync_mutex);
+	G_UNLOCK (sync_timeout);
 
 	return FALSE;
 }
@@ -219,6 +217,7 @@ static gint
 e_sqlite3_file_xClose (sqlite3_file *pFile)
 {
 	ESqlite3File *cFile;
+	gint flags;
 	gint res;
 
 	g_return_val_if_fail (old_vfs != NULL, SQLITE_ERROR);
@@ -226,7 +225,7 @@ e_sqlite3_file_xClose (sqlite3_file *pFile)
 
 	cFile = (ESqlite3File *) pFile;
 
-	g_rec_mutex_lock (&cFile->sync_mutex);
+	G_LOCK (sync_timeout);
 
 	/* Cancel any pending sync requests. */
 	if (cFile->timeout_id > 0) {
@@ -234,10 +233,13 @@ e_sqlite3_file_xClose (sqlite3_file *pFile)
 		cFile->timeout_id = 0;
 	}
 
-	g_rec_mutex_unlock (&cFile->sync_mutex);
+	flags = cFile->flags;
+	cFile->flags = 0;
+
+	G_UNLOCK (sync_timeout);
 
 	/* Make the last sync. */
-	sync_push_request (cFile, TRUE);
+	sync_push_request (cFile, flags, TRUE);
 
 	g_mutex_lock (&cFile->pending_syncs_lock);
 	while (cFile->pending_syncs > 0) {
@@ -253,7 +255,6 @@ e_sqlite3_file_xClose (sqlite3_file *pFile)
 	g_free (cFile->old_vfs_file);
 	cFile->old_vfs_file = NULL;
 
-	g_rec_mutex_clear (&cFile->sync_mutex);
 	g_mutex_clear (&cFile->pending_syncs_lock);
 	g_cond_clear (&cFile->pending_syncs_cond);
 
@@ -271,7 +272,7 @@ e_sqlite3_file_xSync (sqlite3_file *pFile,
 
 	cFile = (ESqlite3File *) pFile;
 
-	g_rec_mutex_lock (&cFile->sync_mutex);
+	G_LOCK (sync_timeout);
 
 	/* If a sync request is already scheduled, accumulate flags. */
 	cFile->flags |= flags;
@@ -284,7 +285,7 @@ e_sqlite3_file_xSync (sqlite3_file *pFile,
 	cFile->timeout_id = e_named_timeout_add_seconds (
 		SYNC_TIMEOUT_SECONDS, sync_push_request_timeout, cFile);
 
-	g_rec_mutex_unlock (&cFile->sync_mutex);
+	G_UNLOCK (sync_timeout);
 
 	return SQLITE_OK;
 }
@@ -313,7 +314,6 @@ e_sqlite3_vfs_xOpen (sqlite3_vfs *pVfs,
 		return res;
 	}
 
-	g_rec_mutex_init (&cFile->sync_mutex);
 	g_mutex_init (&cFile->pending_syncs_lock);
 	g_cond_init (&cFile->pending_syncs_cond);
 
