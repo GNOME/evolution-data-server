@@ -255,6 +255,12 @@ eos_default_get_flags (EOAuth2Service *service)
 	return E_OAUTH2_SERVICE_FLAG_NONE;
 }
 
+static guint32
+eos_default_get_credentials_generation (EOAuth2Service *service)
+{
+	return 0;
+}
+
 static const gchar *
 eos_default_get_redirect_uri (EOAuth2Service *service,
 			      ESource *source)
@@ -466,6 +472,7 @@ e_oauth2_service_default_init (EOAuth2ServiceInterface *iface)
 	iface->can_process = eos_default_can_process;
 	iface->guess_can_process = eos_default_guess_can_process;
 	iface->get_flags = eos_default_get_flags;
+	iface->get_credentials_generation = eos_default_get_credentials_generation;
 	iface->get_redirect_uri = eos_default_get_redirect_uri;
 	iface->prepare_authentication_uri_query = eos_default_prepare_authentication_uri_query;
 	iface->get_authentication_policy = eos_default_get_authentication_policy;
@@ -585,6 +592,38 @@ e_oauth2_service_get_flags (EOAuth2Service *service)
 	g_return_val_if_fail (iface->get_flags != NULL, E_OAUTH2_SERVICE_FLAG_NONE);
 
 	return iface->get_flags (service);
+}
+
+/**
+ * e_oauth2_service_get_credentials_generation:
+ * @service: an #EOAuth2Service
+ *
+ * Returns a generation of the credentials used by the @service. Implementations
+ * should bump this number when changes are introduced that may render existing
+ * credentials unusable. For example, when an additional scope is requested,
+ * then the number should be bumped, because the existing credentials are not
+ * good for the added scope. Such credentials are then considered not found
+ * and the user is asked to authenticate again.
+ *
+ * The default implementation returns 0. A stored credential without
+ * the generation information is considered to be of generation 0.
+ *
+ * Returns: the current credentials generation of the @service
+ *
+ * Since: 3.64
+ **/
+guint32
+e_oauth2_service_get_credentials_generation (EOAuth2Service *service)
+{
+	EOAuth2ServiceInterface *iface;
+
+	g_return_val_if_fail (E_IS_OAUTH2_SERVICE (service), 0);
+
+	iface = E_OAUTH2_SERVICE_GET_INTERFACE (service);
+	g_return_val_if_fail (iface != NULL, 0);
+	g_return_val_if_fail (iface->get_credentials_generation != NULL, 0);
+
+	return iface->get_credentials_generation (service);
 }
 
 /**
@@ -1513,7 +1552,7 @@ eos_store_token_sync (EOAuth2Service *service,
 		      GError **error)
 {
 	gint64 expires_after_tm;
-	gchar *expires_after, *secret = NULL, *uid = NULL;
+	gchar *expires_after, *credentials_generation, *secret = NULL, *uid = NULL;
 	gboolean success = FALSE;
 
 	g_return_val_if_fail (E_IS_OAUTH2_SERVICE (service), FALSE);
@@ -1530,11 +1569,13 @@ eos_store_token_sync (EOAuth2Service *service,
 	expires_after_tm = g_get_real_time () / G_USEC_PER_SEC;
 	expires_after_tm += g_ascii_strtoll (expires_in, NULL, 10);
 	expires_after = g_strdup_printf ("%" G_GINT64_FORMAT, expires_after_tm);
+	credentials_generation = g_strdup_printf ("%u", e_oauth2_service_get_credentials_generation (service));
 
 	if (eos_encode_to_secret (&secret,
 		E_OAUTH2_SECRET_REFRESH_TOKEN, refresh_token,
 		E_OAUTH2_SECRET_ACCESS_TOKEN, access_token,
-		E_OAUTH2_SECRET_EXPIRES_AFTER, expires_after, NULL) &&
+		E_OAUTH2_SECRET_EXPIRES_AFTER, expires_after,
+		E_OAUTH2_SECRET_CREDENTIALS_GENERATION, credentials_generation, NULL) &&
 	    eos_generate_secret_uid (service, source, &uid)) {
 		gchar *label;
 
@@ -1555,6 +1596,7 @@ eos_store_token_sync (EOAuth2Service *service,
 
 	g_free (uid);
 	g_free (secret);
+	g_free (credentials_generation);
 	g_free (expires_after);
 
 	return success;
@@ -1570,7 +1612,9 @@ eos_lookup_token_sync (EOAuth2Service *service,
 		       GCancellable *cancellable,
 		       GError **error)
 {
-	gchar *secret = NULL, *uid = NULL, *expires_after = NULL;
+	gchar *secret = NULL, *uid = NULL, *expires_after = NULL, *credentials_generation = NULL;
+	guint64 stored_generation;
+	gboolean outdated = FALSE;
 	gboolean success = FALSE;
 
 	g_return_val_if_fail (E_IS_OAUTH2_SERVICE (service), FALSE);
@@ -1612,6 +1656,7 @@ eos_lookup_token_sync (EOAuth2Service *service,
 		E_OAUTH2_SECRET_REFRESH_TOKEN, out_refresh_token,
 		E_OAUTH2_SECRET_ACCESS_TOKEN, out_access_token,
 		E_OAUTH2_SECRET_EXPIRES_AFTER, &expires_after,
+		E_OAUTH2_SECRET_CREDENTIALS_GENERATION, &credentials_generation,
 		NULL);
 
 	if (success && expires_after) {
@@ -1624,18 +1669,24 @@ eos_lookup_token_sync (EOAuth2Service *service,
 			*out_expires_in = num_expires_after - num_now - 1;
 	}
 
+	stored_generation = credentials_generation ? g_ascii_strtoull (credentials_generation, NULL, 10) : 0;
+	outdated = success && stored_generation != e_oauth2_service_get_credentials_generation (service);
+
 	success = success && *out_refresh_token != NULL && **out_refresh_token != '\0';
 
-	if (!success) {
+	if (outdated || !success) {
+		success = FALSE;
+
 		g_clear_pointer (out_refresh_token, e_util_safe_free_string);
 		g_clear_pointer (out_access_token, e_util_safe_free_string);
 
 		g_set_error_literal (error, E_OAUTH2_SERVICE_ERROR, E_OAUTH2_SERVICE_ERROR_SECRET_NOT_FOUND,
-			_("OAuth2 secret record is incomplete"));
+			outdated ? _("OAuth2 secret is outdated, sign in again, please.") : _("OAuth2 secret record is incomplete"));
 	}
 
 	e_util_safe_free_string (secret);
 	g_free (expires_after);
+	g_free (credentials_generation);
 
 	return success;
 }

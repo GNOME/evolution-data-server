@@ -32,6 +32,7 @@
 #define E_OAUTH2_SECRET_REFRESH_TOKEN "refresh_token"
 #define E_OAUTH2_SECRET_ACCESS_TOKEN "access_token"
 #define E_OAUTH2_SECRET_EXPIRES_AFTER "expires_after"
+#define E_OAUTH2_SECRET_CREDENTIALS_GENERATION "credentials_generation"
 
 G_BEGIN_DECLS
 
@@ -186,8 +187,10 @@ struct _EOAuth2ServiceInterface {
 	gchar *		(* dup_credentials_user_agent)
 							(EOAuth2Service *service,
 							 ESource *source);
+	guint32		(* get_credentials_generation)	(EOAuth2Service *service);
+
 	/* Padding for future expansion */
-	gpointer reserved[7];
+	gpointer reserved[6];
 };
 
 GType		e_oauth2_service_get_type		(void) G_GNUC_CONST;
@@ -197,6 +200,8 @@ gboolean	e_oauth2_service_guess_can_process	(EOAuth2Service *service,
 							 const gchar *protocol,
 							 const gchar *hostname);
 guint32		e_oauth2_service_get_flags		(EOAuth2Service *service);
+guint32		e_oauth2_service_get_credentials_generation
+							(EOAuth2Service *service);
 const gchar *	e_oauth2_service_get_name		(EOAuth2Service *service);
 const gchar *	e_oauth2_service_get_display_name	(EOAuth2Service *service);
 const gchar *	e_oauth2_service_get_client_id		(EOAuth2Service *service,
