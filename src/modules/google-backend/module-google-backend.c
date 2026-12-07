@@ -672,10 +672,10 @@ google_backend_child_added (ECollectionBackend *backend,
 		if (e_source_has_extension (child_source, E_SOURCE_EXTENSION_MAIL_ACCOUNT) ||
 		    e_source_has_extension (child_source, E_SOURCE_EXTENSION_MAIL_TRANSPORT)) {
 			google_backend_mail_update_auth_method (backend, child_source, collection_source);
-			g_signal_connect (
+			g_signal_connect_object (
 				child_source, "notify::oauth2-support",
 				G_CALLBACK (google_backend_mail_update_auth_method_cb),
-				backend);
+				backend, 0);
 		}
 	}
 
@@ -702,10 +702,10 @@ google_backend_child_added (ECollectionBackend *backend,
 		}
 
 		google_backend_calendar_update_auth_method (backend, child_source, collection_source);
-		g_signal_connect (
+		g_signal_connect_object (
 			child_source, "notify::oauth2-support",
 			G_CALLBACK (google_backend_calendar_update_auth_method_cb),
-			backend);
+			backend, 0);
 	}
 
 	/* Keep the contacts authentication method up-to-date.
@@ -716,10 +716,10 @@ google_backend_child_added (ECollectionBackend *backend,
 	extension_name = E_SOURCE_EXTENSION_ADDRESS_BOOK;
 	if (e_source_has_extension (child_source, extension_name)) {
 		google_backend_contacts_update_auth_method (child_source, collection_source);
-		g_signal_connect (
+		g_signal_connect_object (
 			child_source, "notify::oauth2-support",
 			G_CALLBACK (google_backend_contacts_update_auth_method_cb),
-			backend);
+			backend, 0);
 	}
 }
 

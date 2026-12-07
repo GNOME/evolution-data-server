@@ -53,6 +53,7 @@ macro(add_installable_test _test_ident _sourcesvar _depsvar _defsvar _cflagsvar 
 endmacro(add_installable_test)
 
 add_subdirectory(book-migration)
+add_subdirectory(libebackend)
 add_subdirectory(libebook)
 add_subdirectory(libebook-contacts)
 add_subdirectory(libecal)
