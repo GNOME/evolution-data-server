@@ -33,6 +33,11 @@
 #include <libsoup/soup.h>
 #include <uuid/uuid.h>
 
+/* util-linux defines it, other libuuids (e.g. illumos) do not */
+#ifndef UUID_STR_LEN
+#define UUID_STR_LEN 37
+#endif
+
 #include "e-dbus-identity-broker.h"
 
 #include "e-ms-oapxbc.h"
