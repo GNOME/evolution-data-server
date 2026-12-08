@@ -39,6 +39,7 @@
 
 #include "camel-msgport.h"
 #include "camel-operation.h"
+#include "camel-utils.h"
 
 #define PROGRESS_DELAY		250  /* milliseconds */
 #define TRANSIENT_DELAY		250  /* milliseconds */
@@ -150,11 +151,16 @@ operation_emit_status_cb (gpointer user_data)
 
 static void
 proxying_cancellable_cancelled_cb (GCancellable *cancellable,
-				   GCancellable *operation)
+				   GWeakRef *weak_ref)
 {
-	g_return_if_fail (CAMEL_IS_OPERATION (operation));
+	GCancellable *operation;
+
+	operation = g_weak_ref_get (weak_ref);
+	if (!operation)
+		return;
 
 	g_cancellable_cancel (operation);
+	g_object_unref (operation);
 }
 
 static void
@@ -306,10 +312,11 @@ camel_operation_new_proxy (GCancellable *cancellable)
 	   of g_cancellable_disconnect() when the priv->proxying holds the last
 	   reference. */
 	priv->proxying_handler_id = g_signal_connect_data (cancellable, "cancelled",
-		G_CALLBACK (proxying_cancellable_cancelled_cb), operation, NULL, 0);
+		G_CALLBACK (proxying_cancellable_cancelled_cb), camel_utils_weak_ref_new (operation),
+		(GClosureNotify) camel_utils_weak_ref_free, 0);
 
 	if (g_cancellable_is_cancelled (cancellable))
-		proxying_cancellable_cancelled_cb (cancellable, operation);
+		g_cancellable_cancel (operation);
 
 	return operation;
 }
