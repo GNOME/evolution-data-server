@@ -327,7 +327,7 @@ G_LOCK_DEFINE_STATIC (glob_subfolder_data);
 
 typedef struct _SubfolderData {
 	gint ref_count;
-	CamelVeeFolder *self;
+	GWeakRef self_weakref;
 	CamelFolder *folder;
 	gchar *subfolder_id;
 	gulong changed_handler_id;
@@ -343,6 +343,7 @@ vee_folder_subfolder_changed_cb (CamelFolder *subfolder,
 				 gpointer user_data)
 {
 	SubfolderData *sd = user_data;
+	CamelVeeFolder *self;
 	CamelFolderChangeInfo *changes;
 	CamelFolderSummary *summary;
 	CamelVeeSummary *vsummary;
@@ -355,8 +356,10 @@ vee_folder_subfolder_changed_cb (CamelFolder *subfolder,
 
 	G_LOCK (glob_subfolder_data);
 
-	if (!g_signal_handler_find (subfolder, G_SIGNAL_MATCH_FUNC | G_SIGNAL_MATCH_DATA, 0, 0, NULL, vee_folder_subfolder_changed_cb, sd)) {
+	self = g_weak_ref_get (&sd->self_weakref);
+	if (!self || !g_signal_handler_find (subfolder, G_SIGNAL_MATCH_FUNC | G_SIGNAL_MATCH_DATA, 0, 0, NULL, vee_folder_subfolder_changed_cb, sd)) {
 		G_UNLOCK (glob_subfolder_data);
+		g_clear_object (&self);
 		return;
 	}
 
@@ -364,15 +367,16 @@ vee_folder_subfolder_changed_cb (CamelFolder *subfolder,
 
 	G_UNLOCK (glob_subfolder_data);
 
-	if (sd->self->priv->auto_update && sub_changes->uid_added && sub_changes->uid_added->len) {
-		vee_folder_schedule_rebuild (sd->self, FALSE);
+	if (self->priv->auto_update && sub_changes->uid_added && sub_changes->uid_added->len) {
+		vee_folder_schedule_rebuild (self, FALSE);
 		subfolder_data_unref (sd);
+		g_object_unref (self);
 		return;
 	}
 
 	vee_uid_builder_init (&vuid_builder, sd->subfolder_id);
 
-	summary = camel_folder_get_folder_summary (CAMEL_FOLDER (sd->self));
+	summary = camel_folder_get_folder_summary (CAMEL_FOLDER (self));
 	vsummary = CAMEL_VEE_SUMMARY (summary);
 	changes = camel_folder_change_info_new ();
 
@@ -424,16 +428,17 @@ vee_folder_subfolder_changed_cb (CamelFolder *subfolder,
 
 	if (g_signal_handler_find (subfolder, G_SIGNAL_MATCH_FUNC | G_SIGNAL_MATCH_DATA, 0, 0, NULL, vee_folder_subfolder_changed_cb, sd)) {
 		if (camel_folder_change_info_changed (changes))
-			camel_folder_changed (CAMEL_FOLDER (sd->self), changes);
+			camel_folder_changed (CAMEL_FOLDER (self), changes);
 
-		if (sd->self->priv->auto_update && schedule_rebuild)
-			vee_folder_schedule_rebuild (sd->self, FALSE);
+		if (self->priv->auto_update && schedule_rebuild)
+			vee_folder_schedule_rebuild (self, FALSE);
 	}
 
 	G_UNLOCK (glob_subfolder_data);
 
 	camel_folder_change_info_free (changes);
 	subfolder_data_unref (sd);
+	g_object_unref (self);
 }
 
 static void
@@ -443,6 +448,7 @@ vee_folder_subfolder_summary_info_flags_changed_cb (CamelFolderSummary *summary,
 						    gpointer user_data)
 {
 	SubfolderData *sd = user_data;
+	CamelVeeFolder *self;
 	CamelFolderSummary *my_summary;
 	gchar *vuid;
 
@@ -451,8 +457,10 @@ vee_folder_subfolder_summary_info_flags_changed_cb (CamelFolderSummary *summary,
 
 	G_LOCK (glob_subfolder_data);
 
-	if (!g_signal_handler_find (summary, G_SIGNAL_MATCH_FUNC | G_SIGNAL_MATCH_DATA, 0, 0, NULL, vee_folder_subfolder_summary_info_flags_changed_cb, sd)) {
+	self = g_weak_ref_get (&sd->self_weakref);
+	if (!self || !g_signal_handler_find (summary, G_SIGNAL_MATCH_FUNC | G_SIGNAL_MATCH_DATA, 0, 0, NULL, vee_folder_subfolder_summary_info_flags_changed_cb, sd)) {
 		G_UNLOCK (glob_subfolder_data);
+		g_clear_object (&self);
 		return;
 	}
 
@@ -460,7 +468,7 @@ vee_folder_subfolder_summary_info_flags_changed_cb (CamelFolderSummary *summary,
 
 	G_UNLOCK (glob_subfolder_data);
 
-	my_summary = camel_folder_get_folder_summary (CAMEL_FOLDER (sd->self));
+	my_summary = camel_folder_get_folder_summary (CAMEL_FOLDER (self));
 
 	vuid = g_strconcat (sd->subfolder_id, uid, NULL);
 
@@ -470,6 +478,7 @@ vee_folder_subfolder_summary_info_flags_changed_cb (CamelFolderSummary *summary,
 	g_free (vuid);
 
 	subfolder_data_unref (sd);
+	g_object_unref (self);
 }
 
 static SubfolderData *
@@ -484,7 +493,7 @@ subfolder_data_new (CamelVeeFolder *self,
 
 	sd = g_new0 (SubfolderData, 1);
 	sd->ref_count = 1;
-	sd->self = self;
+	g_weak_ref_init (&sd->self_weakref, self);
 	sd->folder = g_object_ref (folder);
 	sd->subfolder_id = g_strdup (subfolder_id);
 	sd->changed_handler_id = g_signal_connect (folder, "changed", G_CALLBACK (vee_folder_subfolder_changed_cb), sd);
@@ -530,6 +539,7 @@ subfolder_data_unref (SubfolderData *sd)
 {
 	if (sd && g_atomic_int_dec_and_test (&sd->ref_count)) {
 		subfolder_data_disconnect (sd);
+		g_weak_ref_clear (&sd->self_weakref);
 		g_clear_object (&sd->folder);
 		g_free (sd->subfolder_id);
 		g_free (sd);
