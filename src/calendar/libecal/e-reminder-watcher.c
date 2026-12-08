@@ -970,6 +970,86 @@ objects_changed_data_free (gpointer ptr)
 	}
 }
 
+static gboolean
+e_reminder_watcher_is_component_declined (EReminderWatcher *watcher,
+					  ECalComponent *comp,
+					  const gchar *cal_email)
+{
+	GSList *attendees, *link;
+	gboolean is_declined = FALSE;
+
+	if (!comp || !e_cal_component_has_attendees (comp))
+		return FALSE;
+
+	attendees = e_cal_component_get_attendees (comp);
+	if (!attendees)
+		return FALSE;
+
+	if (cal_email && *cal_email) {
+		for (link = attendees; link; link = g_slist_next (link)) {
+			const ECalComponentAttendee *attendee = link->data;
+			const gchar *att_email;
+			const gchar *sentby;
+
+			att_email = e_cal_util_get_attendee_email (attendee);
+			sentby = e_cal_util_strip_mailto (e_cal_component_attendee_get_sentby (attendee));
+
+			if ((att_email && e_cal_util_email_addresses_equal (att_email, cal_email)) ||
+			    (sentby && e_cal_util_email_addresses_equal (sentby, cal_email))) {
+				if (e_cal_component_attendee_get_partstat (attendee) == I_CAL_PARTSTAT_DECLINED)
+					is_declined = TRUE;
+				goto out;
+			}
+		}
+	}
+
+	if (watcher->priv->registry) {
+		GList *identities, *ilink;
+		gboolean found = FALSE;
+
+		identities = e_source_registry_list_enabled (watcher->priv->registry, E_SOURCE_EXTENSION_MAIL_IDENTITY);
+		for (ilink = identities; ilink && !found; ilink = g_list_next (ilink)) {
+			ESource *source = E_SOURCE (ilink->data);
+			ESourceMailIdentity *identity;
+			gchar *id_address;
+			GHashTable *aliases;
+
+			identity = e_source_get_extension (source, E_SOURCE_EXTENSION_MAIL_IDENTITY);
+			id_address = e_source_mail_identity_dup_address (identity);
+			aliases = e_source_mail_identity_get_aliases_as_hash_table (identity);
+
+			for (link = attendees; link; link = g_slist_next (link)) {
+				const ECalComponentAttendee *attendee = link->data;
+				const gchar *att_email;
+				const gchar *sentby;
+
+				att_email = e_cal_util_get_attendee_email (attendee);
+				sentby = e_cal_util_strip_mailto (e_cal_component_attendee_get_sentby (attendee));
+
+				if ((att_email && ((id_address && e_cal_util_email_addresses_equal (att_email, id_address)) ||
+				    (aliases && g_hash_table_contains (aliases, att_email)))) ||
+				    (sentby && ((id_address && e_cal_util_email_addresses_equal (sentby, id_address)) ||
+				    (aliases && g_hash_table_contains (aliases, sentby))))) {
+					if (e_cal_component_attendee_get_partstat (attendee) == I_CAL_PARTSTAT_DECLINED)
+						is_declined = TRUE;
+					found = TRUE;
+					break;
+				}
+			}
+
+			g_clear_pointer (&aliases, g_hash_table_unref);
+			g_free (id_address);
+		}
+
+		g_list_free_full (identities, g_object_unref);
+	}
+
+ out:
+	g_slist_free_full (attendees, e_cal_component_attendee_free);
+
+	return is_declined;
+}
+
 static void
 e_reminder_watcher_objects_changed_thread (GTask *task,
 					   gpointer source_object,
@@ -984,6 +1064,7 @@ e_reminder_watcher_objects_changed_thread (GTask *task,
 	GSList *link, *reminders = NULL;
 	gint def_reminder_before_start_seconds;
 	gint64 cal_last_notified;
+	gchar *cal_email = NULL;
 
 	g_return_if_fail (E_IS_REMINDER_WATCHER (source_object));
 	g_return_if_fail (ocd != NULL);
@@ -998,6 +1079,13 @@ e_reminder_watcher_objects_changed_thread (GTask *task,
 	source = e_client_get_source (E_CLIENT (ocd->client));
 	source_uid = e_source_get_uid (source);
 	cal_last_notified = client_get_last_notification_time (ocd->client);
+
+	if (ocd->client) {
+		e_client_get_backend_property_sync (
+			E_CLIENT (ocd->client),
+			E_CAL_BACKEND_PROPERTY_CAL_EMAIL_ADDRESS,
+			&cal_email, cancellable, NULL);
+	}
 
 	for (link = ocd->ids; link && !g_cancellable_is_cancelled (cancellable); link = g_slist_next (link)) {
 		const ECalComponentId *id = link->data;
@@ -1103,6 +1191,24 @@ e_reminder_watcher_objects_changed_thread (GTask *task,
 					if (!instance_comp)
 						instance_comp = def_comp;
 
+					if (instance_comp && e_reminder_watcher_is_component_declined (watcher, instance_comp, cal_email)) {
+						e_reminder_watcher_debug_print ("   Skipping alarm '%s' for '%s|%s' at '%s', because participation was declined\n",
+							e_cal_component_alarm_instance_get_uid (instance),
+							e_cal_component_id_get_uid (id),
+							e_cal_component_alarm_instance_get_rid (instance) ? e_cal_component_alarm_instance_get_rid (instance) : "",
+							e_reminder_watcher_timet_as_string (e_cal_component_alarm_instance_get_time (instance)));
+
+						instance = NULL;
+					}
+				}
+
+				if (instance) {
+					ECalComponent *instance_comp;
+
+					instance_comp = e_cal_component_alarm_instance_get_component (instance);
+					if (!instance_comp)
+						instance_comp = def_comp;
+
 					reminders = g_slist_prepend (reminders, e_reminder_data_new_take_component (
 						source_uid, g_object_ref (instance_comp), instance));
 				}
@@ -1187,6 +1293,7 @@ e_reminder_watcher_objects_changed_thread (GTask *task,
 
 	e_reminder_watcher_dump_scheduled (watcher);
 
+	g_free (cal_email);
 	g_hash_table_destroy (covered_uids);
 }
 
