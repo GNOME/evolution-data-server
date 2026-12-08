@@ -542,6 +542,32 @@ ecb_http_get_changes_sync (ECalMetaBackend *meta_backend,
 }
 
 static gboolean
+ecb_http_gather_cached_object_cb (ECalCache *cal_cache,
+				  const gchar *uid,
+				  const gchar *rid,
+				  const gchar *revision,
+				  const gchar *object,
+				  const gchar *extra,
+				  guint32 custom_flags,
+				  EOfflineState offline_state,
+				  gpointer user_data)
+{
+	GHashTable *cached_objects = user_data;
+	ECalMetaBackendInfo *cached;
+
+	g_return_val_if_fail (uid != NULL, FALSE);
+
+	if (rid || offline_state != E_OFFLINE_STATE_SYNCED || g_hash_table_contains (cached_objects, uid))
+		return TRUE;
+
+	cached = e_cal_meta_backend_info_new (uid, revision, NULL, extra);
+
+	g_hash_table_replace (cached_objects, cached->uid, cached);
+
+	return TRUE;
+}
+
+static gboolean
 ecb_http_list_existing_sync (ECalMetaBackend *meta_backend,
 			     gchar **out_new_sync_tag,
 			     GSList **out_existing_objects, /* ECalMetaBackendInfo * */
@@ -551,7 +577,9 @@ ecb_http_list_existing_sync (ECalMetaBackend *meta_backend,
 	ECalBackendHttp *cbhttp;
 	ECalCache *cal_cache;
 	ICalComponentKind kind;
+	GHashTable *cached_objects;
 	GHashTableIter iter;
+	ECalMetaBackendInfo *cached;
 	gpointer key, value;
 
 	g_return_val_if_fail (E_IS_CAL_BACKEND_HTTP (meta_backend), FALSE);
@@ -565,6 +593,14 @@ ecb_http_list_existing_sync (ECalMetaBackend *meta_backend,
 
 	cal_cache = e_cal_meta_backend_ref_cache (meta_backend);
 	g_return_val_if_fail (cal_cache != NULL, FALSE);
+
+	cached_objects = g_hash_table_new_full (g_str_hash, g_str_equal, NULL, e_cal_meta_backend_info_free);
+
+	if (!e_cal_cache_search_with_callback (cal_cache, NULL, ecb_http_gather_cached_object_cb, cached_objects, cancellable, error)) {
+		g_hash_table_destroy (cached_objects);
+		g_object_unref (cal_cache);
+		return FALSE;
+	}
 
 	kind = e_cal_backend_get_kind (E_CAL_BACKEND (meta_backend));
 
@@ -584,10 +620,15 @@ ecb_http_list_existing_sync (ECalMetaBackend *meta_backend,
 			continue;
 
 		uid = i_cal_component_get_uid (icomp);
-		revision = e_cal_cache_dup_component_revision (cal_cache, icomp);
 		object = i_cal_component_as_ical_string (value);
+		revision = g_compute_checksum_for_string (G_CHECKSUM_SHA256, object ? object : "", -1);
 
-		nfo = e_cal_meta_backend_info_new (uid, revision, object, NULL);
+		cached = g_hash_table_lookup (cached_objects, uid);
+
+		if (cached && g_strcmp0 (cached->extra, revision) == 0)
+			nfo = e_cal_meta_backend_info_new (uid, cached->revision, object, revision);
+		else
+			nfo = e_cal_meta_backend_info_new (uid, revision, object, revision);
 
 		*out_existing_objects = g_slist_prepend (*out_existing_objects, nfo);
 
@@ -595,6 +636,8 @@ ecb_http_list_existing_sync (ECalMetaBackend *meta_backend,
 		g_free (revision);
 		g_free (object);
 	}
+
+	g_hash_table_destroy (cached_objects);
 
 	g_object_unref (cal_cache);
 

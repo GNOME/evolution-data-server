@@ -98,6 +98,28 @@ foreach(_test ${TESTS})
 	)
 endforeach(_test)
 
+set(SOURCES
+	test-cal-backend-http.c
+	${CMAKE_SOURCE_DIR}/src/calendar/backends/http/e-cal-backend-http.c
+)
+
+set(extra_incdirs
+	${CALENDAR_INCLUDE_DIRS}
+	${CMAKE_SOURCE_DIR}/src/calendar/backends/http
+)
+
+add_installable_test(test-cal-backend-http
+	SOURCES
+	extra_deps
+	extra_defines
+	extra_cflags
+	extra_incdirs
+	extra_ldflags
+	"session-exclusive"
+	"TEST_INSTALLED_SERVICES=1"
+	--data-dir "${CMAKE_CURRENT_SOURCE_DIR}/components"
+)
+
 if(ENABLE_INSTALLED_TESTS)
 	file(GLOB COMPONENTS ${CMAKE_CURRENT_SOURCE_DIR}/components/*.ics)
 
