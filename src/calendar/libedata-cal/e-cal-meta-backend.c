@@ -1246,6 +1246,8 @@ ecmb_save_component_wrapper_sync (ECalMetaBackend *meta_backend,
 				comp = e_cal_component_clone (comp);
 				link->data = comp;
 
+				e_cal_backend_sanitize_untrusted (E_CAL_BACKEND (meta_backend), e_cal_component_get_icalcomponent (comp));
+
 				success = e_cal_meta_backend_inline_local_attachments_sync (meta_backend,
 					e_cal_component_get_icalcomponent (comp), cancellable, error);
 			} else {

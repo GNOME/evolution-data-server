@@ -1265,6 +1265,253 @@ test_attachments (TCUFixture *fixture,
 	g_free (content);
 }
 
+static gchar *ecmb_test_modify_case (const gchar *case_name, const gchar *ridstr);
+
+static ICalComponent *
+test_dup_server_component (ECalMetaBackendTest *test_backend,
+			   const gchar *uid,
+			   gboolean detached)
+{
+	ICalComponent *icomp, *found = NULL;
+
+	g_assert_nonnull (test_backend);
+	g_assert_nonnull (uid);
+
+	icomp = i_cal_component_get_first_component (test_backend->vcalendar, I_CAL_VEVENT_COMPONENT);
+	while (icomp) {
+		ICalComponent *next;
+
+		next = i_cal_component_get_next_component (test_backend->vcalendar, I_CAL_VEVENT_COMPONENT);
+
+		if (!found &&
+		    g_strcmp0 (i_cal_component_get_uid (icomp), uid) == 0 &&
+		    e_cal_util_component_has_property (icomp, I_CAL_RECURRENCEID_PROPERTY) == detached) {
+			found = i_cal_component_clone (icomp);
+		}
+
+		g_object_unref (icomp);
+		icomp = next;
+	}
+
+	return found;
+}
+
+static void
+test_cached_attachment_inline (TCUFixture *fixture,
+			       const gchar *in_uri,
+			       gboolean expect_inlined)
+{
+	ECalMetaBackend *meta_backend;
+	ECalMetaBackendTest *test_backend;
+	ECalBackendSyncClass *backend_class;
+	ECalCache *cal_cache;
+	ECalComponent *master_comp = NULL;
+	GSList *components = NULL, *link, *objects, *old_components = NULL, *new_components = NULL;
+	ICalComponent *icomp;
+	ICalProperty *prop;
+	ICalAttach *attach;
+	gboolean success;
+	GError *error = NULL;
+
+	meta_backend = e_cal_meta_backend_test_new (fixture->cal_cache);
+	g_assert_nonnull (meta_backend);
+
+	test_backend = E_CAL_META_BACKEND_TEST (meta_backend);
+	backend_class = E_CAL_BACKEND_SYNC_GET_CLASS (meta_backend);
+	g_assert_nonnull (backend_class);
+	cal_cache = e_cal_meta_backend_ref_cache (meta_backend);
+	g_assert_nonnull (cal_cache);
+
+	success = e_cal_cache_get_components_by_uid (cal_cache, "event-6", &components, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_true (success);
+
+	for (link = components; link; link = g_slist_next (link)) {
+		if (!e_cal_component_is_instance (link->data)) {
+			master_comp = e_cal_component_clone (link->data);
+			break;
+		}
+	}
+
+	g_slist_free_full (components, g_object_unref);
+	g_assert_nonnull (master_comp);
+
+	attach = i_cal_attach_new_from_url (in_uri);
+	prop = i_cal_property_new_attach (attach);
+	g_object_unref (attach);
+	i_cal_component_take_property (e_cal_component_get_icalcomponent (master_comp), prop);
+
+	success = e_cal_cache_put_component (cal_cache, master_comp, "extra for event-6", 0, E_CACHE_IS_ONLINE, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_true (success);
+
+	objects = g_slist_prepend (NULL, ecmb_test_modify_case ("event-6-a", NULL));
+
+	backend_class->modify_objects_sync (E_CAL_BACKEND_SYNC (meta_backend),
+		NULL, NULL, objects, E_CAL_OBJ_MOD_ONLY_THIS, 0, &old_components, &new_components, &error);
+	g_assert_no_error (error);
+
+	g_slist_free_full (old_components, g_object_unref);
+	g_slist_free_full (new_components, g_object_unref);
+	g_slist_free_full (objects, g_free);
+
+	icomp = test_dup_server_component (test_backend, "event-6", FALSE);
+	g_assert_nonnull (icomp);
+	g_assert_cmpint (i_cal_component_count_properties (icomp, I_CAL_ATTACH_PROPERTY), ==, 1);
+
+	prop = i_cal_component_get_first_property (icomp, I_CAL_ATTACH_PROPERTY);
+	g_assert_nonnull (prop);
+
+	attach = i_cal_property_get_attach (prop);
+	g_assert_nonnull (attach);
+
+	if (expect_inlined) {
+		gchar *filename, *content = NULL;
+		gsize content_len = 0;
+		guchar *base64;
+		gsize base64_len;
+
+		g_assert_true (!i_cal_attach_get_is_url (attach));
+
+		base64 = g_base64_decode (i_cal_attach_get_data (attach), &base64_len);
+		g_assert_nonnull (base64);
+
+		filename = g_filename_from_uri (in_uri, NULL, &error);
+		g_assert_no_error (error);
+		g_assert_nonnull (filename);
+
+		success = g_file_get_contents (filename, &content, &content_len, &error);
+		g_assert_no_error (error);
+		g_assert_true (success);
+		g_assert_cmpmem (base64, base64_len, content, content_len);
+
+		g_free (filename);
+		g_free (content);
+		g_free (base64);
+	} else {
+		gchar *expected_uri;
+
+		g_assert_true (i_cal_attach_get_is_url (attach));
+
+		expected_uri = g_strconcat ("x", in_uri, NULL);
+		g_assert_cmpstr (i_cal_attach_get_url (attach), ==, expected_uri);
+
+		g_free (expected_uri);
+	}
+
+	g_object_unref (attach);
+	g_object_unref (prop);
+	g_object_unref (icomp);
+	g_object_unref (master_comp);
+	g_object_unref (cal_cache);
+	g_object_unref (meta_backend);
+}
+
+static void
+test_stale_cached_attachment (TCUFixture *fixture,
+			      gconstpointer user_data)
+{
+	gchar *filename, *uri;
+	gboolean success;
+	GError *error = NULL;
+
+	filename = g_build_filename (g_get_tmp_dir (), "test-cal-cache", "secret.txt", NULL);
+
+	success = g_file_set_contents (filename, "secret content", -1, &error);
+	g_assert_no_error (error);
+	g_assert_true (success);
+
+	uri = g_filename_to_uri (filename, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_nonnull (uri);
+
+	test_cached_attachment_inline (fixture, uri, FALSE);
+
+	g_free (uri);
+	g_free (filename);
+}
+
+static void
+test_cached_attachment (TCUFixture *fixture,
+			gconstpointer user_data)
+{
+	ECalMetaBackend *meta_backend;
+	const gchar *cache_dir;
+	gchar *filename, *uri;
+	gboolean success;
+	GError *error = NULL;
+
+	meta_backend = e_cal_meta_backend_test_new (fixture->cal_cache);
+	g_assert_nonnull (meta_backend);
+
+	cache_dir = e_cal_backend_get_cache_dir (E_CAL_BACKEND (meta_backend));
+	g_assert_nonnull (cache_dir);
+
+	success = g_mkdir_with_parents (cache_dir, 0700) == 0;
+	g_assert_true (success);
+
+	filename = g_build_filename (cache_dir, "event-6-attachment.txt", NULL);
+
+	success = g_file_set_contents (filename, "cached content", -1, &error);
+	g_assert_no_error (error);
+	g_assert_true (success);
+
+	uri = g_filename_to_uri (filename, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_nonnull (uri);
+
+	g_object_unref (meta_backend);
+
+	test_cached_attachment_inline (fixture, uri, TRUE);
+
+	g_free (uri);
+	g_free (filename);
+}
+
+static void
+test_traversal_cached_attachment (TCUFixture *fixture,
+				  gconstpointer user_data)
+{
+	ECalMetaBackend *meta_backend;
+	const gchar *cache_dir;
+	gchar *subdir, *filename, *uri;
+	gboolean success;
+	GError *error = NULL;
+
+	meta_backend = e_cal_meta_backend_test_new (fixture->cal_cache);
+	g_assert_nonnull (meta_backend);
+
+	cache_dir = e_cal_backend_get_cache_dir (E_CAL_BACKEND (meta_backend));
+	g_assert_nonnull (cache_dir);
+
+	success = g_mkdir_with_parents (cache_dir, 0700) == 0;
+	g_assert_true (success);
+
+	subdir = g_build_filename (cache_dir, "sub", NULL);
+
+	success = g_mkdir_with_parents (subdir, 0700) == 0;
+	g_assert_true (success);
+
+	filename = g_build_filename (subdir, "..", "traversal-attachment.txt", NULL);
+
+	success = g_file_set_contents (filename, "traversal content", -1, &error);
+	g_assert_no_error (error);
+	g_assert_true (success);
+
+	uri = g_filename_to_uri (filename, NULL, &error);
+	g_assert_no_error (error);
+	g_assert_nonnull (uri);
+	g_assert_nonnull (strstr (uri, "/sub/../"));
+
+	g_object_unref (meta_backend);
+
+	test_cached_attachment_inline (fixture, uri, FALSE);
+
+	g_free (uri);
+	g_free (filename);
+	g_free (subdir);
+}
+
 static void
 test_empty_cache (TCUFixture *fixture,
 		  gconstpointer user_data)
@@ -5417,6 +5664,12 @@ main (gint argc,
 		tcu_fixture_setup, test_merge_instances, tcu_fixture_teardown);
 	g_test_add ("/ECalMetaBackend/Attachments", TCUFixture, &closure_events,
 		tcu_fixture_setup, test_attachments, tcu_fixture_teardown);
+	g_test_add ("/ECalMetaBackend/CachedAttachment", TCUFixture, &closure_events,
+		tcu_fixture_setup, test_cached_attachment, tcu_fixture_teardown);
+	g_test_add ("/ECalMetaBackend/StaleCachedAttachment", TCUFixture, &closure_events,
+		tcu_fixture_setup, test_stale_cached_attachment, tcu_fixture_teardown);
+	g_test_add ("/ECalMetaBackend/TraversalCachedAttachment", TCUFixture, &closure_events,
+		tcu_fixture_setup, test_traversal_cached_attachment, tcu_fixture_teardown);
 	g_test_add ("/ECalMetaBackend/EmptyCache", TCUFixture, &closure_events,
 		tcu_fixture_setup, test_empty_cache, tcu_fixture_teardown);
 	g_test_add ("/ECalMetaBackend/SendObjects", TCUFixture, &closure_events,

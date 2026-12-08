@@ -4720,6 +4720,24 @@ e_cal_backend_schedule_custom_operation (ECalBackend *cal_backend,
 }
 
 static gboolean
+ecb_uri_path_has_parent_reference (const gchar *uri_path)
+{
+	gchar **parts;
+	gboolean has_parent = FALSE;
+	guint ii;
+
+	parts = g_strsplit (uri_path, "/", -1);
+
+	for (ii = 0; parts[ii] && !has_parent; ii++) {
+		has_parent = g_strcmp0 (parts[ii], "..") == 0;
+	}
+
+	g_strfreev (parts);
+
+	return has_parent;
+}
+
+static gboolean
 ecb_uri_needs_change_cb (const gchar *in_uri,
 			 gchar **out_uri,
 			 gpointer user_data)
@@ -4732,20 +4750,25 @@ ecb_uri_needs_change_cb (const gchar *in_uri,
 
 	if (g_ascii_strncasecmp (in_uri, "file://", 7) == 0) {
 		GFile *file;
+		const gchar *path;
 
 		file = g_file_new_for_uri (in_uri);
+		path = g_file_peek_path (file);
 
-		needs_change = !g_file_peek_path (file) || !cache_dir || !*cache_dir || !g_str_has_prefix (g_file_peek_path (file), cache_dir);
+		needs_change = !path || !cache_dir || !*cache_dir || !g_str_has_prefix (path, cache_dir) ||
+			ecb_uri_path_has_parent_reference (in_uri + 7);
 
 		g_clear_object (&file);
 	} else if (in_uri && cache_dir && g_ascii_strncasecmp (in_uri, "xfile://", 8) == 0) {
 		GFile *file;
+		const gchar *path;
 
 		/* the local attachments in the backend cache could be incorrectly garbled,
 		   thus fix them on the fly */
 		file = g_file_new_for_uri (in_uri + 1);
+		path = g_file_peek_path (file);
 
-		if (g_file_peek_path (file) && g_str_has_prefix (g_file_peek_path (file), cache_dir)) {
+		if (path && g_str_has_prefix (path, cache_dir) && !ecb_uri_path_has_parent_reference (in_uri + 8)) {
 			*out_uri = g_strdup (in_uri + 1);
 			needs_change = TRUE;
 		}
