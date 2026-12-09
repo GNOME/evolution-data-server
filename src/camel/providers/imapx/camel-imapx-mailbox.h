@@ -95,6 +95,16 @@ guint32		camel_imapx_mailbox_get_messages
 void		camel_imapx_mailbox_set_messages
 					(CamelIMAPXMailbox *mailbox,
 					 guint32 messages);
+gboolean	camel_imapx_mailbox_get_synced_status
+					(CamelIMAPXMailbox *mailbox,
+					 guint32 *out_messages,
+					 guint32 *out_unseen);
+void		camel_imapx_mailbox_set_synced_status
+					(CamelIMAPXMailbox *mailbox,
+					 guint32 messages,
+					 guint32 unseen);
+void		camel_imapx_mailbox_clear_synced_status
+					(CamelIMAPXMailbox *mailbox);
 guint32		camel_imapx_mailbox_get_recent
 					(CamelIMAPXMailbox *mailbox);
 void		camel_imapx_mailbox_set_recent

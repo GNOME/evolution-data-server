@@ -33,6 +33,11 @@ struct _CamelIMAPXMailboxPrivate {
 	guint64 highestmodseq;
 	guint32 permanentflags;
 
+	/* STATUS values seen when the folder was last fully synchronized */
+	gboolean synced_status_valid;
+	guint32 synced_messages;
+	guint32 synced_unseen;
+
 	volatile gint change_stamp;
 
 	CamelIMAPXMailboxState state;
@@ -484,6 +489,98 @@ camel_imapx_mailbox_set_messages (CamelIMAPXMailbox *mailbox,
 	mailbox->priv->messages = messages;
 
 	g_atomic_int_add (&mailbox->priv->change_stamp, 1);
+}
+
+/**
+ * camel_imapx_mailbox_get_synced_status:
+ * @mailbox: a #CamelIMAPXMailbox
+ * @out_messages: (out): return location for the "MESSAGES" value
+ * @out_unseen: (out): return location for the "UNSEEN" value
+ *
+ * Returns the "MESSAGES" and "UNSEEN" values reported by a STATUS command
+ * at the time the mailbox content was last fully synchronized with the
+ * local summary, as previously set by camel_imapx_mailbox_set_synced_status().
+ *
+ * Some servers report STATUS counts which do not match the number of
+ * messages reported when the mailbox is selected, thus these values can
+ * be used to recognize whether the mailbox changed since the last
+ * synchronization, instead of comparing the STATUS values with the local
+ * summary.
+ *
+ * Returns: whether the values are known; the out arguments are left
+ *    untouched when they are not
+ *
+ * Since: 3.64
+ **/
+gboolean
+camel_imapx_mailbox_get_synced_status (CamelIMAPXMailbox *mailbox,
+				       guint32 *out_messages,
+				       guint32 *out_unseen)
+{
+	gboolean valid;
+
+	g_return_val_if_fail (CAMEL_IS_IMAPX_MAILBOX (mailbox), FALSE);
+	g_return_val_if_fail (out_messages != NULL, FALSE);
+	g_return_val_if_fail (out_unseen != NULL, FALSE);
+
+	g_mutex_lock (&mailbox->priv->property_lock);
+
+	valid = mailbox->priv->synced_status_valid;
+	if (valid) {
+		*out_messages = mailbox->priv->synced_messages;
+		*out_unseen = mailbox->priv->synced_unseen;
+	}
+
+	g_mutex_unlock (&mailbox->priv->property_lock);
+
+	return valid;
+}
+
+/**
+ * camel_imapx_mailbox_set_synced_status:
+ * @mailbox: a #CamelIMAPXMailbox
+ * @messages: the "MESSAGES" value from a STATUS command
+ * @unseen: the "UNSEEN" value from a STATUS command
+ *
+ * Remembers the "MESSAGES" and "UNSEEN" values reported by a STATUS
+ * command, after which the mailbox content had been fully synchronized
+ * with the local summary. See camel_imapx_mailbox_get_synced_status().
+ *
+ * Since: 3.64
+ **/
+void
+camel_imapx_mailbox_set_synced_status (CamelIMAPXMailbox *mailbox,
+				       guint32 messages,
+				       guint32 unseen)
+{
+	g_return_if_fail (CAMEL_IS_IMAPX_MAILBOX (mailbox));
+
+	g_mutex_lock (&mailbox->priv->property_lock);
+
+	mailbox->priv->synced_status_valid = TRUE;
+	mailbox->priv->synced_messages = messages;
+	mailbox->priv->synced_unseen = unseen;
+
+	g_mutex_unlock (&mailbox->priv->property_lock);
+}
+
+/**
+ * camel_imapx_mailbox_clear_synced_status:
+ * @mailbox: a #CamelIMAPXMailbox
+ *
+ * Forgets the values set by camel_imapx_mailbox_set_synced_status(),
+ * thus the next refresh compares the STATUS values with the local summary.
+ *
+ * Since: 3.64
+ **/
+void
+camel_imapx_mailbox_clear_synced_status (CamelIMAPXMailbox *mailbox)
+{
+	g_return_if_fail (CAMEL_IS_IMAPX_MAILBOX (mailbox));
+
+	g_mutex_lock (&mailbox->priv->property_lock);
+	mailbox->priv->synced_status_valid = FALSE;
+	g_mutex_unlock (&mailbox->priv->property_lock);
 }
 
 /**

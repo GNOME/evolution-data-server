@@ -5801,8 +5801,12 @@ camel_imapx_server_refresh_info_sync (CamelIMAPXServer *is,
 	guint32 total;
 	guint64 uidl;
 	guint64 changedsince_modseq = 0;
+	guint32 synced_messages = 0;
+	guint32 synced_unseen = 0;
 	gboolean need_rescan, do_old_flags_update;
 	gboolean uidvalidity_changed;
+	gboolean counts_changed;
+	gboolean counts_from_status = FALSE;
 	gboolean success;
 
 	g_return_val_if_fail (CAMEL_IS_IMAPX_SERVER (is), FALSE);
@@ -5815,6 +5819,7 @@ camel_imapx_server_refresh_info_sync (CamelIMAPXServer *is,
 		ic = camel_imapx_command_new (is, CAMEL_IMAPX_JOB_STATUS, "STATUS %M (%t)", mailbox, is->priv->status_data_items);
 
 		success = camel_imapx_server_process_command_sync (is, ic, _("Error running STATUS"), cancellable, error);
+		counts_from_status = success;
 
 		/* Ignore permission errors from possibly write-only mailboxes */
 		if (!success && ic->status && ic->status->result == IMAPX_NO && ic->status->text &&
@@ -5845,17 +5850,33 @@ camel_imapx_server_refresh_info_sync (CamelIMAPXServer *is,
 	total = camel_folder_summary_count (CAMEL_FOLDER_SUMMARY (imapx_summary));
 
 	uidvalidity_changed = uidvalidity > 0 && imapx_summary->validity > 0 && uidvalidity != imapx_summary->validity;
+
+	/* Some servers (like Gmail) report different counts in the STATUS response
+	   than in the SELECT response (EXISTS), thus the STATUS counts never match
+	   the local summary, which caused a full flags resync on each refresh.
+	   Compare them with the STATUS counts seen at the last full synchronization
+	   instead, when known. */
+	if (counts_from_status && camel_imapx_mailbox_get_synced_status (mailbox, &synced_messages, &synced_unseen)) {
+		counts_changed = messages != synced_messages || unseen != synced_unseen;
+	} else {
+		counts_changed = total != messages ||
+			camel_folder_summary_get_unread_count (CAMEL_FOLDER_SUMMARY (imapx_summary)) != unseen;
+	}
+
 	need_rescan =
 		uidvalidity_changed || !imapx_summary->validity ||
-		total != messages ||
+		counts_changed ||
 		imapx_summary->uidnext != uidnext ||
-		camel_folder_summary_get_unread_count (CAMEL_FOLDER_SUMMARY (imapx_summary)) != unseen ||
 		imapx_summary->modseq != highestmodseq;
 
 	if (!need_rescan) {
 		g_object_unref (folder);
 		return TRUE;
 	}
+
+	/* Set again only after a successful full synchronization */
+	if (counts_changed || uidvalidity_changed || !imapx_summary->validity)
+		camel_imapx_mailbox_clear_synced_status (mailbox);
 
 	if (!camel_imapx_server_ensure_selected_sync (is, mailbox, cancellable, error)) {
 		g_object_unref (folder);
@@ -5870,9 +5891,9 @@ camel_imapx_server_refresh_info_sync (CamelIMAPXServer *is,
 			camel_folder_get_full_name (folder));
 		camel_imapx_folder_invalidate_local_cache (CAMEL_IMAPX_FOLDER (folder), uidvalidity);
 		total = 0;
+		counts_changed = TRUE;
 	} else if (is->priv->use_qresync && imapx_summary->modseq > 0 && uidvalidity > 0) {
-		if (total != messages ||
-		    camel_folder_summary_get_unread_count (CAMEL_FOLDER_SUMMARY (imapx_summary)) != unseen ||
+		if (counts_changed ||
 		    imapx_summary->modseq != highestmodseq) {
 			c (
 				is->priv->tagprefix,
@@ -5893,6 +5914,9 @@ camel_imapx_server_refresh_info_sync (CamelIMAPXServer *is,
 			camel_folder_summary_touch (CAMEL_FOLDER_SUMMARY (imapx_summary));
 			camel_folder_summary_save (CAMEL_FOLDER_SUMMARY (imapx_summary), NULL);
 			imapx_update_store_summary (folder);
+
+			if (counts_from_status)
+				camel_imapx_mailbox_set_synced_status (mailbox, messages, unseen);
 
 			c (
 				is->priv->tagprefix,
@@ -5929,8 +5953,7 @@ camel_imapx_server_refresh_info_sync (CamelIMAPXServer *is,
 
 	/* bypass the single-client-mode throttle on a message/unread count mismatch */
 	do_old_flags_update = !changedsince_modseq &&
-		(total != messages ||
-		camel_folder_summary_get_unread_count (CAMEL_FOLDER_SUMMARY (imapx_summary)) != unseen ||
+		(counts_changed ||
 		camel_imapx_server_do_old_flags_update (folder));
 
 	if (do_old_flags_update) {
@@ -5956,6 +5979,11 @@ camel_imapx_server_refresh_info_sync (CamelIMAPXServer *is,
 		imapx_summary->uidnext = uidnext;
 
 		camel_folder_summary_touch (CAMEL_FOLDER_SUMMARY (imapx_summary));
+
+		/* Without the full flags update the removed messages are not
+		   recognized, thus the counts can be considered in sync only after it */
+		if (counts_from_status && (do_old_flags_update || changedsince_modseq))
+			camel_imapx_mailbox_set_synced_status (mailbox, messages, unseen);
 	}
 
 	g_mutex_lock (&is->priv->changes_lock);
