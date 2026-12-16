@@ -11,8 +11,8 @@ msgstr ""
 "Project-Id-Version: evolution-data-server master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/evolution-data-server/"
 "issues/\n"
-"POT-Creation-Date: 2026-10-21 09:55+0000\n"
-"PO-Revision-Date: 2026-10-21 19:51+0200\n"
+"POT-Creation-Date: 2026-12-11 09:51+0000\n"
+"PO-Revision-Date: 2026-12-16 22:20+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -36,24 +36,24 @@ msgstr "Obletnica"
 msgid "Given URL “%s” doesn’t reference CardDAV address book"
 msgstr "Podan naslov URL »%s« se ne sklicuje na imenik CardDAV"
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1822
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:1753
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1833
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:2518
 #: src/calendar/backends/webdav-notes/e-cal-backend-webdav-notes.c:988
 msgid "Server didn’t return object’s href"
 msgstr "Odziv strežnika ne vključuje vrednosti href predmeta"
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1824
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:1755
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1835
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:2520
 #: src/calendar/backends/webdav-notes/e-cal-backend-webdav-notes.c:990
 msgid "Server didn’t return object’s ETag"
 msgstr "Strežnik ni vrnil podatka ETag predmeta"
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1826
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1837
 msgid "Received object is not a valid vCard"
 msgstr "Prejet predmet ni veljavna kartica vCard."
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1948
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:1925
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1959
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:2693
 #: src/calendar/backends/webdav-notes/e-cal-backend-webdav-notes.c:1273
 #, c-format
 msgid ""
@@ -65,7 +65,7 @@ msgstr ""
 "ali okvarjen. Lahko ga poskusite odstraniti in ponovno zagnati zaledne "
 "procese evolution-data-server. Datoteka predpomnilnika: %s"
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1954
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1965
 msgid "Object to save is not a valid vCard"
 msgstr "Predmet za shranjevanje ni veljavna kartica vCard"
 
@@ -90,7 +90,6 @@ msgid "No UID in the contact"
 msgstr "Ni vrednosti UID stika"
 
 #: src/addressbook/backends/file/e-book-backend-file.c:1057
-#, c-format
 msgid "Conflicting UIDs found in added contacts"
 msgstr "Med dodanimi stiki so nekatere vrednosti UID v sporu"
 
@@ -180,16 +179,16 @@ msgstr "Ni mogoče preimenovati stare podatkovne zbirke iz »%s« v »%s«: %s"
 #: src/calendar/libedata-cal/e-cal-cache.c:1827
 #: src/camel/camel-filter-driver.c:1843 src/camel/camel-filter-driver.c:1978
 #: src/camel/camel-gpg-context.c:3232
-#: src/camel/providers/imapx/camel-imapx-server.c:3486
-#: src/camel/providers/imapx/camel-imapx-server.c:3492
-#: src/camel/providers/imapx/camel-imapx-server.c:3502
-#: src/camel/providers/imapx/camel-imapx-server.c:3514
+#: src/camel/providers/imapx/camel-imapx-server.c:3461
+#: src/camel/providers/imapx/camel-imapx-server.c:3467
+#: src/camel/providers/imapx/camel-imapx-server.c:3477
+#: src/camel/providers/imapx/camel-imapx-server.c:3489
 #: src/camel/providers/nntp/camel-nntp-store.c:410
 #: src/libebackend/e-server-side-source.c:504 src/libedataserver/e-client.c:172
 #: src/libedataserver/e-soup-session.c:1129
-#: src/libedataserver/e-soup-session.c:2245
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:404
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1266
+#: src/libedataserver/e-soup-session.c:2247
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:412
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1275
 #: src/libedataserverui/e-reminders-widget.c:2278
 #: src/tools/list-sources/list-sources.c:417
 msgid "Unknown error"
@@ -1067,12 +1066,10 @@ msgstr "Ni mogoče vzpostaviti povezave z »%s«:"
 
 #: src/addressbook/libebook/e-book-client-view.c:978
 #: src/calendar/libecal/e-cal-client-view.c:656
-#, c-format
 msgid "Client disappeared"
 msgstr "Odjemalec je izginil"
 
 #: src/addressbook/libedata-book/e-book-backend.c:3388
-#, c-format
 msgid "Addressbook backend does not support cursors"
 msgstr "Ozadnji program imenika ne podpira kazalnikov"
 
@@ -1091,7 +1088,6 @@ msgstr "Napaka med razčlenjevanjem logičnega izraza"
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:1536
 #: src/addressbook/libedata-book/e-book-cache.c:4859
 #: src/addressbook/libedata-book/e-book-sqlite.c:1896 src/camel/camel-db.c:843
-#, c-format
 msgid "Insufficient memory"
 msgstr "Nezadostna količina pomnilnika"
 
@@ -1113,7 +1109,6 @@ msgstr ""
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:3051
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4152
-#, c-format
 msgid ""
 "Full search_contacts are not stored in cache. vcards cannot be returned."
 msgstr ""
@@ -1124,17 +1119,14 @@ msgstr ""
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4376
 #: src/addressbook/libedata-book/e-book-cache.c:3557
 #: src/addressbook/libedata-book/e-book-sqlite.c:5927
-#, c-format
 msgid "Query contained unsupported elements"
 msgstr "Poizvedba vključuje tudi nepodprte predmete"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4287
-#, c-format
 msgid "Invalid Query"
 msgstr "Neveljavna poizvedba"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4311
-#, c-format
 msgid ""
 "Full search_contacts are not stored in cache. Hence only summary query is "
 "supported."
@@ -1146,12 +1138,10 @@ msgstr ""
 #: src/addressbook/libedata-book/e-data-book.c:855
 #: src/calendar/libedata-cal/e-data-cal.c:1134
 #: src/libedataserver/e-client.c:159
-#, c-format
 msgid "Invalid query"
 msgstr "Neveljavna poizvedba"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4423
-#, c-format
 msgid ""
 "Full vcards are not stored in cache. Hence only summary query is supported."
 msgstr ""
@@ -1165,29 +1155,24 @@ msgstr "Datoteke podatkovne zbirke ni mogoče odstraniti: številka napake je %d
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6035
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6435
-#, c-format
 msgid "Only summary queries are supported by EbSdbCursor"
 msgstr "Predmet EbSdbCursor omogoča le povzetke poizvedbe"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6042
-#, c-format
 msgid "At least one sort field must be specified to use an EbSdbCursor"
 msgstr "Za uporabo EbSdbCursor je treba določiti vsaj eno razvrstilno polje"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6056
-#, c-format
 msgid "Cannot sort by a field that is not in the summary"
 msgstr "Ni mogoče razvrščati polja, ki ni del povzetka"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6063
-#, c-format
 msgid "Cannot sort by a field which may have multiple values"
 msgstr "Ni mogoče razvrščati polja, ki ima več vrednsosti"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6196
 #: src/addressbook/libedata-book/e-book-cache.c:6190
 #: src/addressbook/libedata-book/e-book-sqlite.c:8225
-#, c-format
 msgid ""
 "Tried to step a cursor in reverse, but cursor is already at the beginning of "
 "the contact list"
@@ -1198,7 +1183,6 @@ msgstr ""
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6204
 #: src/addressbook/libedata-book/e-book-cache.c:6197
 #: src/addressbook/libedata-book/e-book-sqlite.c:8233
-#, c-format
 msgid ""
 "Tried to step a cursor forwards, but cursor is already at the end of the "
 "contact list"
@@ -1240,7 +1224,7 @@ msgstr "Ni mogoče odpreti podatkovne zbirke %s: %s"
 #: src/calendar/libedata-cal/e-cal-cache.c:2939
 #: src/calendar/libedata-cal/e-cal-cache.c:3002
 #: src/calendar/libedata-cal/e-cal-cache.c:3173
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:1424
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:1426
 #: src/libebackend/e-cache.c:1358 src/libebackend/e-cache.c:2334
 #: src/libebackend/e-cache.c:2374
 #, c-format
@@ -1291,7 +1275,7 @@ msgid "Received object for UID “%s” is invalid"
 msgstr "Prejet predmet za UID »%s« je neveljaven."
 
 #: src/addressbook/libedata-book/e-book-meta-backend.c:1319
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:1372
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:1374
 msgid ""
 "Refresh skipped due to enabled Power Saver mode. Disable Power Saver mode "
 "and repeat the action."
@@ -1300,7 +1284,7 @@ msgstr ""
 "Onemogočite varčni način delovanja in ponovite dejanje."
 
 #: src/addressbook/libedata-book/e-book-meta-backend.c:1325
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:1378
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:1380
 msgid "Refresh skipped due to being disabled on metered network."
 msgstr ""
 "Osveževanje preskočeno zaradi onemogočenosti na omrežni povezavi z "
@@ -1308,7 +1292,7 @@ msgstr ""
 
 #: src/addressbook/libedata-book/e-book-meta-backend.c:2042
 #: src/addressbook/libedata-book/e-book-meta-backend.c:2541
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:3435
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:3437
 #, c-format
 msgid "Failed to create cache “%s”:"
 msgstr "Ustvarjanje predpomnilnika »%s« je spodletelo."
@@ -1407,12 +1391,12 @@ msgstr "Med premikanjem kazalke je prišlo do napake usklajevanja."
 msgid "Alphabetic index was set for incorrect locale"
 msgstr "Abecedni indeks je nastavljen za napačne jezikovne nastavitve."
 
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:347
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:786
 #, c-format
 msgid "Given URL “%s” doesn’t reference CalDAV calendar"
 msgstr "Podan naslov URL »%s« se ne sklicuje na koledar CalDAV"
 
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:2479
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:3254
 msgid "Failed to parse response data"
 msgstr "Razčlenjevanje podatkov odziva je spodletelo"
 
@@ -1456,24 +1440,24 @@ msgstr ""
 msgid "Cannot save calendar data"
 msgstr "Ni mogoče shraniti podatkov koledarja"
 
-#: src/calendar/backends/file/e-cal-backend-file.c:1190
-#: src/calendar/backends/file/e-cal-backend-file.c:1319
+#: src/calendar/backends/file/e-cal-backend-file.c:1213
+#: src/calendar/backends/file/e-cal-backend-file.c:1342
 #, c-format
 msgid "Cannot parse ICS file “%s”"
 msgstr "Ni mogoče razčleniti datoteke ICS »%s«."
 
-#: src/calendar/backends/file/e-cal-backend-file.c:1201
-#: src/calendar/backends/file/e-cal-backend-file.c:1330
+#: src/calendar/backends/file/e-cal-backend-file.c:1224
+#: src/calendar/backends/file/e-cal-backend-file.c:1353
 #, c-format
 msgid "File “%s” is not a VCALENDAR component"
 msgstr "Datoteka »%s« ni predmet VCALENDAR"
 
 #. FIXME This should be doable once all the recurid stuff is done
-#: src/calendar/backends/file/e-cal-backend-file.c:3765
-#: src/calendar/backends/file/e-cal-backend-file.c:3771
-#: src/calendar/backends/file/e-cal-backend-file.c:3777
-#: src/calendar/backends/file/e-cal-backend-file.c:3804
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:2641
+#: src/calendar/backends/file/e-cal-backend-file.c:3788
+#: src/calendar/backends/file/e-cal-backend-file.c:3794
+#: src/calendar/backends/file/e-cal-backend-file.c:3800
+#: src/calendar/backends/file/e-cal-backend-file.c:3827
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:2643
 msgid "Unsupported method"
 msgstr "Nepodprta metoda"
 
@@ -1487,12 +1471,10 @@ msgid "Malformed URI “%s”: %s"
 msgstr "Nepravilno oblikovan naslov URI »%s«: %s"
 
 #: src/calendar/backends/http/e-cal-backend-http.c:432
-#, c-format
 msgid "Bad file format."
 msgstr "Napačna oblika datoteke."
 
 #: src/calendar/backends/http/e-cal-backend-http.c:441
-#, c-format
 msgid "Not a calendar."
 msgstr "Ni koledar."
 
@@ -2543,14 +2525,14 @@ msgstr[1] "%d sekunda"
 msgstr[2] "%d sekundi"
 msgstr[3] "%d sekunde"
 
-#: src/calendar/libecal/e-reminder-watcher.c:3281
+#: src/calendar/libecal/e-reminder-watcher.c:3388
 msgid "No Summary"
 msgstr "Brez povzetka"
 
 #. Translators: The first %s is replaced with the time string,
 #. the second %s with a duration, and the third %s with an event location,
 #. making it something like: "24.1.2018 10:30 (30 minutes) Meeting room A1"
-#: src/calendar/libecal/e-reminder-watcher.c:3297
+#: src/calendar/libecal/e-reminder-watcher.c:3404
 #, c-format
 msgctxt "overdue"
 msgid "%s (%s) %s"
@@ -2559,7 +2541,7 @@ msgstr "%s (%s) %s"
 #. Translators: The first %s is replaced with the time string,
 #. the second %s with a duration, making is something like:
 #. "24.1.2018 10:30 (30 minutes)"
-#: src/calendar/libecal/e-reminder-watcher.c:3302
+#: src/calendar/libecal/e-reminder-watcher.c:3409
 #, c-format
 msgctxt "overdue"
 msgid "%s (%s)"
@@ -2568,7 +2550,7 @@ msgstr "%s (%s)"
 #. Translators: The first %s is replaced with the time string,
 #. the second %s with an event location, making it something like:
 #. "24.1.2018 10:30 Meeting room A1"
-#: src/calendar/libecal/e-reminder-watcher.c:3307
+#: src/calendar/libecal/e-reminder-watcher.c:3414
 #, c-format
 msgctxt "overdue"
 msgid "%s %s"
@@ -2719,7 +2701,7 @@ msgstr "Ni mogoče dodati časovnega območja z neveljavno enoto"
 msgid "Received object for UID “%s” doesn’t contain any expected component"
 msgstr "Prejet predmet za UID »%s« ne vsebuje pričakovanih sestavnih delov"
 
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:1929
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:1931
 msgid ""
 "Cannot modify all instances from a detached instance. Modify a series "
 "instance instead."
@@ -2727,7 +2709,7 @@ msgstr ""
 "Vseh pojavitev ni mogoče spremeniti iz odpete pojavitve. Namesto tega "
 "spremenite niz pojavitev."
 
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:4334
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:4336
 msgid "attachment.dat"
 msgstr "priloga.dat"
 
@@ -2802,22 +2784,18 @@ msgid "Could not add calendar time zone: "
 msgstr "Ni mogoče dodati časovnega območja koledarja:"
 
 #: src/camel/camel-cipher-context.c:209
-#, c-format
 msgid "Signing is not supported by this cipher"
 msgstr "Podpisovanje v tem kodirniku ni podprto"
 
 #: src/camel/camel-cipher-context.c:222
-#, c-format
 msgid "Verifying is not supported by this cipher"
 msgstr "Preverjanje v tem šifrirniku ni podprto"
 
 #: src/camel/camel-cipher-context.c:238
-#, c-format
 msgid "Encryption is not supported by this cipher"
 msgstr "Šifriranje v tem šifrirniku ni podprto"
 
 #: src/camel/camel-cipher-context.c:252
-#, c-format
 msgid "Decryption is not supported by this cipher"
 msgstr "Odšifriranje v tem šifrirniku ni podprto"
 
@@ -2834,7 +2812,6 @@ msgid "Decrypting message"
 msgstr "Odšifriranje sporočila"
 
 #: src/camel/camel-data-cache.c:233
-#, c-format
 msgid "Unable to create cache path"
 msgstr "Ni mogoče ustvariti poti predpomnilnika"
 
@@ -2901,12 +2878,10 @@ msgid "Error executing filter: %s: %s"
 msgstr "Napaka filtriranja: %s: %s"
 
 #: src/camel/camel-filter-driver.c:1753
-#, c-format
 msgid "Unable to open spool folder"
 msgstr "Ni mogoče odprti vrstilne mape"
 
 #: src/camel/camel-filter-driver.c:1765
-#, c-format
 msgid "Unable to process spool folder"
 msgstr "Ni mogoče obdelati vrstilne mape"
 
@@ -3023,19 +2998,19 @@ msgstr[1] "Filtriranje novih sporočil v »%s : %s«"
 msgstr[2] "Filtriranje novih sporočil v »%s : %s«"
 msgstr[3] "Filtriranje novih sporočil v »%s : %s«"
 
-#: src/camel/camel-folder.c:1282
+#: src/camel/camel-folder.c:1283
 #: src/camel/providers/local/camel-maildir-folder.c:319
 msgid "Moving messages"
 msgstr "Premikanje sporočil"
 
-#: src/camel/camel-folder.c:1285
+#: src/camel/camel-folder.c:1286
 msgid "Copying messages"
 msgstr "Kopiranje sporočil"
 
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:1330
+#: src/camel/camel-folder.c:1331
 #, c-format
 msgid "Quota information not supported for folder “%s : %s”"
 msgstr "Podatki količinske omejitve za mapo »%s : %s« niso podprti."
@@ -3043,28 +3018,28 @@ msgstr "Podatki količinske omejitve za mapo »%s : %s« niso podprti."
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:1432
+#: src/camel/camel-folder.c:1433
 #, c-format
 msgid "Filtering folder “%s : %s”"
 msgstr "Filtriranje mape »%s : %s«"
 
-#: src/camel/camel-folder.c:1534
+#: src/camel/camel-folder.c:1535
 msgid "Cannot get message headers, local message file not found"
 msgstr ""
 "Ni mogoče pridobiti glav sporočil, krajevne datoteke sporočil ni mogoče najti"
 
-#: src/camel/camel-folder.c:1550
+#: src/camel/camel-folder.c:1551
 msgid "Cannot search message headers remotely, not supported"
 msgstr "Ni mogoče iskati po glavah sporočil na daljavo, ni podprto."
 
-#: src/camel/camel-folder.c:1648
+#: src/camel/camel-folder.c:1649
 msgid "Cannot search message bodies remotely, not supported"
 msgstr "Ni mogoče iskati po telesih sporočil na daljavo, ni podprto"
 
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:3407
+#: src/camel/camel-folder.c:3408
 #, c-format
 msgid "Expunging folder “%s : %s”"
 msgstr "Uničevanje mape »%s : %s«"
@@ -3072,7 +3047,7 @@ msgstr "Uničevanje mape »%s : %s«"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:3542
+#: src/camel/camel-folder.c:3543
 #, c-format
 msgid "Retrieving message “%s” in “%s : %s”"
 msgstr "Pridobivanje sporočila »%s« v »%s : %s«"
@@ -3080,7 +3055,7 @@ msgstr "Pridobivanje sporočila »%s« v »%s : %s«"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:3767
+#: src/camel/camel-folder.c:3768
 #, c-format
 msgid "Retrieving quota information for “%s : %s”"
 msgstr "Pridobivanje podatkov količinske omejitve porabe za »%s : %s«"
@@ -3088,7 +3063,7 @@ msgstr "Pridobivanje podatkov količinske omejitve porabe za »%s : %s«"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:4067
+#: src/camel/camel-folder.c:4068
 #, c-format
 msgid "Refreshing folder “%s : %s”"
 msgstr "Osveževanje mape »%s : %s«"
@@ -3096,99 +3071,99 @@ msgstr "Osveževanje mape »%s : %s«"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder-summary.c:1887
+#: src/camel/camel-folder-summary.c:1894
 #, c-format
 msgid "Release unused memory for folder “%s : %s”"
 msgstr "Sprosti neuporabljen pomnilnik za mapo »%s : %s«"
 
-#: src/camel/camel-folder-summary.c:2078
+#: src/camel/camel-folder-summary.c:2076
 msgid "Failed to load folder summary from the database"
 msgstr "Ni mogoče naložiti povzetka mape iz zbirke podatkov"
 
-#: src/camel/camel-folder-view.c:2253 src/camel/camel-folder-view.c:2326
+#: src/camel/camel-folder-view.c:2234 src/camel/camel-folder-view.c:2307
 msgid "Older"
 msgstr "Starejše"
 
-#: src/camel/camel-folder-view.c:2256
+#: src/camel/camel-folder-view.c:2237
 msgid "Future"
 msgstr "V prihodnje"
 
-#: src/camel/camel-folder-view.c:2274
+#: src/camel/camel-folder-view.c:2255
 msgid "Today"
 msgstr "Danes"
 
-#: src/camel/camel-folder-view.c:2276 src/camel/camel-folder-view.c:2285
+#: src/camel/camel-folder-view.c:2257 src/camel/camel-folder-view.c:2266
 msgid "Yesterday"
 msgstr "Včeraj"
 
-#: src/camel/camel-folder-view.c:2278 src/camel/camel-folder-view.c:2289
+#: src/camel/camel-folder-view.c:2259 src/camel/camel-folder-view.c:2270
 msgid "Last 7 Days"
 msgstr "Zadnjih 7 dni"
 
-#: src/camel/camel-folder-view.c:2280
+#: src/camel/camel-folder-view.c:2261
 msgid "This Month"
 msgstr "Ta mesec"
 
-#: src/camel/camel-folder-view.c:2300
+#: src/camel/camel-folder-view.c:2281
 msgid "Last Month"
 msgstr "Prejšnji Mesec"
 
-#: src/camel/camel-folder-view.c:2305
+#: src/camel/camel-folder-view.c:2286
 msgctxt "group-label"
 msgid "January"
 msgstr "januar"
 
-#: src/camel/camel-folder-view.c:2306
+#: src/camel/camel-folder-view.c:2287
 msgctxt "group-label"
 msgid "February"
 msgstr "februar"
 
-#: src/camel/camel-folder-view.c:2307
+#: src/camel/camel-folder-view.c:2288
 msgctxt "group-label"
 msgid "March"
 msgstr "marec"
 
-#: src/camel/camel-folder-view.c:2308
+#: src/camel/camel-folder-view.c:2289
 msgctxt "group-label"
 msgid "April"
 msgstr "april"
 
-#: src/camel/camel-folder-view.c:2309
+#: src/camel/camel-folder-view.c:2290
 msgctxt "group-label"
 msgid "May"
 msgstr "maj"
 
-#: src/camel/camel-folder-view.c:2310
+#: src/camel/camel-folder-view.c:2291
 msgctxt "group-label"
 msgid "June"
 msgstr "junij"
 
-#: src/camel/camel-folder-view.c:2311
+#: src/camel/camel-folder-view.c:2292
 msgctxt "group-label"
 msgid "July"
 msgstr "julij"
 
-#: src/camel/camel-folder-view.c:2312
+#: src/camel/camel-folder-view.c:2293
 msgctxt "group-label"
 msgid "August"
 msgstr "avgust"
 
-#: src/camel/camel-folder-view.c:2313
+#: src/camel/camel-folder-view.c:2294
 msgctxt "group-label"
 msgid "September"
 msgstr "september"
 
-#: src/camel/camel-folder-view.c:2314
+#: src/camel/camel-folder-view.c:2295
 msgctxt "group-label"
 msgid "October"
 msgstr "oktober"
 
-#: src/camel/camel-folder-view.c:2315
+#: src/camel/camel-folder-view.c:2296
 msgctxt "group-label"
 msgid "November"
 msgstr "november"
 
-#: src/camel/camel-folder-view.c:2316
+#: src/camel/camel-folder-view.c:2297
 msgctxt "group-label"
 msgid "December"
 msgstr "december"
@@ -3222,12 +3197,10 @@ msgstr ""
 "%s"
 
 #: src/camel/camel-gpg-context.c:1306
-#, c-format
 msgid "Failed to parse gpg userid hint."
 msgstr "Razčlenjevanje namiga za userid gpg je spodletelo."
 
 #: src/camel/camel-gpg-context.c:1331 src/camel/camel-gpg-context.c:1346
-#, c-format
 msgid "Failed to parse gpg passphrase request."
 msgstr "Razčlenjevanje zahteve za šifrirno geslo gpg je spodletelo."
 
@@ -3265,12 +3238,10 @@ msgstr ""
 #: src/camel/camel-gpg-context.c:1426 src/camel/camel-net-utils.c:510
 #: src/camel/providers/nntp/camel-nntp-summary.c:404
 #: src/libedataserver/e-client.c:145
-#, c-format
 msgid "Cancelled"
 msgstr "Preklicano"
 
 #: src/camel/camel-gpg-context.c:1448
-#, c-format
 msgid "Failed to unlock secret key: 3 bad passphrases given."
 msgstr ""
 "Odklepanje tajnega ključa je spodletelo: trije napačni vnosi šifrirnega "
@@ -3282,7 +3253,6 @@ msgid "Unexpected response from GnuPG: %s"
 msgstr "Nepričakovan odziv vstavka GnuPG: %s"
 
 #: src/camel/camel-gpg-context.c:1578
-#, c-format
 msgid "Failed to encrypt: No valid recipients specified."
 msgstr "Šifriranje je spodletelo: ni navedenih veljavnih prejemnikov."
 
@@ -3360,7 +3330,6 @@ msgstr "Izvajanje gpg je spodletelo."
 #: src/camel/camel-gpg-context.c:2742 src/camel/camel-gpg-context.c:2762
 #: src/camel/camel-smime-context.c:1177 src/camel/camel-smime-context.c:1191
 #: src/camel/camel-smime-context.c:1203
-#, c-format
 msgid "Cannot verify message signature: Incorrect message format"
 msgstr "Ni mogoče preveriti podpisa sporočila: neveljavna oblika sporočila"
 
@@ -3374,17 +3343,14 @@ msgstr "Ni mogoče ustvariti podatkov za šifriranje:"
 
 #: src/camel/camel-gpg-context.c:3121 src/camel/camel-gpg-context.c:3130
 #: src/camel/camel-gpg-context.c:3155
-#, c-format
 msgid "Cannot decrypt message: Incorrect message format"
 msgstr "Ni mogoče odšifrirati sporočila: neveljavna oblika sporočila"
 
 #: src/camel/camel-gpg-context.c:3143
-#, c-format
 msgid "Failed to decrypt MIME part: protocol error"
 msgstr "Odšifriranje dela MIME je spodletelo: napaka protokola"
 
 #: src/camel/camel-gpg-context.c:3226
-#, c-format
 msgid "Failed to decrypt MIME part: Secret key not found"
 msgstr "Dešifriranje MIME je spodletelo: skrivnega ključa ni mogoče najti"
 
@@ -3514,18 +3480,15 @@ msgstr "Napaka med kopiranjem začasne poštne datoteke: %s"
 
 #: src/camel/camel-multipart-signed.c:277
 #: src/camel/camel-multipart-signed.c:430
-#, c-format
 msgid "No content available"
 msgstr "Vsebina ni na voljo"
 
 #: src/camel/camel-multipart-signed.c:285
 #: src/camel/camel-multipart-signed.c:438
-#, c-format
 msgid "No signature available"
 msgstr "Podpis ni na voljo"
 
 #: src/camel/camel-multipart-signed.c:842
-#, c-format
 msgid "parse error"
 msgstr "napaka med razčlenjevanjem"
 
@@ -3637,7 +3600,6 @@ msgstr ""
 "Ta možnost bo vzpostavila povezavo s strežnikom z uporabo anonimne prijave."
 
 #: src/camel/camel-sasl-anonymous.c:57
-#, c-format
 msgid "Authentication failed."
 msgstr "Overitev je spodletela."
 
@@ -3694,32 +3656,26 @@ msgstr ""
 "DIGEST-MD5, če to podpira strežnik."
 
 #: src/camel/camel-sasl-digest-md5.c:835
-#, c-format
 msgid "Server challenge too long (>2048 octets)"
 msgstr "Strežnikov izziv predolg (>2048 oktetov)"
 
 #: src/camel/camel-sasl-digest-md5.c:846
-#, c-format
 msgid "Server challenge invalid\n"
 msgstr "Strežnikov izziv ni veljaven\n"
 
 #: src/camel/camel-sasl-digest-md5.c:854
-#, c-format
 msgid "Server challenge contained invalid “Quality of Protection” token"
 msgstr "Strežnikov izziv je vseboval neveljaven žeton »Quality of Protection«"
 
 #: src/camel/camel-sasl-digest-md5.c:887
-#, c-format
 msgid "Server response did not contain authorization data"
 msgstr "Odziv strežnika ni vseboval podatkov o pooblastilih"
 
 #: src/camel/camel-sasl-digest-md5.c:908
-#, c-format
 msgid "Server response contained incomplete authorization data"
 msgstr "Odziv strežnika je vseboval nepopolne podatke o pooblastilih"
 
 #: src/camel/camel-sasl-digest-md5.c:921
-#, c-format
 msgid "Server response does not match"
 msgstr "Odziv strežnika ne ustreza"
 
@@ -3809,7 +3765,6 @@ msgstr "Sklicane poverilnice so potekle."
 #: src/camel/camel-sasl-gssapi.c:224 src/camel/camel-sasl-gssapi.c:428
 #: src/camel/camel-sasl-gssapi.c:478 src/camel/camel-sasl-gssapi.c:495
 #: src/camel/providers/smtp/camel-smtp-transport.c:850
-#, c-format
 msgid "Bad authentication response from server."
 msgstr "Strežnik ni sprejel odziva podatkov overitve."
 
@@ -3829,7 +3784,6 @@ msgstr ""
 "Spletne račune. Objavljena napaka je: %s."
 
 #: src/camel/camel-sasl-gssapi.c:507
-#, c-format
 msgid "Unsupported security layer."
 msgstr "Nepodprt varnostni sloj."
 
@@ -3843,7 +3797,6 @@ msgstr ""
 "Ta možnost bo vzpostavila povezavo s strežnikom z uporabo enostavnega gesla."
 
 #: src/camel/camel-sasl-login.c:88
-#, c-format
 msgid "Unknown authentication state."
 msgstr "Neznano stanje overitve."
 
@@ -3877,7 +3830,6 @@ msgid "POP Source UID"
 msgstr "UID vira POP"
 
 #: src/camel/camel-sasl-popb4smtp.c:78
-#, c-format
 msgid "POP Before SMTP authentication using an unknown transport"
 msgstr "Overitev POP pred SMTP z uporabo neznanega prenosa"
 
@@ -3954,7 +3906,7 @@ msgid "Invalid GType registered for protocol “%s”"
 msgstr "Vpisan je neveljaven predmet GType za protokol »%s«"
 
 #: src/camel/camel-session.c:532
-#: src/camel/providers/imapx/camel-imapx-server.c:3407
+#: src/camel/providers/imapx/camel-imapx-server.c:3382
 #: src/camel/providers/pop3/camel-pop3-store.c:292
 #: src/camel/providers/pop3/camel-pop3-store.c:901
 #: src/camel/providers/smtp/camel-smtp-transport.c:687
@@ -4871,12 +4823,10 @@ msgid "Certificate import failed"
 msgstr "Uvoz potrdila je spodletel"
 
 #: src/camel/camel-smime-context.c:763
-#, c-format
 msgid "Certificate is the only message, cannot verify certificates"
 msgstr "Potrdilo je edino sporočilo, ki pa ga ni mogoče preveriti."
 
 #: src/camel/camel-smime-context.c:765
-#, c-format
 msgid "Certificate is the only message, certificates imported and verified"
 msgstr "Potrdilo je edino sporočilo, je uvoženo in preverjeno."
 
@@ -4950,43 +4900,43 @@ msgstr "Dodajanje podatkov v šifrirnik je spodletelo"
 msgid "S/MIME Decrypt: No encrypted content found"
 msgstr "Odšifriranje S/MIME: Šifrirane vsebine ni mogoče najti"
 
-#: src/camel/camel-store.c:1582
+#: src/camel/camel-store.c:1589
 #, c-format
 msgid "Opening folder “%s”"
 msgstr "Odpiranje mape »%s«"
 
-#: src/camel/camel-store.c:1887
+#: src/camel/camel-store.c:1895
 #, c-format
 msgid "Scanning folders in “%s”"
 msgstr "Preiskovanje map v »%s«"
 
-#: src/camel/camel-store.c:1915 src/camel/camel-store.c:1960
+#: src/camel/camel-store.c:1923 src/camel/camel-store.c:1968
 #: src/camel/camel-vtrash-folder.c:35
 msgid "Trash"
 msgstr "Smeti"
 
-#: src/camel/camel-store.c:1929 src/camel/camel-store.c:1977
+#: src/camel/camel-store.c:1937 src/camel/camel-store.c:1985
 #: src/camel/camel-vtrash-folder.c:37
 msgid "Junk"
 msgstr "Vsiljena pošta"
 
-#: src/camel/camel-store.c:2582
+#: src/camel/camel-store.c:2590
 #, c-format
 msgid "Cannot create folder: %s: folder exists"
 msgstr "Ni mogoče ustvariti mape: %s: mapa že obstaja"
 
-#: src/camel/camel-store.c:2589
+#: src/camel/camel-store.c:2597
 #, c-format
 msgid "Creating folder “%s”"
 msgstr "Ustvarjanje mape »%s«"
 
-#: src/camel/camel-store.c:2767
+#: src/camel/camel-store.c:2775
 #: src/camel/providers/local/camel-maildir-store.c:334
 #, c-format
 msgid "Cannot delete folder: %s: Invalid operation"
 msgstr "Ni mogoče izbrisati mape: %s: neveljavno dejanje"
 
-#: src/camel/camel-store.c:2958
+#: src/camel/camel-store.c:2966
 #: src/camel/providers/local/camel-maildir-store.c:908
 #, c-format
 msgid "Cannot rename folder: %s: Invalid operation"
@@ -5078,7 +5028,6 @@ msgstr "S CamelHttpStream je podprta le ponastavitev na začetek"
 
 #: src/camel/camel-stream-process.c:267
 #: src/camel/providers/smtp/camel-smtp-transport.c:738
-#, c-format
 msgid "Connection cancelled"
 msgstr "Povezava prekinjena"
 
@@ -5107,8 +5056,7 @@ msgstr "Ni mogoče razčleniti naslova URL »%s«"
 msgid "Updating search folder “%s”"
 msgstr "Posodabljanje iskalne mape »%s«"
 
-#: src/camel/camel-vee-folder.c:1222 src/camel/camel-vee-folder.c:1348
-#, c-format
+#: src/camel/camel-vee-folder.c:1232 src/camel/camel-vee-folder.c:1358
 msgid "Cannot copy or move messages into a Virtual Folder"
 msgstr "Ni mogoče kopirati ali premikati sporočil v Navidezno mapo"
 
@@ -5116,17 +5064,17 @@ msgstr "Ni mogoče kopirati ali premikati sporočil v Navidezno mapo"
 #. is replaced with an account name and the third “%s” is replaced with a full
 #. path name. The spaces around “:” are intentional, as the whole “%s : %s” is
 #. meant as an absolute identification of the folder.
-#: src/camel/camel-vee-folder.c:1259
+#: src/camel/camel-vee-folder.c:1269
 #, c-format
 msgid "No such message %s in “%s : %s”"
 msgstr "Ni takšnega sporočila %s v »%s : %s«"
 
-#: src/camel/camel-vee-folder.c:1324
+#: src/camel/camel-vee-folder.c:1334
 #, c-format
 msgid "Error storing “%s”: "
 msgstr "Napaka med shranjevanjem »%s«:"
 
-#: src/camel/camel-vee-folder.c:1432
+#: src/camel/camel-vee-folder.c:1442
 msgid "Automatically _update on change in source folders"
 msgstr "Samodejno _posodobi ob vsaki spremembi izvorne mape"
 
@@ -5148,46 +5096,44 @@ msgstr "Ni mogoče kopirati sporočil v Koš"
 msgid "Cannot copy messages to the Junk folder"
 msgstr "Ni mogoče kopirati sporočil v mapo vsiljene pošte"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:971
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:974
 #, c-format
 msgid "You must be working online to complete this operation (%s)"
 msgstr "Za dokončanje tega opravila je treba biti povezan v omrežje (%s)"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:979
-#: src/camel/providers/imapx/camel-imapx-server.c:3579
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:982
+#: src/camel/providers/imapx/camel-imapx-server.c:3554
 #: src/camel/providers/nntp/camel-nntp-store.c:339
 #: src/camel/providers/nntp/camel-nntp-store.c:1341
 #: src/camel/providers/nntp/camel-nntp-store.c:2154
 #: src/camel/providers/nntp/camel-nntp-store.c:2390
-#: src/camel/providers/pop3/camel-pop3-folder.c:443
-#: src/camel/providers/pop3/camel-pop3-folder.c:642
-#: src/camel/providers/pop3/camel-pop3-folder.c:927
-#: src/camel/providers/pop3/camel-pop3-folder.c:1140
+#: src/camel/providers/pop3/camel-pop3-folder.c:445
+#: src/camel/providers/pop3/camel-pop3-folder.c:647
+#: src/camel/providers/pop3/camel-pop3-folder.c:939
+#: src/camel/providers/pop3/camel-pop3-folder.c:1154
 #: src/camel/providers/pop3/camel-pop3-store.c:280
 #: src/camel/providers/pop3/camel-pop3-store.c:611
 #: src/camel/providers/pop3/camel-pop3-store.c:661
 #: src/camel/providers/pop3/camel-pop3-store.c:758
 #: src/camel/providers/pop3/camel-pop3-store.c:1216
 #: src/camel/providers/smtp/camel-smtp-transport.c:538
-#, c-format
 msgid "You must be working online to complete this operation"
 msgstr "Za dokončanje tega opravila je treba biti povezan v omrežje"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1625
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1730
-#, c-format
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1628
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1733
 msgid "No destination folder specified"
 msgstr "Ni določene ciljne mape."
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1652
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1655
 msgid "Unable to move junk messages"
 msgstr "Ni mogoče premakniti vsiljenih sporočil"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1763
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1766
 msgid "Unable to move deleted messages"
 msgstr "Ni mogoče premakniti izbrisanih sporočil"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1851
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1854
 msgid "Unable to move Not-Junk messages"
 msgstr "Ni mogoče premakniti ne neželenih sporočil"
 
@@ -5244,7 +5190,6 @@ msgid "No IMAP mailbox available for folder “%s : %s”"
 msgstr "Za mapo »%s : %s« ni ustreznega poštnega nabiralnika IMAP"
 
 #: src/camel/providers/imapx/camel-imapx-input-stream.c:88
-#, c-format
 msgid "Source stream returned no data"
 msgstr "Izvorni pretok ne vsebuje podatkov"
 
@@ -5395,41 +5340,41 @@ msgstr "IMAP"
 msgid "For reading and storing mail on IMAP servers."
 msgstr "Za branje in hranjenje pošte na strežnikih IMAP."
 
-#: src/camel/providers/imapx/camel-imapx-server.c:1185
+#: src/camel/providers/imapx/camel-imapx-server.c:1160
 msgid "Error writing to cache stream"
 msgstr "Napaka med pisanjem v predpomnilnik pretoka"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3202
-#: src/camel/providers/imapx/camel-imapx-server.c:3289
-#: src/camel/providers/imapx/camel-imapx-server.c:3612
+#: src/camel/providers/imapx/camel-imapx-server.c:3177
+#: src/camel/providers/imapx/camel-imapx-server.c:3264
+#: src/camel/providers/imapx/camel-imapx-server.c:3587
 msgid "Failed to get capabilities"
 msgstr "Napaka med pridobivanjem podatkov funkcionalnosti"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3221
+#: src/camel/providers/imapx/camel-imapx-server.c:3196
 #, c-format
 msgid "Failed to connect to IMAP server %s in secure mode: %s"
 msgstr "Povezava s strežnikom IMAP %s v varnem načinu je spodletela: %s"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3222
+#: src/camel/providers/imapx/camel-imapx-server.c:3197
 #: src/camel/providers/smtp/camel-smtp-transport.c:274
 msgid "STARTTLS not supported"
 msgstr "STARTTLS ni podprt"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3231
+#: src/camel/providers/imapx/camel-imapx-server.c:3206
 msgid "Failed to issue STARTTLS"
 msgstr "Izvajanje ukaza STARTTLS je spodletelo"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3278
+#: src/camel/providers/imapx/camel-imapx-server.c:3253
 #, c-format
 msgid "Failed to connect to IMAP server %s in secure mode: "
 msgstr "Povezava s strežnikom IMAP %s v varnem načinu je spodletela:"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3394
+#: src/camel/providers/imapx/camel-imapx-server.c:3369
 #, c-format
 msgid "IMAP server %s does not support %s authentication"
 msgstr "Strežnik IMAP %s ne podpira zahtevanega načina overitve %s."
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3420
+#: src/camel/providers/imapx/camel-imapx-server.c:3395
 #, c-format
 msgid ""
 "Plaintext authentication disallowed on insecure connections. Change "
@@ -5438,177 +5383,177 @@ msgstr ""
 "Besedilna overitev ne dovoljena na varnih povezavah. Spremeniti je treba "
 "šifriranje na STARTTLS or TLS za račun »%s«."
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3433
+#: src/camel/providers/imapx/camel-imapx-server.c:3408
 #: src/camel/providers/nntp/camel-nntp-store.c:445
 #: src/camel/providers/nntp/camel-nntp-store.c:587
 msgid "Cannot authenticate without a username"
 msgstr "Brez uporabniškega imena ni mogoče overiti povezave."
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3442
+#: src/camel/providers/imapx/camel-imapx-server.c:3417
 #: src/camel/providers/nntp/camel-nntp-store.c:596
 #: src/camel/providers/pop3/camel-pop3-store.c:794
 #: src/camel/providers/pop3/camel-pop3-store.c:844
 msgid "Authentication password not available"
 msgstr "Geslo za overitev ni na voljo."
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3452
-#: src/camel/providers/imapx/camel-imapx-server.c:3465
+#: src/camel/providers/imapx/camel-imapx-server.c:3427
+#: src/camel/providers/imapx/camel-imapx-server.c:3440
 msgid "Failed to authenticate"
 msgstr "Overitev je spodletela"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3537
+#: src/camel/providers/imapx/camel-imapx-server.c:3512
 msgid "Failed to issue ID"
 msgstr "Izvajanje določila ID je spodletelo"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3639
+#: src/camel/providers/imapx/camel-imapx-server.c:3614
 msgid "Failed to issue ENABLE UTF8=ACCEPT"
 msgstr "Spodletela je uporaba možnosti ENABLE UTF8=ACCEPT"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3661
+#: src/camel/providers/imapx/camel-imapx-server.c:3636
 msgid "Failed to issue NAMESPACE"
 msgstr "Izvajanje ukaza NAMESPACE je spodletelo"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3679
+#: src/camel/providers/imapx/camel-imapx-server.c:3654
 msgid "Failed to enable QResync"
 msgstr "Omogočanje QResync je spodletelo"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3724
+#: src/camel/providers/imapx/camel-imapx-server.c:3699
 msgid "Failed to issue NOTIFY"
 msgstr "Izvajanje ukaza NOTIFY je spodletelo"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4212
+#: src/camel/providers/imapx/camel-imapx-server.c:4191
 msgid "Failed to select mailbox"
 msgstr "Napaka izbiranja poštnega predala"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4313
+#: src/camel/providers/imapx/camel-imapx-server.c:4292
 msgid "Cannot issue command, no stream available"
 msgstr "Ni mogoče izvesti ukaza. Pretok ni na voljo."
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4576
+#: src/camel/providers/imapx/camel-imapx-server.c:4558
 #, c-format
 msgid "Cannot get message with message ID %s: %s"
 msgstr "Ni mogoče dobiti sporočila zID %s: %s"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4577
+#: src/camel/providers/imapx/camel-imapx-server.c:4559
 msgid "No such message available."
 msgstr "Na voljo ni takšnega sporočila."
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4621
-#: src/camel/providers/imapx/camel-imapx-server.c:4646
-#: src/camel/providers/imapx/camel-imapx-server.c:4685
+#: src/camel/providers/imapx/camel-imapx-server.c:4603
+#: src/camel/providers/imapx/camel-imapx-server.c:4628
+#: src/camel/providers/imapx/camel-imapx-server.c:4667
 msgid "Error fetching message"
 msgstr "Napaka med pridobivanjem sporočila"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4663
-#: src/camel/providers/imapx/camel-imapx-server.c:5387
+#: src/camel/providers/imapx/camel-imapx-server.c:4645
+#: src/camel/providers/imapx/camel-imapx-server.c:5353
 msgid "Error performing NOOP"
 msgstr "Napaka med izvajanjem ukaza NOOP"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4678
+#: src/camel/providers/imapx/camel-imapx-server.c:4660
 msgid "Failed to close the cache stream"
 msgstr "Zapiranje toka predpomnilnika je spodletelo"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4937
+#: src/camel/providers/imapx/camel-imapx-server.c:4915
 msgid "Error moving messages"
 msgstr "Napaka med premikanjem sporočil"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4937
+#: src/camel/providers/imapx/camel-imapx-server.c:4915
 msgid "Error copying messages"
 msgstr "Napaka med kopiranjem sporočil"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5170
-#: src/camel/providers/imapx/camel-imapx-server.c:5190
-#: src/camel/providers/imapx/camel-imapx-server.c:5198
+#: src/camel/providers/imapx/camel-imapx-server.c:5135
+#: src/camel/providers/imapx/camel-imapx-server.c:5155
+#: src/camel/providers/imapx/camel-imapx-server.c:5163
 msgid "Cannot create spool file: "
 msgstr "Ni mogoče ustvariti vrstilne datoteke:"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5284
+#: src/camel/providers/imapx/camel-imapx-server.c:5249
 msgid "Error appending message"
 msgstr "Napaka med pripenjanjem sporočila"
 
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/providers/imapx/camel-imapx-server.c:5564
+#: src/camel/providers/imapx/camel-imapx-server.c:5574
 #, c-format
 msgid "Scanning for changed messages in “%s : %s”"
 msgstr "Preiskovanje za spremenjena sporočila v »%s : %s«"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5568
+#: src/camel/providers/imapx/camel-imapx-server.c:5578
 msgid "Error scanning changes"
 msgstr "Napaka preiskovanja sprememb"
 
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/providers/imapx/camel-imapx-server.c:5592
+#: src/camel/providers/imapx/camel-imapx-server.c:5602
 #, c-format
 msgid "Fetching summary information for new messages in “%s : %s”"
 msgstr "Pridobivanje podatkov povzetka za nova sporočila v »%s : %s«."
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5627
+#: src/camel/providers/imapx/camel-imapx-server.c:5637
 msgid "Error fetching message info"
 msgstr "Napaka med pridobivanjem podrobnosti sporočila"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5817
+#: src/camel/providers/imapx/camel-imapx-server.c:5832
 msgid "Error running STATUS"
 msgstr "Napaka zagona ukaza STATUS"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6447
-#: src/camel/providers/imapx/camel-imapx-server.c:6480
-#: src/camel/providers/imapx/camel-imapx-server.c:6543
+#: src/camel/providers/imapx/camel-imapx-server.c:6469
+#: src/camel/providers/imapx/camel-imapx-server.c:6502
+#: src/camel/providers/imapx/camel-imapx-server.c:6565
 msgid "Error syncing changes"
 msgstr "Napaka med usklajevanjem sprememb"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6618
-#: src/camel/providers/imapx/camel-imapx-server.c:6643
-#: src/camel/providers/imapx/camel-imapx-server.c:6802
+#: src/camel/providers/imapx/camel-imapx-server.c:6640
+#: src/camel/providers/imapx/camel-imapx-server.c:6665
+#: src/camel/providers/imapx/camel-imapx-server.c:6825
 msgid "Error expunging message"
 msgstr "Napaka med uničevanjem sporočila"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6870
+#: src/camel/providers/imapx/camel-imapx-server.c:6893
 msgid "Error fetching folders"
 msgstr "Napaka med pridobivanjem map"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6878
+#: src/camel/providers/imapx/camel-imapx-server.c:6901
 msgid "Error fetching subscribed folders"
 msgstr "Napaka pridobivanja naročenih map"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6935
+#: src/camel/providers/imapx/camel-imapx-server.c:6958
 msgid "Error creating folder"
 msgstr "Napaka med ustvarjanjem mape"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6985
+#: src/camel/providers/imapx/camel-imapx-server.c:7008
 msgid "Error deleting folder"
 msgstr "Napaka med brisanjem mape"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7031
+#: src/camel/providers/imapx/camel-imapx-server.c:7054
 msgid "Error renaming folder"
 msgstr "Napaka med preimenovanjem mape"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7063
+#: src/camel/providers/imapx/camel-imapx-server.c:7086
 msgid "Error subscribing to folder"
 msgstr "Napaka naročanja na mapo"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7099
+#: src/camel/providers/imapx/camel-imapx-server.c:7122
 msgid "Error unsubscribing from folder"
 msgstr "Napaka odjavljanja naročnine na mapo"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7139
+#: src/camel/providers/imapx/camel-imapx-server.c:7162
 msgid "IMAP server does not support quotas"
 msgstr "Strežnik IMAP ne podpira količinskih omejitev"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7151
+#: src/camel/providers/imapx/camel-imapx-server.c:7174
 msgid "Error retrieving quota information"
 msgstr "Napaka pridobivanja podatkov količinske omejitve"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7216
-#: src/camel/providers/imapx/camel-imapx-server.c:7311
+#: src/camel/providers/imapx/camel-imapx-server.c:7239
+#: src/camel/providers/imapx/camel-imapx-server.c:7334
 msgid "Search failed"
 msgstr "Iskanje je spodletelo"
 
 #. Blocks, until the DONE is issued or on inactivity timeout, error, ...
-#: src/camel/providers/imapx/camel-imapx-server.c:7450
+#: src/camel/providers/imapx/camel-imapx-server.c:7473
 msgid "Error running IDLE"
 msgstr "Napaka med zagonom IDLE"
 
@@ -5925,7 +5870,6 @@ msgid "Cannot get folder: %s: %s"
 msgstr "Ni mogoče pridobiti mape: %s: %s"
 
 #: src/camel/providers/local/camel-local-store.c:265
-#, c-format
 msgid "Local stores do not have an inbox"
 msgstr "Krajevne shrambe nimajo mape za prejeta sporočila"
 
@@ -6077,7 +6021,6 @@ msgstr "Ni mogoče ustvariti zaklepa na mapi: %s: %s"
 
 #: src/camel/providers/local/camel-mbox-store.c:388
 #: src/camel/providers/local/camel-mbox-store.c:577
-#, c-format
 msgid "Cannot create a folder by this name."
 msgstr "Ni mogoče ustvariti mape s tem imenom."
 
@@ -6128,7 +6071,6 @@ msgid "Could not delete folder summary file “%s”: %s"
 msgstr "Ni mogoče izbrisati datoteke povzetka mape »%s«: %s"
 
 #: src/camel/providers/local/camel-mbox-store.c:802
-#, c-format
 msgid "The new folder name is illegal."
 msgstr "Novo ime mape ni dovoljeno."
 
@@ -6184,7 +6126,6 @@ msgstr "Ni mogoče shraniti mape: %s"
 
 #: src/camel/providers/local/camel-mbox-summary.c:797
 #: src/camel/providers/local/camel-mbox-summary.c:1064
-#, c-format
 msgid ""
 "MBOX file is corrupted, please fix it. (Expected a From line, but didn’t get "
 "it.)"
@@ -6194,7 +6135,6 @@ msgstr ""
 
 #: src/camel/providers/local/camel-mbox-summary.c:807
 #: src/camel/providers/local/camel-mbox-summary.c:1076
-#, c-format
 msgid "Summary and folder mismatch, even after a sync"
 msgstr "Zaznano je neskladje povzetkov in vsebine map tudi po usklajevanju."
 
@@ -6293,17 +6233,14 @@ msgid "“%s” is not a mailbox file."
 msgstr "Datoteka »%s« ni datoteka poštnega predala."
 
 #: src/camel/providers/local/camel-spool-store.c:579
-#, c-format
 msgid "Store does not support an INBOX"
 msgstr "Shramba ne podpira mape INBOX"
 
 #: src/camel/providers/local/camel-spool-store.c:598
-#, c-format
 msgid "Spool folders cannot be deleted"
 msgstr "Vrstilnih map ni mogoče izbrisati"
 
 #: src/camel/providers/local/camel-spool-store.c:613
-#, c-format
 msgid "Spool folders cannot be renamed"
 msgstr "Vrstilnih map ni mogoče preimenovati"
 
@@ -6343,20 +6280,20 @@ msgstr "Notranja napaka: UID je neveljavne oblike: %s"
 #: src/camel/providers/nntp/camel-nntp-folder.c:264
 #: src/camel/providers/nntp/camel-nntp-folder.c:268
 #: src/camel/providers/nntp/camel-nntp-folder.c:571
-#: src/camel/providers/pop3/camel-pop3-folder.c:472
-#: src/camel/providers/pop3/camel-pop3-folder.c:505
-#: src/camel/providers/pop3/camel-pop3-folder.c:538
-#: src/camel/providers/pop3/camel-pop3-folder.c:558
-#: src/camel/providers/pop3/camel-pop3-folder.c:574
-#: src/camel/providers/pop3/camel-pop3-folder.c:586
+#: src/camel/providers/pop3/camel-pop3-folder.c:475
+#: src/camel/providers/pop3/camel-pop3-folder.c:508
+#: src/camel/providers/pop3/camel-pop3-folder.c:541
+#: src/camel/providers/pop3/camel-pop3-folder.c:562
+#: src/camel/providers/pop3/camel-pop3-folder.c:578
+#: src/camel/providers/pop3/camel-pop3-folder.c:591
 #, c-format
 msgid "Cannot get message %s: "
 msgstr "Ni mogoče pridobiti sporočila %s:"
 
 #: src/camel/providers/nntp/camel-nntp-folder.c:278
 #: src/camel/providers/nntp/camel-nntp-folder.c:283
-#: src/camel/providers/pop3/camel-pop3-folder.c:570
-#: src/camel/providers/pop3/camel-pop3-folder.c:1096
+#: src/camel/providers/pop3/camel-pop3-folder.c:574
+#: src/camel/providers/pop3/camel-pop3-folder.c:1110
 #, c-format
 msgid "Cannot get message %s: %s"
 msgstr "Ni mogoče pridobiti sporočila %s: %s"
@@ -6372,12 +6309,10 @@ msgid "Posting failed: "
 msgstr "Pošiljanje je spodletelo:"
 
 #: src/camel/providers/nntp/camel-nntp-folder.c:560
-#, c-format
 msgid "This message is not currently available"
 msgstr "To sporočilo trenutno ni na voljo"
 
 #: src/camel/providers/nntp/camel-nntp-folder.c:666
-#, c-format
 msgid "You cannot copy messages from a NNTP folder"
 msgstr "Ni mogoče kopirati sporočil iz mape NNTP"
 
@@ -6469,26 +6404,22 @@ msgstr ""
 "%s"
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1358
-#, c-format
 msgid "You cannot create a folder in a News store: subscribe instead."
 msgstr ""
 "V novičarski shrambi ni mogoče ustvariti mape: mogoče se je naročiti na "
 "storitev."
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1374
-#, c-format
 msgid "You cannot rename a folder in a News store."
 msgstr "Ni mogoče preimenovati map v shrambi novic."
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1397
-#, c-format
 msgid "You cannot remove a folder in a News store: unsubscribe instead."
 msgstr ""
 "Ni mogoče preimenovati map v shrambi novic: namesto tega prekličite "
 "naročnino."
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1614
-#, c-format
 msgid ""
 "You cannot subscribe to this newsgroup:\n"
 "\n"
@@ -6499,7 +6430,6 @@ msgstr ""
 "novičarska skupina ne obstaja. Izbran predmet je verjetno nadrejena mapa."
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1681
-#, c-format
 msgid ""
 "You cannot unsubscribe to this newsgroup:\n"
 "\n"
@@ -6515,7 +6445,6 @@ msgstr "Ukaz NNTP je spodletel:"
 
 #: src/camel/providers/nntp/camel-nntp-store.c:2294
 #: src/camel/providers/nntp/camel-nntp-store.c:2327
-#, c-format
 msgid "Not connected."
 msgstr "Brez povezave."
 
@@ -6545,38 +6474,38 @@ msgstr "Nepričakovan odziv strežnika iz head: %s"
 msgid "Operation failed: %s"
 msgstr "Opravilo je spodletelo: %s"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:351
-#: src/camel/providers/pop3/camel-pop3-folder.c:435
+#: src/camel/providers/pop3/camel-pop3-folder.c:353
+#: src/camel/providers/pop3/camel-pop3-folder.c:437
 #, c-format
 msgid "No message with UID %s"
 msgstr "Ni sporočil z UID %s"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:451
+#: src/camel/providers/pop3/camel-pop3-folder.c:453
 #, c-format
 msgid "Retrieving POP message %d"
 msgstr "Pridobivanje sporočila POP %d"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:571
+#: src/camel/providers/pop3/camel-pop3-folder.c:575
 msgid "Unknown reason"
 msgstr "Neznan vzrok"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:654
+#: src/camel/providers/pop3/camel-pop3-folder.c:659
 msgid "Retrieving POP summary"
 msgstr "Pridobivanje povzetka POP"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:709
-#: src/camel/providers/pop3/camel-pop3-folder.c:712
-#: src/camel/providers/pop3/camel-pop3-folder.c:725
-#: src/camel/providers/pop3/camel-pop3-folder.c:738
-#: src/camel/providers/pop3/camel-pop3-folder.c:752
+#: src/camel/providers/pop3/camel-pop3-folder.c:721
+#: src/camel/providers/pop3/camel-pop3-folder.c:724
+#: src/camel/providers/pop3/camel-pop3-folder.c:737
+#: src/camel/providers/pop3/camel-pop3-folder.c:750
+#: src/camel/providers/pop3/camel-pop3-folder.c:764
 msgid "Cannot get POP summary: "
 msgstr "Ni mogoče pridobiti povzetka POP:"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:900
+#: src/camel/providers/pop3/camel-pop3-folder.c:912
 msgid "Expunging old messages"
 msgstr "Uničevanje starih sporočil"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:932
+#: src/camel/providers/pop3/camel-pop3-folder.c:944
 msgid "Expunging deleted messages"
 msgstr "Uničevanje izbrisanih sporočil"
 
@@ -6750,12 +6679,10 @@ msgid "No such folder “%s”."
 msgstr "Ni mape »%s«."
 
 #: src/camel/providers/pop3/camel-pop3-store.c:1028
-#, c-format
 msgid "POP3 stores have no folder hierarchy"
 msgstr "Shranjevalna mesta POP3 nimajo določene hierarhije map"
 
 #: src/camel/providers/sendmail/camel-sendmail-provider.c:16
-#: src/services/evolution-source-registry/builtin/sendmail.source.desktop.in:3
 msgid "Sendmail"
 msgstr "Sendmail"
 
@@ -6774,22 +6701,18 @@ msgid "Mail delivery via the sendmail program"
 msgstr "Dostava pošte s programom sendmail"
 
 #: src/camel/providers/sendmail/camel-sendmail-transport.c:123
-#, c-format
 msgid "Failed to read From address"
 msgstr "Branje podatkov vrstice pošiljatelja je spodletelo"
 
 #: src/camel/providers/sendmail/camel-sendmail-transport.c:140
-#, c-format
 msgid "Message send in offline mode is disabled"
 msgstr "Pošiljanje sporočil v načinu brez povezave je onemogočeno."
 
 #: src/camel/providers/sendmail/camel-sendmail-transport.c:168
-#, c-format
 msgid "Could not parse recipient list"
 msgstr "Ni mogoče razčleniti seznama prejemnikov"
 
 #: src/camel/providers/sendmail/camel-sendmail-transport.c:185
-#, c-format
 msgid "Could not parse arguments"
 msgstr "Argumentov ni mogoče razčleniti"
 
@@ -6888,7 +6811,6 @@ msgid "SMTP server %s does not support %s authentication"
 msgstr "Strežnik SMTP %s ne podpira zahtevane vrste overitve %s."
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:677
-#, c-format
 msgid "No SASL mechanism was specified"
 msgstr "Ni določenega načina SASL"
 
@@ -6903,12 +6825,10 @@ msgid "AUTH command failed: "
 msgstr "Ukaz AUTH je spodletel:"
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:958
-#, c-format
 msgid "Cannot send message: service not connected."
 msgstr "Ni mogoče poslati sporočila: storitev ni povezana."
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:967
-#, c-format
 msgid "Cannot send message: sender address not valid."
 msgstr "Ni mogoče poslati sporočila: naslov pošiljatelja ni veljaven."
 
@@ -6917,12 +6837,10 @@ msgid "Sending message"
 msgstr "Pošiljanje sporočila"
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:1003
-#, c-format
 msgid "Cannot send message: no recipients defined."
 msgstr "Ni mogoče poslati sporočila: ni navedenih prejemnikov."
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:1018
-#, c-format
 msgid "Cannot send message: one or more invalid recipients"
 msgstr "Ni mogoče poslati sporočila: navedeni so neveljavni prejemniki."
 
@@ -7621,12 +7539,12 @@ msgstr "Primanjkuje pomnilnika"
 msgid "Can not make parent directory: %s"
 msgstr "Ni mogoče ustvariti nadrejene mape: %s"
 
-#: src/libebackend/e-collection-backend.c:1101
+#: src/libebackend/e-collection-backend.c:1132
 #, c-format
 msgid "%s does not support creating remote resources"
 msgstr "Vir %s ne podpira ustvarjanja oddaljenih virov"
 
-#: src/libebackend/e-collection-backend.c:1157
+#: src/libebackend/e-collection-backend.c:1188
 #, c-format
 msgid "%s does not support deleting remote resources"
 msgstr "Vir %s ne podpira brisanja oddaljenih virov"
@@ -7653,7 +7571,7 @@ msgid "Failed to lookup credentials: "
 msgstr "Poizvedba poveril je spodletela:"
 
 #: src/libebackend/e-server-side-source.c:1379
-#: src/libedataserver/e-source.c:1629
+#: src/libedataserver/e-source.c:1635
 #, c-format
 msgid "Data source “%s” does not support creating remote resources"
 msgstr "Podatkovni vir »%s« ne podpira ustvarjanja oddaljenih virov"
@@ -7667,7 +7585,7 @@ msgstr ""
 "oddaljenih virov"
 
 #: src/libebackend/e-server-side-source.c:1421
-#: src/libedataserver/e-source.c:1725
+#: src/libedataserver/e-source.c:1731
 #, c-format
 msgid "Data source “%s” does not support deleting remote resources"
 msgstr "Podatkovni vir »%s« ne podpira ustvarjanja oddaljenih virov"
@@ -7682,13 +7600,12 @@ msgstr ""
 
 #: src/libebackend/e-server-side-source.c:1474
 #: src/libebackend/e-source-registry-server.c:1038
-#: src/libedataserver/e-source.c:1846
+#: src/libedataserver/e-source.c:1852
 #, c-format
 msgid "Data source “%s” does not support OAuth 2.0 authentication"
 msgstr "Podatkovni vir »%s« ne podpira overitve OAuth 2.0."
 
 #: src/libebackend/e-server-side-source.c:1878
-#, c-format
 msgid "File must have a “.source” extension"
 msgstr "Pripona datoteke mora biti ».source«"
 
@@ -7722,119 +7639,114 @@ msgstr "Modula »%s« za UID vira »%s« ni mogoče naložiti"
 msgid "Failed to create backend of type “%s” for source UID “%s”"
 msgstr "Ustvarjanje ozadnjega opravila vrste »%s« za UID vira: %s"
 
-#: src/libebackend/e-user-prompter-server.c:288
-#, c-format
-msgid "Extension dialog “%s” not found."
-msgstr "Pogovornega okna razširitve »%s« ni mogoče najti."
-
-#: src/libedataserver/e-categories.c:34
+#: src/libedataserver/e-categories.c:35
 msgctxt "CategoryName"
 msgid "Anniversary"
 msgstr "Obletnice"
 
-#: src/libedataserver/e-categories.c:35
+#: src/libedataserver/e-categories.c:36
 msgctxt "CategoryName"
 msgid "Birthday"
 msgstr "Rojstni dnevi"
 
-#: src/libedataserver/e-categories.c:36
+#: src/libedataserver/e-categories.c:37
 msgctxt "CategoryName"
 msgid "Business"
 msgstr "Službene zadeve"
 
-#: src/libedataserver/e-categories.c:37
+#: src/libedataserver/e-categories.c:38
 msgctxt "CategoryName"
 msgid "Competition"
 msgstr "Tekmovanja"
 
-#: src/libedataserver/e-categories.c:38
+#: src/libedataserver/e-categories.c:39
 msgctxt "CategoryName"
 msgid "Favorites"
 msgstr "Priljubljeni dogodki"
 
-#: src/libedataserver/e-categories.c:39
+#: src/libedataserver/e-categories.c:40
 msgctxt "CategoryName"
 msgid "Gifts"
 msgstr "Darila"
 
-#: src/libedataserver/e-categories.c:40
+#: src/libedataserver/e-categories.c:41
 msgctxt "CategoryName"
 msgid "Goals/Objectives"
 msgstr "Cilji"
 
-#: src/libedataserver/e-categories.c:41
+#: src/libedataserver/e-categories.c:42
 msgctxt "CategoryName"
 msgid "Holiday"
 msgstr "Prazniki"
 
-#: src/libedataserver/e-categories.c:42
+#: src/libedataserver/e-categories.c:43
 msgctxt "CategoryName"
 msgid "Holiday Cards"
 msgstr "Praznične voščilnice"
 
 #. important people (e.g. new business partners)
-#: src/libedataserver/e-categories.c:44
+#: src/libedataserver/e-categories.c:45
 msgctxt "CategoryName"
 msgid "Hot Contacts"
 msgstr "Vroči stiki"
 
-#: src/libedataserver/e-categories.c:45
+#: src/libedataserver/e-categories.c:46
 msgctxt "CategoryName"
 msgid "Ideas"
 msgstr "Zamisli"
 
-#: src/libedataserver/e-categories.c:46
+#: src/libedataserver/e-categories.c:47
 msgctxt "CategoryName"
 msgid "International"
 msgstr "Mednarodno"
 
-#: src/libedataserver/e-categories.c:47
+#: src/libedataserver/e-categories.c:48
 msgctxt "CategoryName"
 msgid "Key Customer"
 msgstr "Ključne stranke"
 
-#: src/libedataserver/e-categories.c:48
+#: src/libedataserver/e-categories.c:49
 msgctxt "CategoryName"
 msgid "Miscellaneous"
 msgstr "Razno"
 
-#: src/libedataserver/e-categories.c:49
+#: src/libedataserver/e-categories.c:50
 msgctxt "CategoryName"
 msgid "Personal"
 msgstr "Osebno"
 
-#: src/libedataserver/e-categories.c:50
+#: src/libedataserver/e-categories.c:51
 msgctxt "CategoryName"
 msgid "Phone Calls"
 msgstr "Telefonski klici"
 
 #. Translators: "Status" is a category name; it can mean anything user wants to
-#: src/libedataserver/e-categories.c:52
+#: src/libedataserver/e-categories.c:53
 msgctxt "CategoryName"
 msgid "Status"
 msgstr "Stanje"
 
-#: src/libedataserver/e-categories.c:53
+#: src/libedataserver/e-categories.c:54
 msgctxt "CategoryName"
 msgid "Strategies"
 msgstr "Strategije"
 
-#: src/libedataserver/e-categories.c:54
+#: src/libedataserver/e-categories.c:55
 msgctxt "CategoryName"
 msgid "Suppliers"
 msgstr "Dobavitelji"
 
-#: src/libedataserver/e-categories.c:55
+#: src/libedataserver/e-categories.c:56
 msgctxt "CategoryName"
 msgid "Time & Expenses"
 msgstr "Čas in stroški"
 
-#: src/libedataserver/e-categories.c:56
+#: src/libedataserver/e-categories.c:57
 msgctxt "CategoryName"
 msgid "VIP"
 msgstr "VIP"
 
-#: src/libedataserver/e-categories.c:57
+#: src/libedataserver/e-categories.c:58
 msgctxt "CategoryName"
 msgid "Waiting"
 msgstr "Na čakanju"
@@ -7914,7 +7826,7 @@ msgstr "Ozadnji program še ni odprt"
 msgid "Object is out of sync"
 msgstr "Predmet ni usklajen"
 
-#: src/libedataserver/e-client.c:1952
+#: src/libedataserver/e-client.c:1973
 msgid "Timeout was reached"
 msgstr "Časovna omejitev je presežena"
 
@@ -7962,100 +7874,99 @@ msgstr "Strežnik ni vrnil nobenega predmeta JSON"
 msgid "Failed to call %s: "
 msgstr "Klic %s je spodletel: "
 
-#: src/libedataserver/e-ms-oapxbc.c:121
+#: src/libedataserver/e-ms-oapxbc.c:126
 msgid "Failed to create broker proxy: "
 msgstr "Ustvarjanje posrednika posredovalnega strežnika ni uspel: "
 
-#: src/libedataserver/e-ms-oapxbc.c:187
+#: src/libedataserver/e-ms-oapxbc.c:192
 msgid "Failed to call getAccounts: "
 msgstr "Ni mogoče poklicati getAccounts: "
 
-#: src/libedataserver/e-ms-oapxbc.c:195
+#: src/libedataserver/e-ms-oapxbc.c:200
 msgid "Failed to parse getAccounts response: "
 msgstr "Razčlenjevanje odziva getAccounts je spodletelo: "
 
-#: src/libedataserver/e-ms-oapxbc.c:202
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:207
 msgid "Failed to parse getAccounts response: root is not an object"
 msgstr "Razčlenjevanje odziva getAccounts je spodletelo: root ni predmet"
 
-#: src/libedataserver/e-ms-oapxbc.c:354
+#: src/libedataserver/e-ms-oapxbc.c:359
 msgid "Failed to acquire PRT SSO cookie: "
 msgstr "Ni uspelo pridobiti piškotka PRT SSO: "
 
-#: src/libedataserver/e-ms-oapxbc.c:362
+#: src/libedataserver/e-ms-oapxbc.c:367
 msgid "Failed to parse acquirePrtSsoCookie response: "
 msgstr "Razčlenjevanje odziva acquirePrtSsoCookie je spodletelo: "
 
-#: src/libedataserver/e-ms-oapxbc.c:367
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:372
 msgid "Failed to parse acquirePrtSsoCookie response: root is not an object"
 msgstr "Razčlenjevanje odgovora acquirePrtSsoCookie ni uspel: root ni predmet"
 
-#: src/libedataserver/e-ms-oapxbc.c:380
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:385
 msgid "No PrtSsoCookie in response"
 msgstr "PrtSsoCookie ni v odzivu"
 
-#: src/libedataserver/e-ms-oapxbc.c:389 src/libedataserver/e-ms-oapxbc.c:396
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:394 src/libedataserver/e-ms-oapxbc.c:401
 msgid "Failed to parse acquirePrtSsoCookie response: invalid PrtSsoCookie data"
 msgstr ""
 "Razčlenjevanje odziva acquirePrtSsoCookie ni uspelo: neveljavni podatki "
 "PrtSsoCookie"
 
-#: src/libedataserver/e-ms-oapxbc.c:407
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:412
 msgid "Failed to create SOAP cookie"
 msgstr "Ustvarjanje piškotka SOAP ni uspelo"
 
-#: src/libedataserver/e-oauth2-service.c:156
+#: src/libedataserver/e-oauth2-service.c:280
 #, c-format
 msgid "The OAuth2 service “%s” has no token endpoint set for this account"
 msgstr ""
 "Storitev OAuth2 »%s« nima nastavljene končne točke za žetone za ta račun"
 
-#: src/libedataserver/e-oauth2-service.c:1163
+#: src/libedataserver/e-oauth2-service.c:1328
 msgid "Malformed, no message body set"
 msgstr "Nepravilno oblikovan del, ni določenega telesa sporočila"
 
-#: src/libedataserver/e-oauth2-service.c:1397
+#: src/libedataserver/e-oauth2-service.c:1562
 msgid "Token record is incomplete"
 msgstr "Zapis o žetonu je nepopoln"
 
 #. Translators: The first %s is a display name of the source, the second is its UID and
 #. the third is the name of the OAuth service.
-#: src/libedataserver/e-oauth2-service.c:1424
-#: src/libedataserver/e-oauth2-service.c:1466
+#: src/libedataserver/e-oauth2-service.c:1591
+#: src/libedataserver/e-oauth2-service.c:1636
 #, c-format
 msgid "Source “%s” (%s) is not valid for “%s” OAuth2 service"
 msgstr "Vir »%s« (%s) ni veljaven za storitev OAuth2 »%s«"
 
-#: src/libedataserver/e-oauth2-service.c:1481
+#: src/libedataserver/e-oauth2-service.c:1651
 msgid "OAuth2 secret not found"
 msgstr "Skrivne kode OAuth2 ni mogoče najti"
 
-#: src/libedataserver/e-oauth2-service.c:1508
+#: src/libedataserver/e-oauth2-service.c:1684
+msgid "OAuth2 secret is outdated, sign in again, please."
+msgstr "Skrivna koda OAuth2 je zastarela, vpišite se ponovno."
+
+#: src/libedataserver/e-oauth2-service.c:1684
 msgid "OAuth2 secret record is incomplete"
 msgstr "Zapis skrivne kode OAuth2 je nepopoln"
 
-#: src/libedataserver/e-oauth2-service.c:1561
-#: src/libedataserver/e-oauth2-service.c:1666
+#: src/libedataserver/e-oauth2-service.c:1738
+#: src/libedataserver/e-oauth2-service.c:1843
 msgid "Failed to create HTTP session"
 msgstr "Ustvarjanje HTTP-seje ni uspelo"
 
-#: src/libedataserver/e-oauth2-service.c:1575
-#: src/libedataserver/e-oauth2-service.c:1680
+#: src/libedataserver/e-oauth2-service.c:1752
+#: src/libedataserver/e-oauth2-service.c:1857
 #, c-format
 msgid "Failed to create HTTP request for “%s”"
 msgstr "Ustvarjanje HTTP-zahtevka za »%s« ni uspelo"
 
-#: src/libedataserver/e-oauth2-service.c:1704
+#: src/libedataserver/e-oauth2-service.c:1881
 #, c-format
 msgid "Received incorrect response from server “%s”."
 msgstr "Prejet je napačen odziv s strežnika »%s«."
 
-#: src/libedataserver/e-oauth2-service.c:1727
+#: src/libedataserver/e-oauth2-service.c:1904
 #, c-format
 msgid ""
 "Failed to refresh access token. Sign to the server again, please.\n"
@@ -8067,18 +7978,18 @@ msgstr ""
 "\n"
 "Podrobnosti napake: %s"
 
-#: src/libedataserver/e-oauth2-service.c:1730
+#: src/libedataserver/e-oauth2-service.c:1907
 msgid "Failed to refresh access token. Sign to the server again, please."
 msgstr ""
 "Osveževanje žetona je spodletelo. Znova se je treba prijaviti na strežnik."
 
 #. Translators: The first %s is a display name of the source, the second is its UID.
-#: src/libedataserver/e-oauth2-service.c:1781
+#: src/libedataserver/e-oauth2-service.c:1958
 #, c-format
 msgid "Source “%s” (%s) is not a valid OAuth2 source"
 msgstr "Vir »%s« (%s) ni veljaven vir OAuth2"
 
-#: src/libedataserver/e-oauth2-service.c:2157
+#: src/libedataserver/e-oauth2-service.c:2334
 msgid ""
 "The access token is expired and it failed to refresh it. Sign to the server "
 "again, please."
@@ -8086,31 +7997,31 @@ msgstr ""
 "Žeton za dostop je potekel, a ga ni mogoče osvežiti. Znova se je treba "
 "prijaviti na strežnik."
 
-#: src/libedataserver/e-oauth2-service.c:2171
+#: src/libedataserver/e-oauth2-service.c:2348
 msgid "Failed to obtain access token. Sign to the server again, please."
 msgstr ""
 "Pridobivanje dostopnega žetona ni uspelo. Ponovno se prijavite na strežnik."
 
 #. Translators: This is a user-visible string, display name of an OAuth2 service.
-#: src/libedataserver/e-oauth2-service-dynamic.c:126
+#: src/libedataserver/e-oauth2-service-dynamic.c:108
 msgctxt "OAuth2Service"
 msgid "OAuth2 (automatic)"
 msgstr "OAuth2 (samodejno)"
 
 #. Translators: This is a user-visible string, display name of an OAuth2 service.
-#: src/libedataserver/e-oauth2-service-google.c:48
+#: src/libedataserver/e-oauth2-service-google.c:54
 msgctxt "OAuth2Service"
 msgid "Google"
 msgstr "Google"
 
 #. Translators: This is a user-visible string, display name of an OAuth2 service.
-#: src/libedataserver/e-oauth2-service-outlook.c:51
+#: src/libedataserver/e-oauth2-service-outlook.c:57
 msgctxt "OAuth2Service"
 msgid "Outlook"
 msgstr "Outlook"
 
 #. Translators: This is a user-visible string, display name of an OAuth2 service.
-#: src/libedataserver/e-oauth2-service-yahoo.c:43
+#: src/libedataserver/e-oauth2-service-yahoo.c:49
 msgctxt "OAuth2Service"
 msgid "Yahoo!"
 msgstr "Yahoo!"
@@ -8133,7 +8044,7 @@ msgstr "Opravilo je spodletelo z napako HTTP %d: %s"
 msgid "Failed to setup authentication"
 msgstr "Nastavitev preverjanja pristnosti je spodletela"
 
-#: src/libedataserver/e-soup-session.c:1900
+#: src/libedataserver/e-soup-session.c:1902
 #, c-format
 msgid "Server is busy, waiting to retry (%d:%02d minute)"
 msgid_plural "Server is busy, waiting to retry (%d:%02d minutes)"
@@ -8142,7 +8053,7 @@ msgstr[1] "Strežnik je zaseden in čaka na ponoven poskus (%d:%02d minuta)"
 msgstr[2] "Strežnik je zaseden in čaka na ponoven poskus (%d:%02d minuti)"
 msgstr[3] "Strežnik je zaseden in čaka na ponoven poskus (%d:%02d minute)"
 
-#: src/libedataserver/e-soup-session.c:1906
+#: src/libedataserver/e-soup-session.c:1908
 #, c-format
 msgid "Server is busy, waiting to retry (%d second)"
 msgid_plural "Server is busy, waiting to retry (%d seconds)"
@@ -8151,11 +8062,11 @@ msgstr[1] "Strežnik je zaseden in čaka na ponoven poskus (%d s)"
 msgstr[2] "Strežnik je zaseden in čaka na ponoven poskus (%d s)"
 msgstr[3] "Strežnik je zaseden in čaka na ponoven poskus (%d s)"
 
-#: src/libedataserver/e-soup-session.c:2027
+#: src/libedataserver/e-soup-session.c:2029
 msgid "Too many redirects"
 msgstr "Zaznanih je preveč preusmeritev"
 
-#: src/libedataserver/e-soup-session.c:2049
+#: src/libedataserver/e-soup-session.c:2051
 msgid "Redirect from HTTPS to HTTP is not allowed"
 msgstr "Preusmeritev s HTTPS na HTTP ni dovoljena"
 
@@ -8164,21 +8075,21 @@ msgstr "Preusmeritev s HTTPS na HTTP ni dovoljena"
 msgid "Source file is missing a [%s] group"
 msgstr "Viru podatkov manjka navedba skupine [%s]"
 
-#: src/libedataserver/e-source.c:1423
+#: src/libedataserver/e-source.c:1429
 #, c-format
 msgid "Data source “%s” is not removable"
 msgstr "Podatkovnega vira »%s« ni mogoče odstraniti"
 
-#: src/libedataserver/e-source.c:1540
+#: src/libedataserver/e-source.c:1546
 #, c-format
 msgid "Data source “%s” is not writable"
 msgstr "Podatkovni vir »%s« ni zapisljiv"
 
-#: src/libedataserver/e-source.c:1886
+#: src/libedataserver/e-source.c:1892
 msgid "Failed to obtain OAuth 2.0 access token"
 msgstr "Pridobivanje dostopnega žetona OAuth 2.0 ni uspelo"
 
-#: src/libedataserver/e-source.c:2226
+#: src/libedataserver/e-source.c:2232
 msgid "Unnamed"
 msgstr "Neimenovano"
 
@@ -8199,7 +8110,6 @@ msgid "Password not found"
 msgstr "Gesla ni mogoče najti"
 
 #: src/libedataserver/e-source-mail-signature.c:452
-#, c-format
 msgid "Signature script must be a local file"
 msgstr "Datoteka skripta podpisa mora biti krajevna datoteka."
 
@@ -8359,11 +8269,11 @@ msgstr "%I %p"
 msgid "Notes"
 msgstr "Opombe"
 
-#: src/libedataserver/e-webdav-session.c:719
+#: src/libedataserver/e-webdav-session.c:738
 msgid "Cannot determine destination URL without WebDAV extension"
 msgstr "Ni mogoče določiti ciljnega naslova URL brez uporabe razširitve WebDAV"
 
-#: src/libedataserver/e-webdav-session.c:981
+#: src/libedataserver/e-webdav-session.c:1000
 #, c-format
 msgid ""
 "The server responded with an HTML page, which can mean there’s an error on "
@@ -8373,8 +8283,7 @@ msgstr ""
 "je na strežniku napaka ali pa je napaka odjemalca. Uporabljen je naslov URI: "
 "%s"
 
-#: src/libedataserver/e-webdav-session.c:983
-#, c-format
+#: src/libedataserver/e-webdav-session.c:1002
 msgid ""
 "The server responded with an HTML page, which can mean there’s an error on "
 "the server or with the client request."
@@ -8387,7 +8296,7 @@ msgstr ""
 #. The '%d' is replaced with actual HTTP status code.
 #. The second '%s' is replaced with a reason phrase of the error (user readable text).
 #. The last '%s' is replaced with detailed error text, as returned by the server.
-#: src/libedataserver/e-webdav-session.c:1004
+#: src/libedataserver/e-webdav-session.c:1023
 #, c-format
 msgid "%s: HTTP error code %d (%s): %s"
 msgstr "%s: koda napake HTTP %d (%s): %s"
@@ -8395,7 +8304,7 @@ msgstr "%s: koda napake HTTP %d (%s): %s"
 #. Translators: The '%d' is replaced with actual HTTP status code.
 #. The '%s' is replaced with a reason phrase of the error (user readable text).
 #. The last '%s' is replaced with detailed error text, as returned by the server.
-#: src/libedataserver/e-webdav-session.c:1012
+#: src/libedataserver/e-webdav-session.c:1031
 #, c-format
 msgid "Failed with HTTP error code %d (%s): %s"
 msgstr "Opravilo je spodletelo s kodo napake HTTP %d (%s): %s"
@@ -8404,164 +8313,164 @@ msgstr "Opravilo je spodletelo s kodo napake HTTP %d (%s): %s"
 #. by the caller, which can be in a form: "Failed with something".
 #. The '%d' is replaced with actual HTTP status code.
 #. The second '%s' is replaced with a reason phrase of the error (user readable text).
-#: src/libedataserver/e-webdav-session.c:1027
+#: src/libedataserver/e-webdav-session.c:1046
 #, c-format
 msgid "%s: HTTP error code %d (%s)"
 msgstr "%s: koda napake HTTP %d (%s)"
 
 #. Translators: The '%d' is replaced with actual HTTP status code.
 #. The '%s' is replaced with a reason phrase of the error (user readable text).
-#: src/libedataserver/e-webdav-session.c:1033
+#: src/libedataserver/e-webdav-session.c:1052
 #, c-format
 msgid "Failed with HTTP error code %d (%s)"
 msgstr "Opravilo je spodletelo s kodo napake HTTP %d (%s)"
 
-#: src/libedataserver/e-webdav-session.c:1348
+#: src/libedataserver/e-webdav-session.c:1347
 msgid "Failed to post data"
 msgstr "Objavljanje podatkov je spodletelo."
 
-#: src/libedataserver/e-webdav-session.c:1412
-#: src/libedataserver/e-webdav-session.c:1522
-#: src/libedataserver/e-webdav-session.c:1594
-#: src/libedataserver/e-webdav-session.c:2812
-#: src/libedataserver/e-webdav-session.c:4128
+#: src/libedataserver/e-webdav-session.c:1411
+#: src/libedataserver/e-webdav-session.c:1521
+#: src/libedataserver/e-webdav-session.c:1596
+#: src/libedataserver/e-webdav-session.c:2924
+#: src/libedataserver/e-webdav-session.c:4240
 msgid "Failed to get input XML content"
 msgstr "Pridobivanje vhodne vsebine XML je spodletelo."
 
-#: src/libedataserver/e-webdav-session.c:1423
+#: src/libedataserver/e-webdav-session.c:1422
 msgid "Failed to get properties"
 msgstr "Pridobivanje lastnosti je spodletelo."
 
-#: src/libedataserver/e-webdav-session.c:1532
+#: src/libedataserver/e-webdav-session.c:1531
 msgid "Failed to update properties"
 msgstr "Posodabljanje lastnosti je spodletelo."
 
-#: src/libedataserver/e-webdav-session.c:1604
+#: src/libedataserver/e-webdav-session.c:1606
 msgid "Failed to issue REPORT"
 msgstr "Objava poročila je spodletela."
 
-#: src/libedataserver/e-webdav-session.c:1714
+#: src/libedataserver/e-webdav-session.c:1754
 msgid "Failed to create collection"
 msgstr "Ustvarjanje zbirke je spodletelo."
 
-#: src/libedataserver/e-webdav-session.c:1797
-#: src/libedataserver/e-webdav-session.c:1947
+#: src/libedataserver/e-webdav-session.c:1837
+#: src/libedataserver/e-webdav-session.c:1987
 msgid "Failed to get XML request content"
 msgstr "Pridobivanje vsebine zahteve XML je spodletelo."
 
-#: src/libedataserver/e-webdav-session.c:1809
+#: src/libedataserver/e-webdav-session.c:1849
 msgid "Failed to create address book"
 msgstr "Ustvarjanje imenika je spodletelo"
 
-#: src/libedataserver/e-webdav-session.c:1960
+#: src/libedataserver/e-webdav-session.c:2000
 msgid "Failed to create calendar"
 msgstr "Ustvarjanje koledarja je spodletelo."
 
-#: src/libedataserver/e-webdav-session.c:2085
-#: src/libedataserver/e-webdav-session.c:2096
+#: src/libedataserver/e-webdav-session.c:2161
+#: src/libedataserver/e-webdav-session.c:2172
 msgid "Failed to read resource"
 msgstr "Brisanje vira je spodletelo."
 
-#: src/libedataserver/e-webdav-session.c:2332
-#: src/libedataserver/e-webdav-session.c:2474
+#: src/libedataserver/e-webdav-session.c:2444
+#: src/libedataserver/e-webdav-session.c:2586
 msgid "Failed to put data"
 msgstr "Postavljanje podatkov je spodletelo"
 
-#: src/libedataserver/e-webdav-session.c:2340
-#: src/libedataserver/e-webdav-session.c:2482
+#: src/libedataserver/e-webdav-session.c:2452
+#: src/libedataserver/e-webdav-session.c:2594
 #, c-format
 msgid "Failed to put data to server, error code %d (%s)"
 msgstr "Postavljanje podatkov na strežnik je spodletelo z kodo napake %d (%s)"
 
-#: src/libedataserver/e-webdav-session.c:2614
+#: src/libedataserver/e-webdav-session.c:2726
 msgid "Failed to delete resource"
 msgstr "Brisanje vira je spodletelo."
 
-#: src/libedataserver/e-webdav-session.c:2673
+#: src/libedataserver/e-webdav-session.c:2785
 msgid "Failed to copy resource"
 msgstr "Kopiranje vira je spodletelo."
 
-#: src/libedataserver/e-webdav-session.c:2727
+#: src/libedataserver/e-webdav-session.c:2839
 msgid "Failed to move resource"
 msgstr "Premikanje vira je spodletelo."
 
-#: src/libedataserver/e-webdav-session.c:2823
+#: src/libedataserver/e-webdav-session.c:2935
 msgid "Failed to lock resource"
 msgstr "Zaklepanje vira je spodletelo."
 
-#: src/libedataserver/e-webdav-session.c:2837
-#: src/libedataserver/e-webdav-session.c:3026
+#: src/libedataserver/e-webdav-session.c:2949
+#: src/libedataserver/e-webdav-session.c:3138
 msgid "Expected application/xml response, but none returned"
 msgstr "Pričakovan je odziv application/xml, vendar odziva ni"
 
-#: src/libedataserver/e-webdav-session.c:2840
-#: src/libedataserver/e-webdav-session.c:3029
+#: src/libedataserver/e-webdav-session.c:2952
+#: src/libedataserver/e-webdav-session.c:3141
 #, c-format
 msgid "Expected application/xml response, but %s returned"
 msgstr "Pričakovan je odziv, vrnjen pa je %s"
 
-#: src/libedataserver/e-webdav-session.c:2852
-#: src/libedataserver/e-webdav-session.c:3042
+#: src/libedataserver/e-webdav-session.c:2964
+#: src/libedataserver/e-webdav-session.c:3154
 msgid "Failed to parse XML data"
 msgstr "Razčlenjevanje podatkov XML je spodletelo."
 
-#: src/libedataserver/e-webdav-session.c:2923
+#: src/libedataserver/e-webdav-session.c:3035
 msgid "Failed to refresh lock"
 msgstr "Osveževanje zaklepa je spodletelo."
 
-#: src/libedataserver/e-webdav-session.c:2974
+#: src/libedataserver/e-webdav-session.c:3086
 msgid "Failed to unlock"
 msgstr "Odklepanje je spodletelo."
 
-#: src/libedataserver/e-webdav-session.c:3014
+#: src/libedataserver/e-webdav-session.c:3126
 #, c-format
 msgid "Expected multistatus response, but %d returned (%s)"
 msgstr "Pričakovan je odziv stanja, vrnjen pa je odziv %d (%s)"
 
-#: src/libedataserver/e-webdav-session.c:3051
+#: src/libedataserver/e-webdav-session.c:3163
 msgid "XML data does not have root node"
 msgstr "Podatki XML so brez korenskega vozlišča"
 
-#: src/libedataserver/e-webdav-session.c:3074
+#: src/libedataserver/e-webdav-session.c:3186
 #, c-format
 msgid "XML data doesn't have required structure (%s)"
 msgstr "Podatki XML nimajo ustrezne strukture (%s)"
 
-#: src/libedataserver/e-webdav-session.c:4138
+#: src/libedataserver/e-webdav-session.c:4250
 msgid "Failed to get access control list"
 msgstr "Pridobivanje seznama nadzora dostopa je spodletelo."
 
-#: src/libedataserver/e-webdav-session.c:4873
+#: src/libedataserver/e-webdav-session.c:4985
 msgid "Cannot store protected nor inherited Access Control Entry."
 msgstr ""
 "Ni mogoče shraniti niti zaščitene niti podedovane lastnosti dovoljenja za "
 "nadzor dostopa"
 
-#: src/libedataserver/e-webdav-session.c:4880
+#: src/libedataserver/e-webdav-session.c:4992
 msgid "Provided invalid principal kind for Access Control Entry."
 msgstr "Dodeljena je neveljavna vrsta dovoljenja za nadzor dostopa"
 
-#: src/libedataserver/e-webdav-session.c:4887
+#: src/libedataserver/e-webdav-session.c:4999
 msgid "Cannot store property-based Access Control Entry."
 msgstr "Ni mogoče shraniti lastnosti dovoljenja za nadzor dostopa"
 
-#: src/libedataserver/e-webdav-session.c:4894
+#: src/libedataserver/e-webdav-session.c:5006
 msgid "Access Control Entry can be only to Grant or Deny, but not None."
 msgstr ""
 "Dovoljenje za nadzor dostopa je lahko ali zavrni ali dovoli, ne pa prazno "
 "polje"
 
-#: src/libedataserver/e-webdav-session.c:4902
+#: src/libedataserver/e-webdav-session.c:5014
 msgid "Access Control Entry can be only to Grant or Deny, but not both."
 msgstr ""
 "Dovoljenje za nadzor dostopa je lahko ali zavrni ali dovoli, ne pa oboje "
 "hkrati"
 
-#: src/libedataserver/e-webdav-session.c:4961
+#: src/libedataserver/e-webdav-session.c:5073
 msgid "Access Control Entry privilege cannot be NULL."
 msgstr "Polje dovoljenja za nadzor dostopa ne sme biti prazno"
 
-#: src/libedataserver/e-webdav-session.c:5313
+#: src/libedataserver/e-webdav-session.c:5425
 msgid "Server did not return sync-token"
 msgstr "Odziv strežnika ne vključuje usklajevalnega žetona"
 
@@ -8734,55 +8643,55 @@ msgstr "Povpraševanje po poverilnicah preklicano"
 msgid "Source “%s” doesn’t support prompt for credentials"
 msgstr "Vir »%s« ne podpira poizvedbe po poverilnicah"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:402
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:410
 #, c-format
 msgid "Failed to obtain access token from address “%s”: %s"
 msgstr "Pridobivanje žetona za dostop do »%s« je spodletelo: %s"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:433
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:441
 msgid "Checking returned code"
 msgstr "Preverjanje vrnjene kode"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:433
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:441
 msgid "Requesting access token, please wait…"
 msgstr "Poteka preverjanje žetona za dostop ..."
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:526
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1123
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:534
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1132
 msgid "The address does not contain an authorization code for this sign-in."
 msgstr "Naslov ne vsebuje avtorizacijske kode za to prijavo."
 
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Address Book authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:744
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:752
 #, c-format
 msgid "%s Address Book authentication request"
 msgstr "%s zahteva overitev imenika"
 
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Calendar authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:749
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:757
 #, c-format
 msgid "%s Calendar authentication request"
 msgstr "%s zahteva overitev koledarja"
 
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Memo List authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:754
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:762
 #, c-format
 msgid "%s Memo List authentication request"
 msgstr "%s zahteva overitev seznama opomnikov"
 
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Task List authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:759
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:767
 #, c-format
 msgid "%s Task List authentication request"
 msgstr "%s zahteva overitev seznama nalog"
 
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Mail authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:765
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:773
 #, c-format
 msgid "%s Mail authentication request"
 msgstr "%s zahteva overitev elektronske pošte"
@@ -8790,7 +8699,7 @@ msgstr "%s zahteva overitev elektronske pošte"
 #. generic account prompt
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google account authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:770
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:778
 #, c-format
 msgid "%s account authentication request"
 msgstr "%s zahteva overitev računa"
@@ -8798,7 +8707,7 @@ msgstr "%s zahteva overitev računa"
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:784
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:792
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your "
@@ -8809,7 +8718,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:791
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:799
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your "
@@ -8820,7 +8729,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:798
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:806
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your mail "
@@ -8832,7 +8741,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:805
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:813
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your mail "
@@ -8844,7 +8753,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:812
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:820
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your memo "
@@ -8856,7 +8765,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:819
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:827
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your task "
@@ -8868,44 +8777,44 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:826
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:834
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your "
 "account “%s”."
 msgstr "Prijavite se v %s in sprejmite pogoje uporabe za dostop do »%s«."
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1266
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1275
 #, c-format
 msgid "Failed to open browser: %s"
 msgstr "Odpiranje brskalnika je spodletelo: %s"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1341
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1350
 msgid "_Copy URL"
 msgstr "Kopiraj _URL"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1343
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1374
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1352
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1383
 msgid "Open in _Browser"
 msgstr "Odpri v _brskalniku"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1360
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1369
 #, c-format
 msgid "Open with “%s”"
 msgstr "Odpri s programom »%s«"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1470
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1479
 #: src/libedataserverui/e-credentials-prompter-impl-password.c:335
 #: src/libedataserverui/e-trust-prompt.c:105
 #: src/libedataserverui/e-webdav-discover-widget.c:1138
 msgid "_Cancel"
 msgstr "_Prekliči"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1570
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1579
 msgid "URL:"
 msgstr "Naslov URL:"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1645
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1654
 msgid ""
 "Open the above URL in a browser and go through the OAuth2 wizard there. Copy "
 "the resulting authorization code, or the URL the OAuth2 wizard finished "
@@ -8914,16 +8823,16 @@ msgstr ""
 "Navedeni naslov URL in sledite overitvenemu čarovniku OAuth2. Kopirajte "
 "spodnjo overitveno kodo, da nadaljujete postopek preverjanja pristnosti."
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1682
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1691
 msgid "_Authorization code:"
 msgstr "_Overitvena koda:"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1695
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1704
 msgid "C_ontinue"
 msgstr "_Nadaljuj"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1903
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1904
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1912
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1913
 msgid "Preparing request, please wait…"
 msgstr "Priprava zahteve je v teku, počakajte ..."
 
@@ -9155,27 +9064,22 @@ msgid "Dismiss _All"
 msgstr "Opusti _vse"
 
 #: src/libedataserverui/e-reminders-widget.c:1898
-#: src/services/evolution-user-prompter/prompt-user-gtk.c:106
 msgid "_Dismiss"
 msgstr "_Opusti"
 
 #: src/libedataserverui/e-trust-prompt.c:104
-#: src/modules/trust-prompt/trust-prompt-gtk.c:116
 msgid "Certificate trust..."
 msgstr "Zaupanje varnosti potrdila ..."
 
 #: src/libedataserverui/e-trust-prompt.c:106
-#: src/modules/trust-prompt/trust-prompt-gtk.c:117
 msgid "_Reject"
 msgstr "_Zavrni"
 
 #: src/libedataserverui/e-trust-prompt.c:107
-#: src/modules/trust-prompt/trust-prompt-gtk.c:118
 msgid "Accept _Temporarily"
 msgstr "Sprejmi _začasno"
 
 #: src/libedataserverui/e-trust-prompt.c:108
-#: src/modules/trust-prompt/trust-prompt-gtk.c:119
 msgid "_Accept Permanently"
 msgstr "Sprejmi _trajno"
 
@@ -9196,14 +9100,12 @@ msgid "Permanently accept the certificate"
 msgstr "Trajno sprejmi potrdilo"
 
 #: src/libedataserverui/e-trust-prompt.c:206
-#: src/modules/trust-prompt/trust-prompt-gtk.c:156
 #, c-format
 msgid "SSL/TLS certificate for “%s” is not trusted. Do you wish to accept it?"
 msgstr ""
 "Potrdilo SSL/TLS za »%s« ni določeno kot varno. Ali ga vseeno želite prejeti?"
 
 #: src/libedataserverui/e-trust-prompt.c:228
-#: src/modules/trust-prompt/trust-prompt-gtk.c:171
 msgid "Reason:"
 msgstr "Vzrok:"
 
@@ -9212,12 +9114,10 @@ msgid "Detailed error:"
 msgstr "Podrobno sporočilo o napaki:"
 
 #: src/libedataserverui/e-trust-prompt.c:290
-#: src/modules/trust-prompt/module-trust-prompt.c:67
 msgid "The signing certificate authority is not known."
 msgstr "Podpisni pooblastitelj potrdil ni poznan."
 
 #: src/libedataserverui/e-trust-prompt.c:292
-#: src/modules/trust-prompt/module-trust-prompt.c:69
 msgid ""
 "The certificate does not match the expected identity of the site that it was "
 "retrieved from."
@@ -9225,17 +9125,14 @@ msgstr ""
 "Potrdilo ni skladno z istovetnostjo spletišča, s katerega je bilo to prejeto."
 
 #: src/libedataserverui/e-trust-prompt.c:294
-#: src/modules/trust-prompt/module-trust-prompt.c:71
 msgid "The certificate’s activation time is still in the future."
 msgstr "Čas dovoljene uporabe potrdila je še v prihodnosti."
 
 #: src/libedataserverui/e-trust-prompt.c:296
-#: src/modules/trust-prompt/module-trust-prompt.c:73
 msgid "The certificate has expired."
 msgstr "Potrdilo je poteklo."
 
 #: src/libedataserverui/e-trust-prompt.c:298
-#: src/modules/trust-prompt/module-trust-prompt.c:75
 msgid ""
 "The certificate has been revoked according to the connection’s certificate "
 "revocation list."
@@ -9243,7 +9140,6 @@ msgstr ""
 "Potrdilo je bilo preklicano glede na seznam preklicanih potrdil povezave."
 
 #: src/libedataserverui/e-trust-prompt.c:300
-#: src/modules/trust-prompt/module-trust-prompt.c:77
 msgid "The certificate’s algorithm is considered insecure."
 msgstr "Algoritem potrdila je obravnavan kot ne-varen."
 
@@ -9313,40 +9209,35 @@ msgstr "Koda: %u – nepričakovan odziv strežnika"
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:241
-#, c-format
 msgid "Failed to parse autodiscover response XML"
 msgstr "Razčlenjevanje samodejnega odgovora XML je spodletelo"
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:250
-#, c-format
 msgid "Failed to find Autodiscover element"
 msgstr "Iskanje predmeta samodejne zaznave je spodletelo"
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:262
-#, c-format
 msgid "Failed to find Response element"
 msgstr "Iskanje predmeta odziva je spodletelo"
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:274
-#, c-format
 msgid "Failed to find Account element"
 msgstr "Iskanje predmeta računa je spodletelo"
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:293
-#, c-format
 msgid "Failed to find ASUrl and OABUrl in autodiscover response"
 msgstr ""
 "Iskanje predmetov ASUrl in OABUrl v odzivu samodejne zaznave je spodletelo"
 
-#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1758
+#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1805
 msgid "Unable to connect to the GNOME Online Accounts service"
 msgstr "Povezava s storitvijo GNOME Online Accounts ni možna"
 
-#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1770
+#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1817
 #, c-format
 msgid ""
 "Cannot find a corresponding account in the org.gnome.OnlineAccounts service "
@@ -9355,14 +9246,13 @@ msgstr ""
 "Ustreznega računa v storitvi the org.gnome.OnlineAccounts, iz katerega bi "
 "lahko pridobili žeton dostopa za »%s«, ni mogoče najti."
 
-#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1820
+#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1867
 #, c-format
 msgid "Failed to obtain an access token for “%s”: "
 msgstr "Pridobivanje žetona za dostop do »%s« je spodletelo:"
 
 #: src/services/evolution-addressbook-factory/evolution-addressbook-factory.c:21
 #: src/services/evolution-calendar-factory/evolution-calendar-factory.c:23
-#: src/services/evolution-user-prompter/evolution-user-prompter.c:20
 msgid "Keep running after the last client is closed"
 msgstr "Nadaljuj izvajanje po končanju zadnjega podrejenega okna"
 
@@ -9674,62 +9564,5 @@ msgid "Failed to connect to source registry: %s\n"
 msgstr "Povezovanje z vpisnikom vira je spodletelo: %s\n"
 
 #: src/tools/list-sources/list-sources.c:433
-#, c-format
 msgid "No sources had been found\n"
 msgstr "Ni najdenih virov\n"
-
-#: src/services/evolution-source-registry/builtin/birthdays.source.desktop.in:3
-msgid "Birthdays & Anniversaries"
-msgstr "Rojstni dnevi in obletnice"
-
-#: src/services/evolution-source-registry/builtin/caldav-stub.source.desktop.in:3
-msgid "CalDAV"
-msgstr "CalDAV"
-
-#: src/services/evolution-source-registry/builtin/carddav-stub.source.desktop.in:3
-msgid "CardDAV"
-msgstr "CardDAV"
-
-#: src/services/evolution-source-registry/builtin/contacts-stub.source.desktop.in:3
-msgid "Contacts"
-msgstr "Stiki"
-
-#: src/services/evolution-source-registry/builtin/google-stub.source.desktop.in:3
-msgid "Google"
-msgstr "Google"
-
-#: src/services/evolution-source-registry/builtin/ldap-stub.source.desktop.in:3
-msgid "On LDAP Servers"
-msgstr "Na strežnikih LDAP"
-
-#: src/services/evolution-source-registry/builtin/local.source.desktop.in:4
-#: src/services/evolution-source-registry/builtin/local-stub.source.desktop.in:5
-msgid "On This Computer"
-msgstr "Na tem računalniku"
-
-#: src/services/evolution-source-registry/builtin/system-address-book.source.desktop.in:3
-#: src/services/evolution-source-registry/builtin/system-calendar.source.desktop.in:3
-#: src/services/evolution-source-registry/builtin/system-memo-list.source.desktop.in:3
-#: src/services/evolution-source-registry/builtin/system-task-list.source.desktop.in:3
-msgid "Personal"
-msgstr "Osebno"
-
-#: src/services/evolution-source-registry/builtin/system-proxy.source.desktop.in:3
-msgid "Default Proxy Settings"
-msgstr "Privzete nastavitve posredniškega strežnika"
-
-#: src/services/evolution-source-registry/builtin/vfolder.source.desktop.in:4
-msgid "Search Folders"
-msgstr "Iskalne mape"
-
-#: src/services/evolution-source-registry/builtin/weather-stub.source.desktop.in:3
-msgid "Weather"
-msgstr "Vreme"
-
-#: src/services/evolution-source-registry/builtin/webcal-stub.source.desktop.in:3
-msgid "On The Web"
-msgstr "Na spletu"
-
-#: src/services/evolution-source-registry/builtin/webdav-notes-stub.source.desktop.in:3
-msgid "WebDAV Notes"
-msgstr "Opombe WebDAV"
