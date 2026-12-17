@@ -13,8 +13,8 @@ msgstr ""
 "Project-Id-Version: evolution-data-server\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/evolution-data-server/is"
 "sues/\n"
-"POT-Creation-Date: 2026-10-21 09:55+0000\n"
-"PO-Revision-Date: 2026-10-23 20:59+0300\n"
+"POT-Creation-Date: 2026-12-11 09:51+0000\n"
+"PO-Revision-Date: 2026-12-17 20:45+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -37,24 +37,24 @@ msgstr "Річниця"
 msgid "Given URL “%s” doesn’t reference CardDAV address book"
 msgstr "Вказана адреса, «%s» не є адресою адресної книги CardDAV"
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1822
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:1753
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1833
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:2518
 #: src/calendar/backends/webdav-notes/e-cal-backend-webdav-notes.c:988
 msgid "Server didn’t return object’s href"
 msgstr "Сервер не повернув посилання об'єкта"
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1824
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:1755
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1835
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:2520
 #: src/calendar/backends/webdav-notes/e-cal-backend-webdav-notes.c:990
 msgid "Server didn’t return object’s ETag"
 msgstr "Сервер не повернув ETag об'єкта"
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1826
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1837
 msgid "Received object is not a valid vCard"
 msgstr "Отриманий об'єкт не є коректною vCard"
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1948
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:1925
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1959
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:2693
 #: src/calendar/backends/webdav-notes/e-cal-backend-webdav-notes.c:1273
 #, c-format
 msgid ""
@@ -66,7 +66,7 @@ msgstr ""
 "пошкоджений. Ви можете спробувати вилучити його і перезапустити фонові "
 "процеси evolution-data-server. Файл кешу: %s"
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1954
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1965
 msgid "Object to save is not a valid vCard"
 msgstr "Об'єкт для збереження не є коректною візитною карткою vCard"
 
@@ -91,7 +91,6 @@ msgid "No UID in the contact"
 msgstr "Немає UID у контакті"
 
 #: src/addressbook/backends/file/e-book-backend-file.c:1057
-#, c-format
 msgid "Conflicting UIDs found in added contacts"
 msgstr "У доданих контактах виявлено конфлікт UID"
 
@@ -181,16 +180,16 @@ msgstr "Не вдалося перейменувати стару базу да�
 #: src/calendar/libedata-cal/e-cal-cache.c:1827
 #: src/camel/camel-filter-driver.c:1843 src/camel/camel-filter-driver.c:1978
 #: src/camel/camel-gpg-context.c:3232
-#: src/camel/providers/imapx/camel-imapx-server.c:3486
-#: src/camel/providers/imapx/camel-imapx-server.c:3492
-#: src/camel/providers/imapx/camel-imapx-server.c:3502
-#: src/camel/providers/imapx/camel-imapx-server.c:3514
+#: src/camel/providers/imapx/camel-imapx-server.c:3461
+#: src/camel/providers/imapx/camel-imapx-server.c:3467
+#: src/camel/providers/imapx/camel-imapx-server.c:3477
+#: src/camel/providers/imapx/camel-imapx-server.c:3489
 #: src/camel/providers/nntp/camel-nntp-store.c:410
 #: src/libebackend/e-server-side-source.c:504 src/libedataserver/e-client.c:172
 #: src/libedataserver/e-soup-session.c:1129
-#: src/libedataserver/e-soup-session.c:2245
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:404
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1266
+#: src/libedataserver/e-soup-session.c:2247
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:412
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1275
 #: src/libedataserverui/e-reminders-widget.c:2278
 #: src/tools/list-sources/list-sources.c:417
 msgid "Unknown error"
@@ -1068,12 +1067,10 @@ msgstr "Не вдалося з'єднатись з  «%s»"
 
 #: src/addressbook/libebook/e-book-client-view.c:978
 #: src/calendar/libecal/e-cal-client-view.c:656
-#, c-format
 msgid "Client disappeared"
 msgstr "Клієнт зникнув"
 
 #: src/addressbook/libedata-book/e-book-backend.c:3388
-#, c-format
 msgid "Addressbook backend does not support cursors"
 msgstr "У модулі обробки адресних книг не передбачено підтримки курсорів"
 
@@ -1092,7 +1089,6 @@ msgstr "Помилка аналізу регулярного виразу"
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:1536
 #: src/addressbook/libedata-book/e-book-cache.c:4859
 #: src/addressbook/libedata-book/e-book-sqlite.c:1896 src/camel/camel-db.c:843
-#, c-format
 msgid "Insufficient memory"
 msgstr "Недостатньо пам'яті"
 
@@ -1114,7 +1110,6 @@ msgstr ""
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:3051
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4152
-#, c-format
 msgid ""
 "Full search_contacts are not stored in cache. vcards cannot be returned."
 msgstr ""
@@ -1125,17 +1120,14 @@ msgstr ""
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4376
 #: src/addressbook/libedata-book/e-book-cache.c:3557
 #: src/addressbook/libedata-book/e-book-sqlite.c:5927
-#, c-format
 msgid "Query contained unsupported elements"
 msgstr "Запит містить непідтримувані елементи"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4287
-#, c-format
 msgid "Invalid Query"
 msgstr "Некоректний запит"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4311
-#, c-format
 msgid ""
 "Full search_contacts are not stored in cache. Hence only summary query is "
 "supported."
@@ -1147,12 +1139,10 @@ msgstr ""
 #: src/addressbook/libedata-book/e-data-book.c:855
 #: src/calendar/libedata-cal/e-data-cal.c:1134
 #: src/libedataserver/e-client.c:159
-#, c-format
 msgid "Invalid query"
 msgstr "Некоректний запит"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4423
-#, c-format
 msgid ""
 "Full vcards are not stored in cache. Hence only summary query is supported."
 msgstr ""
@@ -1166,31 +1156,26 @@ msgstr "Не вдалося вилучити файл бази даних: ко�
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6035
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6435
-#, c-format
 msgid "Only summary queries are supported by EbSdbCursor"
 msgstr "EbSdbCursor підтримує тільки запити за зведеннями"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6042
-#, c-format
 msgid "At least one sort field must be specified to use an EbSdbCursor"
 msgstr ""
 "Для використання EbSdbCursor повинно бути вказано принаймні одне поле "
 "сортування"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6056
-#, c-format
 msgid "Cannot sort by a field that is not in the summary"
 msgstr "Неможливо відсортувати по полю, яке не є зведенням"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6063
-#, c-format
 msgid "Cannot sort by a field which may have multiple values"
 msgstr "Неможливо відсортувати по полю, яке має декілька значень"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6196
 #: src/addressbook/libedata-book/e-book-cache.c:6190
 #: src/addressbook/libedata-book/e-book-sqlite.c:8225
-#, c-format
 msgid ""
 "Tried to step a cursor in reverse, but cursor is already at the beginning of "
 "the contact list"
@@ -1201,7 +1186,6 @@ msgstr ""
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6204
 #: src/addressbook/libedata-book/e-book-cache.c:6197
 #: src/addressbook/libedata-book/e-book-sqlite.c:8233
-#, c-format
 msgid ""
 "Tried to step a cursor forwards, but cursor is already at the end of the "
 "contact list"
@@ -1243,7 +1227,7 @@ msgstr "Не вдалося відкрити базу даних %s: %s"
 #: src/calendar/libedata-cal/e-cal-cache.c:2939
 #: src/calendar/libedata-cal/e-cal-cache.c:3002
 #: src/calendar/libedata-cal/e-cal-cache.c:3173
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:1424
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:1426
 #: src/libebackend/e-cache.c:1358 src/libebackend/e-cache.c:2334
 #: src/libebackend/e-cache.c:2374
 #, c-format
@@ -1295,7 +1279,7 @@ msgid "Received object for UID “%s” is invalid"
 msgstr "Отриманий об'єкт для UID «%s» недійсний"
 
 #: src/addressbook/libedata-book/e-book-meta-backend.c:1319
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:1372
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:1374
 msgid ""
 "Refresh skipped due to enabled Power Saver mode. Disable Power Saver mode "
 "and repeat the action."
@@ -1304,14 +1288,14 @@ msgstr ""
 "енергозаощадження і повторіть дію."
 
 #: src/addressbook/libedata-book/e-book-meta-backend.c:1325
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:1378
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:1380
 msgid "Refresh skipped due to being disabled on metered network."
 msgstr ""
 "Оновлення пропущено, оскільки його вимкнено у мережах з обліком даних."
 
 #: src/addressbook/libedata-book/e-book-meta-backend.c:2042
 #: src/addressbook/libedata-book/e-book-meta-backend.c:2541
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:3435
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:3437
 #, c-format
 msgid "Failed to create cache “%s”:"
 msgstr "Не вдалося створити кеш «%s»:"
@@ -1412,12 +1396,12 @@ msgstr "Версія розсинхронізувалася під час пер
 msgid "Alphabetic index was set for incorrect locale"
 msgstr "Алфавітний індекс був встановлений для нечинної локалі"
 
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:347
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:786
 #, c-format
 msgid "Given URL “%s” doesn’t reference CalDAV calendar"
 msgstr "Наданий URL «%s» не посилається на календар CalDAV"
 
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:2479
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:3254
 msgid "Failed to parse response data"
 msgstr "Не вдалося проаналізувати дані відповіді"
 
@@ -1460,24 +1444,24 @@ msgstr "Не вдалося зберегти дані календаря: неп
 msgid "Cannot save calendar data"
 msgstr "Не вдалося зберегти дані календаря"
 
-#: src/calendar/backends/file/e-cal-backend-file.c:1190
-#: src/calendar/backends/file/e-cal-backend-file.c:1319
+#: src/calendar/backends/file/e-cal-backend-file.c:1213
+#: src/calendar/backends/file/e-cal-backend-file.c:1342
 #, c-format
 msgid "Cannot parse ICS file “%s”"
 msgstr "Не вдалося обробити файл ICS «%s»"
 
-#: src/calendar/backends/file/e-cal-backend-file.c:1201
-#: src/calendar/backends/file/e-cal-backend-file.c:1330
+#: src/calendar/backends/file/e-cal-backend-file.c:1224
+#: src/calendar/backends/file/e-cal-backend-file.c:1353
 #, c-format
 msgid "File “%s” is not a VCALENDAR component"
 msgstr "Файл «%s» не є компонентом VCALENDAR"
 
 #. FIXME This should be doable once all the recurid stuff is done
-#: src/calendar/backends/file/e-cal-backend-file.c:3765
-#: src/calendar/backends/file/e-cal-backend-file.c:3771
-#: src/calendar/backends/file/e-cal-backend-file.c:3777
-#: src/calendar/backends/file/e-cal-backend-file.c:3804
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:2641
+#: src/calendar/backends/file/e-cal-backend-file.c:3788
+#: src/calendar/backends/file/e-cal-backend-file.c:3794
+#: src/calendar/backends/file/e-cal-backend-file.c:3800
+#: src/calendar/backends/file/e-cal-backend-file.c:3827
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:2643
 msgid "Unsupported method"
 msgstr "Непідтримуваний метод"
 
@@ -1491,12 +1475,10 @@ msgid "Malformed URI “%s”: %s"
 msgstr "Помилкове форматування адреси «%s»: %s"
 
 #: src/calendar/backends/http/e-cal-backend-http.c:432
-#, c-format
 msgid "Bad file format."
 msgstr "Неправильний формат файлу."
 
 #: src/calendar/backends/http/e-cal-backend-http.c:441
-#, c-format
 msgid "Not a calendar."
 msgstr "Не є календарем."
 
@@ -2547,14 +2529,14 @@ msgstr[1] "%d секунди"
 msgstr[2] "%d секунд"
 msgstr[3] "%d секунда"
 
-#: src/calendar/libecal/e-reminder-watcher.c:3281
+#: src/calendar/libecal/e-reminder-watcher.c:3388
 msgid "No Summary"
 msgstr "Немає резюме"
 
 #. Translators: The first %s is replaced with the time string,
 #. the second %s with a duration, and the third %s with an event location,
 #. making it something like: "24.1.2018 10:30 (30 minutes) Meeting room A1"
-#: src/calendar/libecal/e-reminder-watcher.c:3297
+#: src/calendar/libecal/e-reminder-watcher.c:3404
 #, c-format
 msgctxt "overdue"
 msgid "%s (%s) %s"
@@ -2563,7 +2545,7 @@ msgstr "%s (%s) %s"
 #. Translators: The first %s is replaced with the time string,
 #. the second %s with a duration, making is something like:
 #. "24.1.2018 10:30 (30 minutes)"
-#: src/calendar/libecal/e-reminder-watcher.c:3302
+#: src/calendar/libecal/e-reminder-watcher.c:3409
 #, c-format
 msgctxt "overdue"
 msgid "%s (%s)"
@@ -2572,7 +2554,7 @@ msgstr "%s (%s)"
 #. Translators: The first %s is replaced with the time string,
 #. the second %s with an event location, making it something like:
 #. "24.1.2018 10:30 Meeting room A1"
-#: src/calendar/libecal/e-reminder-watcher.c:3307
+#: src/calendar/libecal/e-reminder-watcher.c:3414
 #, c-format
 msgctxt "overdue"
 msgid "%s %s"
@@ -2724,7 +2706,7 @@ msgid "Received object for UID “%s” doesn’t contain any expected component
 msgstr ""
 "Отриманий об'єкт для UID «%s» не містить жодного очікуваного компонента"
 
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:1929
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:1931
 msgid ""
 "Cannot modify all instances from a detached instance. Modify a series "
 "instance instead."
@@ -2732,7 +2714,7 @@ msgstr ""
 "Неможливо змінювати усі екземпляри з від'єднаного екземпляра. Замість цього, "
 "слід вносити зміни до екземпляра послідовності."
 
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:4334
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:4336
 msgid "attachment.dat"
 msgstr "attachment.dat"
 
@@ -2807,22 +2789,18 @@ msgid "Could not add calendar time zone: "
 msgstr "Не вдалося додати часовий пояс календаря: "
 
 #: src/camel/camel-cipher-context.c:209
-#, c-format
 msgid "Signing is not supported by this cipher"
 msgstr "Підписування не підтримується цим шифром"
 
 #: src/camel/camel-cipher-context.c:222
-#, c-format
 msgid "Verifying is not supported by this cipher"
 msgstr "Перевірка не підтримується цим шифром"
 
 #: src/camel/camel-cipher-context.c:238
-#, c-format
 msgid "Encryption is not supported by this cipher"
 msgstr "Шифрування не підтримується цим шифром"
 
 #: src/camel/camel-cipher-context.c:252
-#, c-format
 msgid "Decryption is not supported by this cipher"
 msgstr "Розшифрування не підтримується цим шифром"
 
@@ -2839,7 +2817,6 @@ msgid "Decrypting message"
 msgstr "Повідомлення розшифровується"
 
 #: src/camel/camel-data-cache.c:233
-#, c-format
 msgid "Unable to create cache path"
 msgstr "Не вдалося створити шлях до кеша"
 
@@ -2906,12 +2883,10 @@ msgid "Error executing filter: %s: %s"
 msgstr "Помилка виконання фільтра: %s: %s"
 
 #: src/camel/camel-filter-driver.c:1753
-#, c-format
 msgid "Unable to open spool folder"
 msgstr "Не вдалося відкрити буферну теку"
 
 #: src/camel/camel-filter-driver.c:1765
-#, c-format
 msgid "Unable to process spool folder"
 msgstr "Не вдалося обробити буферну теку"
 
@@ -3028,19 +3003,19 @@ msgstr[1] "Фільтруємо нові повідомлення у «%s : %s»
 msgstr[2] "Фільтруємо нові повідомлення у «%s : %s»"
 msgstr[3] "Фільтруємо нове повідомлення у «%s : %s»"
 
-#: src/camel/camel-folder.c:1282
+#: src/camel/camel-folder.c:1283
 #: src/camel/providers/local/camel-maildir-folder.c:319
 msgid "Moving messages"
 msgstr "Переміщення повідомлень"
 
-#: src/camel/camel-folder.c:1285
+#: src/camel/camel-folder.c:1286
 msgid "Copying messages"
 msgstr "Копіювання повідомлень"
 
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:1330
+#: src/camel/camel-folder.c:1331
 #, c-format
 msgid "Quota information not supported for folder “%s : %s”"
 msgstr "Для теки «%s : %s» не передбачено підтримки даних щодо квоти"
@@ -3048,24 +3023,24 @@ msgstr "Для теки «%s : %s» не передбачено підтримк
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:1432
+#: src/camel/camel-folder.c:1433
 #, c-format
 msgid "Filtering folder “%s : %s”"
 msgstr "Фільтруємо теку «%s : %s»"
 
-#: src/camel/camel-folder.c:1534
+#: src/camel/camel-folder.c:1535
 msgid "Cannot get message headers, local message file not found"
 msgstr ""
 "Не вдалося отримати заголовки повідомлення, локальний файл повідомлення не "
 "знайдено"
 
-#: src/camel/camel-folder.c:1550
+#: src/camel/camel-folder.c:1551
 msgid "Cannot search message headers remotely, not supported"
 msgstr ""
 "Не вдалося виконати пошук заголовків повідомлень віддалено, підтримки не "
 "передбачено"
 
-#: src/camel/camel-folder.c:1648
+#: src/camel/camel-folder.c:1649
 msgid "Cannot search message bodies remotely, not supported"
 msgstr ""
 "Не вдалося виконати пошук вмісту повідомлень віддалено, підтримки не "
@@ -3074,7 +3049,7 @@ msgstr ""
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:3407
+#: src/camel/camel-folder.c:3408
 #, c-format
 msgid "Expunging folder “%s : %s”"
 msgstr "Знищення теки «%s : %s»"
@@ -3082,7 +3057,7 @@ msgstr "Знищення теки «%s : %s»"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:3542
+#: src/camel/camel-folder.c:3543
 #, c-format
 msgid "Retrieving message “%s” in “%s : %s”"
 msgstr "Отримання повідомлення «%s» у «%s : %s»"
@@ -3090,7 +3065,7 @@ msgstr "Отримання повідомлення «%s» у «%s : %s»"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:3767
+#: src/camel/camel-folder.c:3768
 #, c-format
 msgid "Retrieving quota information for “%s : %s”"
 msgstr "Отримання відомостей про квоту для «%s : %s»"
@@ -3098,7 +3073,7 @@ msgstr "Отримання відомостей про квоту для «%s : 
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:4067
+#: src/camel/camel-folder.c:4068
 #, c-format
 msgid "Refreshing folder “%s : %s”"
 msgstr "Оновлюємо теку «%s : %s»"
@@ -3106,99 +3081,99 @@ msgstr "Оновлюємо теку «%s : %s»"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder-summary.c:1887
+#: src/camel/camel-folder-summary.c:1894
 #, c-format
 msgid "Release unused memory for folder “%s : %s”"
 msgstr "Звільнення невикористаної пам'яті для теки «%s : %s»"
 
-#: src/camel/camel-folder-summary.c:2078
+#: src/camel/camel-folder-summary.c:2076
 msgid "Failed to load folder summary from the database"
 msgstr "Не вдалося завантажити резюме теки з бази даних"
 
-#: src/camel/camel-folder-view.c:2253 src/camel/camel-folder-view.c:2326
+#: src/camel/camel-folder-view.c:2234 src/camel/camel-folder-view.c:2307
 msgid "Older"
 msgstr "Старіше"
 
-#: src/camel/camel-folder-view.c:2256
+#: src/camel/camel-folder-view.c:2237
 msgid "Future"
 msgstr "Майбутнє"
 
-#: src/camel/camel-folder-view.c:2274
+#: src/camel/camel-folder-view.c:2255
 msgid "Today"
 msgstr "Сьогодні"
 
-#: src/camel/camel-folder-view.c:2276 src/camel/camel-folder-view.c:2285
+#: src/camel/camel-folder-view.c:2257 src/camel/camel-folder-view.c:2266
 msgid "Yesterday"
 msgstr "Вчора"
 
-#: src/camel/camel-folder-view.c:2278 src/camel/camel-folder-view.c:2289
+#: src/camel/camel-folder-view.c:2259 src/camel/camel-folder-view.c:2270
 msgid "Last 7 Days"
 msgstr "Попередні 7 днів"
 
-#: src/camel/camel-folder-view.c:2280
+#: src/camel/camel-folder-view.c:2261
 msgid "This Month"
 msgstr "Цього місяця"
 
-#: src/camel/camel-folder-view.c:2300
+#: src/camel/camel-folder-view.c:2281
 msgid "Last Month"
 msgstr "Попередній місяць"
 
-#: src/camel/camel-folder-view.c:2305
+#: src/camel/camel-folder-view.c:2286
 msgctxt "group-label"
 msgid "January"
 msgstr "Січень"
 
-#: src/camel/camel-folder-view.c:2306
+#: src/camel/camel-folder-view.c:2287
 msgctxt "group-label"
 msgid "February"
 msgstr "Лютий"
 
-#: src/camel/camel-folder-view.c:2307
+#: src/camel/camel-folder-view.c:2288
 msgctxt "group-label"
 msgid "March"
 msgstr "Березень"
 
-#: src/camel/camel-folder-view.c:2308
+#: src/camel/camel-folder-view.c:2289
 msgctxt "group-label"
 msgid "April"
 msgstr "Квітень"
 
-#: src/camel/camel-folder-view.c:2309
+#: src/camel/camel-folder-view.c:2290
 msgctxt "group-label"
 msgid "May"
 msgstr "Травень"
 
-#: src/camel/camel-folder-view.c:2310
+#: src/camel/camel-folder-view.c:2291
 msgctxt "group-label"
 msgid "June"
 msgstr "Червень"
 
-#: src/camel/camel-folder-view.c:2311
+#: src/camel/camel-folder-view.c:2292
 msgctxt "group-label"
 msgid "July"
 msgstr "Липень"
 
-#: src/camel/camel-folder-view.c:2312
+#: src/camel/camel-folder-view.c:2293
 msgctxt "group-label"
 msgid "August"
 msgstr "Серпень"
 
-#: src/camel/camel-folder-view.c:2313
+#: src/camel/camel-folder-view.c:2294
 msgctxt "group-label"
 msgid "September"
 msgstr "Вересень"
 
-#: src/camel/camel-folder-view.c:2314
+#: src/camel/camel-folder-view.c:2295
 msgctxt "group-label"
 msgid "October"
 msgstr "Жовтень"
 
-#: src/camel/camel-folder-view.c:2315
+#: src/camel/camel-folder-view.c:2296
 msgctxt "group-label"
 msgid "November"
 msgstr "Листопад"
 
-#: src/camel/camel-folder-view.c:2316
+#: src/camel/camel-folder-view.c:2297
 msgctxt "group-label"
 msgid "December"
 msgstr "Грудень"
@@ -3232,12 +3207,10 @@ msgstr ""
 "%s"
 
 #: src/camel/camel-gpg-context.c:1306
-#, c-format
 msgid "Failed to parse gpg userid hint."
 msgstr "Не вдалося проаналізувати підказку gpg userid."
 
 #: src/camel/camel-gpg-context.c:1331 src/camel/camel-gpg-context.c:1346
-#, c-format
 msgid "Failed to parse gpg passphrase request."
 msgstr "Не вдалося проаналізувати запит паролю gpg."
 
@@ -3275,12 +3248,10 @@ msgstr ""
 #: src/camel/camel-gpg-context.c:1426 src/camel/camel-net-utils.c:510
 #: src/camel/providers/nntp/camel-nntp-summary.c:404
 #: src/libedataserver/e-client.c:145
-#, c-format
 msgid "Cancelled"
 msgstr "Скасовано"
 
 #: src/camel/camel-gpg-context.c:1448
-#, c-format
 msgid "Failed to unlock secret key: 3 bad passphrases given."
 msgstr "Не вдалося відкрити секретний ключ: отримано 3 неправильних пароля."
 
@@ -3290,7 +3261,6 @@ msgid "Unexpected response from GnuPG: %s"
 msgstr "Неочікувана відповідь від GnuPG: %s"
 
 #: src/camel/camel-gpg-context.c:1578
-#, c-format
 msgid "Failed to encrypt: No valid recipients specified."
 msgstr "Не вдалося зашифрувати: не визначені коректні отримувачі."
 
@@ -3371,7 +3341,6 @@ msgstr "Не вдалося виконати gpg."
 #: src/camel/camel-gpg-context.c:2742 src/camel/camel-gpg-context.c:2762
 #: src/camel/camel-smime-context.c:1177 src/camel/camel-smime-context.c:1191
 #: src/camel/camel-smime-context.c:1203
-#, c-format
 msgid "Cannot verify message signature: Incorrect message format"
 msgstr ""
 "Не вдалося перевірити підпис повідомлення: неправильний формат повідомлення"
@@ -3386,18 +3355,15 @@ msgstr "Не вдалося створити шифровані дані: "
 
 #: src/camel/camel-gpg-context.c:3121 src/camel/camel-gpg-context.c:3130
 #: src/camel/camel-gpg-context.c:3155
-#, c-format
 msgid "Cannot decrypt message: Incorrect message format"
 msgstr ""
 "Не вдалося розшифрувати повідомлення: неправильний формат повідомлення"
 
 #: src/camel/camel-gpg-context.c:3143
-#, c-format
 msgid "Failed to decrypt MIME part: protocol error"
 msgstr "Не вдалося декодувати секцію MIME: помилка протоколу"
 
 #: src/camel/camel-gpg-context.c:3226
-#, c-format
 msgid "Failed to decrypt MIME part: Secret key not found"
 msgstr "Не вдалося декодувати секцію MIME: не знайдено секретний ключ"
 
@@ -3526,18 +3492,15 @@ msgstr "Помилка копіювання тимчасового поштов�
 
 #: src/camel/camel-multipart-signed.c:277
 #: src/camel/camel-multipart-signed.c:430
-#, c-format
 msgid "No content available"
 msgstr "Опис недоступний"
 
 #: src/camel/camel-multipart-signed.c:285
 #: src/camel/camel-multipart-signed.c:438
-#, c-format
 msgid "No signature available"
 msgstr "Підпис недоступний"
 
 #: src/camel/camel-multipart-signed.c:842
-#, c-format
 msgid "parse error"
 msgstr "помилка обробки"
 
@@ -3647,7 +3610,6 @@ msgid "This option will connect to the server using an anonymous login."
 msgstr "З'єднуватись з сервером анонімно (anonymous)."
 
 #: src/camel/camel-sasl-anonymous.c:57
-#, c-format
 msgid "Authentication failed."
 msgstr "Збій автентифікації."
 
@@ -3704,32 +3666,26 @@ msgstr ""
 "сервер його підтримує."
 
 #: src/camel/camel-sasl-digest-md5.c:835
-#, c-format
 msgid "Server challenge too long (>2048 octets)"
 msgstr "Відповідь сервера надто довга (>2048 байт)"
 
 #: src/camel/camel-sasl-digest-md5.c:846
-#, c-format
 msgid "Server challenge invalid\n"
 msgstr "Неправильна відповідь сервера\n"
 
 #: src/camel/camel-sasl-digest-md5.c:854
-#, c-format
 msgid "Server challenge contained invalid “Quality of Protection” token"
 msgstr "Відповідь сервера містить некоректний ключ «Якість захисту»"
 
 #: src/camel/camel-sasl-digest-md5.c:887
-#, c-format
 msgid "Server response did not contain authorization data"
 msgstr "Відповідь сервера не містить інформації про авторизацію"
 
 #: src/camel/camel-sasl-digest-md5.c:908
-#, c-format
 msgid "Server response contained incomplete authorization data"
 msgstr "Відповідь сервера містить неповну інформацію про авторизацію"
 
 #: src/camel/camel-sasl-digest-md5.c:921
-#, c-format
 msgid "Server response does not match"
 msgstr "Неправильна відповідь сервера"
 
@@ -3818,7 +3774,6 @@ msgstr "Термін дії вказаних мандатів закінчивс
 #: src/camel/camel-sasl-gssapi.c:224 src/camel/camel-sasl-gssapi.c:428
 #: src/camel/camel-sasl-gssapi.c:478 src/camel/camel-sasl-gssapi.c:495
 #: src/camel/providers/smtp/camel-smtp-transport.c:850
-#, c-format
 msgid "Bad authentication response from server."
 msgstr "Неправильна автентифікація від сервера."
 
@@ -3838,7 +3793,6 @@ msgstr ""
 "«Налаштуваннях» і додайте обліковий запис Kerberos. Повідомлена помилка: %s"
 
 #: src/camel/camel-sasl-gssapi.c:507
-#, c-format
 msgid "Unsupported security layer."
 msgstr "Не підтримуваний тип захисту."
 
@@ -3851,7 +3805,6 @@ msgid "This option will connect to the server using a simple password."
 msgstr "З'єднуватись с сервером використовуючи нешифрований пароль."
 
 #: src/camel/camel-sasl-login.c:88
-#, c-format
 msgid "Unknown authentication state."
 msgstr "Невідомий стан автентифікації."
 
@@ -3885,7 +3838,6 @@ msgid "POP Source UID"
 msgstr "UID джерела POP"
 
 #: src/camel/camel-sasl-popb4smtp.c:78
-#, c-format
 msgid "POP Before SMTP authentication using an unknown transport"
 msgstr "Розпізнавання POP до SMTP використовує невідомий транспорт"
 
@@ -3964,7 +3916,7 @@ msgid "Invalid GType registered for protocol “%s”"
 msgstr "Неправильний зареєстрований GType для протоколу «%s»"
 
 #: src/camel/camel-session.c:532
-#: src/camel/providers/imapx/camel-imapx-server.c:3407
+#: src/camel/providers/imapx/camel-imapx-server.c:3382
 #: src/camel/providers/pop3/camel-pop3-store.c:292
 #: src/camel/providers/pop3/camel-pop3-store.c:901
 #: src/camel/providers/smtp/camel-smtp-transport.c:687
@@ -4913,12 +4865,10 @@ msgid "Certificate import failed"
 msgstr "Помилка при імпортуванні сертифікату"
 
 #: src/camel/camel-smime-context.c:763
-#, c-format
 msgid "Certificate is the only message, cannot verify certificates"
 msgstr "У повідомленні лише сертифікати, не вдалось перевірити сертифікат"
 
 #: src/camel/camel-smime-context.c:765
-#, c-format
 msgid "Certificate is the only message, certificates imported and verified"
 msgstr ""
 "У повідомленні лише сертифікати, сертифікати імпортовані та перевірені"
@@ -4993,43 +4943,43 @@ msgstr "Не вдалося додати дані у шифратор"
 msgid "S/MIME Decrypt: No encrypted content found"
 msgstr "S/MIME дешифрування: не знайдено контекст шифрування"
 
-#: src/camel/camel-store.c:1582
+#: src/camel/camel-store.c:1589
 #, c-format
 msgid "Opening folder “%s”"
 msgstr "Відкриття теки «%s»"
 
-#: src/camel/camel-store.c:1887
+#: src/camel/camel-store.c:1895
 #, c-format
 msgid "Scanning folders in “%s”"
 msgstr "Сканування тек у %s"
 
-#: src/camel/camel-store.c:1915 src/camel/camel-store.c:1960
+#: src/camel/camel-store.c:1923 src/camel/camel-store.c:1968
 #: src/camel/camel-vtrash-folder.c:35
 msgid "Trash"
 msgstr "Смітник"
 
-#: src/camel/camel-store.c:1929 src/camel/camel-store.c:1977
+#: src/camel/camel-store.c:1937 src/camel/camel-store.c:1985
 #: src/camel/camel-vtrash-folder.c:37
 msgid "Junk"
 msgstr "Спам"
 
-#: src/camel/camel-store.c:2582
+#: src/camel/camel-store.c:2590
 #, c-format
 msgid "Cannot create folder: %s: folder exists"
 msgstr "Не вдалося створити теку: %s тека вже існує"
 
-#: src/camel/camel-store.c:2589
+#: src/camel/camel-store.c:2597
 #, c-format
 msgid "Creating folder “%s”"
 msgstr "Створення теки «%s»"
 
-#: src/camel/camel-store.c:2767
+#: src/camel/camel-store.c:2775
 #: src/camel/providers/local/camel-maildir-store.c:334
 #, c-format
 msgid "Cannot delete folder: %s: Invalid operation"
 msgstr "Не вдалося вилучити теку: %s: недопустима операція"
 
-#: src/camel/camel-store.c:2958
+#: src/camel/camel-store.c:2966
 #: src/camel/providers/local/camel-maildir-store.c:908
 #, c-format
 msgid "Cannot rename folder: %s: Invalid operation"
@@ -5121,7 +5071,6 @@ msgstr "Для CamelHttpStream підтримується тільки пере�
 
 #: src/camel/camel-stream-process.c:267
 #: src/camel/providers/smtp/camel-smtp-transport.c:738
-#, c-format
 msgid "Connection cancelled"
 msgstr "З'єднання скасовано"
 
@@ -5150,8 +5099,7 @@ msgstr "Не вдалося обробити адресу «%s»"
 msgid "Updating search folder “%s”"
 msgstr "Оновлення теки пошуку «%s»"
 
-#: src/camel/camel-vee-folder.c:1222 src/camel/camel-vee-folder.c:1348
-#, c-format
+#: src/camel/camel-vee-folder.c:1232 src/camel/camel-vee-folder.c:1358
 msgid "Cannot copy or move messages into a Virtual Folder"
 msgstr ""
 "Не вдалося скопіювати або перемістити повідомлення до віртуальної теки"
@@ -5160,17 +5108,17 @@ msgstr ""
 #. is replaced with an account name and the third “%s” is replaced with a full
 #. path name. The spaces around “:” are intentional, as the whole “%s : %s” is
 #. meant as an absolute identification of the folder.
-#: src/camel/camel-vee-folder.c:1259
+#: src/camel/camel-vee-folder.c:1269
 #, c-format
 msgid "No such message %s in “%s : %s”"
 msgstr "Немає повідомлення %s у «%s : %s»"
 
-#: src/camel/camel-vee-folder.c:1324
+#: src/camel/camel-vee-folder.c:1334
 #, c-format
 msgid "Error storing “%s”: "
 msgstr "Помилка при збереженні «%s»: "
 
-#: src/camel/camel-vee-folder.c:1432
+#: src/camel/camel-vee-folder.c:1442
 msgid "Automatically _update on change in source folders"
 msgstr "Автоматично _оновлювати при зміні тек-джерел"
 
@@ -5192,46 +5140,44 @@ msgstr "Не вдалося скопіювати повідомлення у т�
 msgid "Cannot copy messages to the Junk folder"
 msgstr "Не вдалося скопіювати повідомлення у теку \"Спам\""
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:971
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:974
 #, c-format
 msgid "You must be working online to complete this operation (%s)"
 msgstr "Для завершення цієї операції необхідне підключення до мережі (%s)"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:979
-#: src/camel/providers/imapx/camel-imapx-server.c:3579
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:982
+#: src/camel/providers/imapx/camel-imapx-server.c:3554
 #: src/camel/providers/nntp/camel-nntp-store.c:339
 #: src/camel/providers/nntp/camel-nntp-store.c:1341
 #: src/camel/providers/nntp/camel-nntp-store.c:2154
 #: src/camel/providers/nntp/camel-nntp-store.c:2390
-#: src/camel/providers/pop3/camel-pop3-folder.c:443
-#: src/camel/providers/pop3/camel-pop3-folder.c:642
-#: src/camel/providers/pop3/camel-pop3-folder.c:927
-#: src/camel/providers/pop3/camel-pop3-folder.c:1140
+#: src/camel/providers/pop3/camel-pop3-folder.c:445
+#: src/camel/providers/pop3/camel-pop3-folder.c:647
+#: src/camel/providers/pop3/camel-pop3-folder.c:939
+#: src/camel/providers/pop3/camel-pop3-folder.c:1154
 #: src/camel/providers/pop3/camel-pop3-store.c:280
 #: src/camel/providers/pop3/camel-pop3-store.c:611
 #: src/camel/providers/pop3/camel-pop3-store.c:661
 #: src/camel/providers/pop3/camel-pop3-store.c:758
 #: src/camel/providers/pop3/camel-pop3-store.c:1216
 #: src/camel/providers/smtp/camel-smtp-transport.c:538
-#, c-format
 msgid "You must be working online to complete this operation"
 msgstr "Для завершення цієї операції необхідне підключення до мережі"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1625
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1730
-#, c-format
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1628
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1733
 msgid "No destination folder specified"
 msgstr "Не вказана цільова тека"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1652
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1655
 msgid "Unable to move junk messages"
 msgstr "Не вдалося перемістити повідомлення спаму"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1763
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1766
 msgid "Unable to move deleted messages"
 msgstr "Не вдалося перемістити вилучені повідомлення"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1851
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1854
 msgid "Unable to move Not-Junk messages"
 msgstr "Не вдалося перемістити повідомлення неспаму"
 
@@ -5288,7 +5234,6 @@ msgid "No IMAP mailbox available for folder “%s : %s”"
 msgstr "Для теки «%s : %s» немає доступної поштової скриньки IMAP"
 
 #: src/camel/providers/imapx/camel-imapx-input-stream.c:88
-#, c-format
 msgid "Source stream returned no data"
 msgstr "Потік не повернув дані"
 
@@ -5440,41 +5385,41 @@ msgstr "IMAP"
 msgid "For reading and storing mail on IMAP servers."
 msgstr "Зчитування та збереження пошти на серверах IMAP."
 
-#: src/camel/providers/imapx/camel-imapx-server.c:1185
+#: src/camel/providers/imapx/camel-imapx-server.c:1160
 msgid "Error writing to cache stream"
 msgstr "Помилка при записуванні у потік кешу"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3202
-#: src/camel/providers/imapx/camel-imapx-server.c:3289
-#: src/camel/providers/imapx/camel-imapx-server.c:3612
+#: src/camel/providers/imapx/camel-imapx-server.c:3177
+#: src/camel/providers/imapx/camel-imapx-server.c:3264
+#: src/camel/providers/imapx/camel-imapx-server.c:3587
 msgid "Failed to get capabilities"
 msgstr "Не вдалося отримати список можливостей"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3221
+#: src/camel/providers/imapx/camel-imapx-server.c:3196
 #, c-format
 msgid "Failed to connect to IMAP server %s in secure mode: %s"
 msgstr "Не вдалося під'єднатись до IMAP серверу %s в безпечному режимі: %s"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3222
+#: src/camel/providers/imapx/camel-imapx-server.c:3197
 #: src/camel/providers/smtp/camel-smtp-transport.c:274
 msgid "STARTTLS not supported"
 msgstr "STARTTLS не підтримується"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3231
+#: src/camel/providers/imapx/camel-imapx-server.c:3206
 msgid "Failed to issue STARTTLS"
 msgstr "Не вдалося оформити STARTTLS"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3278
+#: src/camel/providers/imapx/camel-imapx-server.c:3253
 #, c-format
 msgid "Failed to connect to IMAP server %s in secure mode: "
 msgstr "Не вдалося під'єднатись до IMAP серверу %s в безпечному режимі: "
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3394
+#: src/camel/providers/imapx/camel-imapx-server.c:3369
 #, c-format
 msgid "IMAP server %s does not support %s authentication"
 msgstr "Сервер IMAP %s не підтримує автентифікацію %s"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3420
+#: src/camel/providers/imapx/camel-imapx-server.c:3395
 #, c-format
 msgid ""
 "Plaintext authentication disallowed on insecure connections. Change "
@@ -5483,177 +5428,177 @@ msgstr ""
 "На незахищених з'єднаннях заборонено текстове розпізнавання. Змініть "
 "шифрування на STARTTLS або TLS для облікового запису «%s»."
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3433
+#: src/camel/providers/imapx/camel-imapx-server.c:3408
 #: src/camel/providers/nntp/camel-nntp-store.c:445
 #: src/camel/providers/nntp/camel-nntp-store.c:587
 msgid "Cannot authenticate without a username"
 msgstr "Не вдалося пройти розпізнавання без імені користувача"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3442
+#: src/camel/providers/imapx/camel-imapx-server.c:3417
 #: src/camel/providers/nntp/camel-nntp-store.c:596
 #: src/camel/providers/pop3/camel-pop3-store.c:794
 #: src/camel/providers/pop3/camel-pop3-store.c:844
 msgid "Authentication password not available"
 msgstr "Пароль автентифікації недоступний"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3452
-#: src/camel/providers/imapx/camel-imapx-server.c:3465
+#: src/camel/providers/imapx/camel-imapx-server.c:3427
+#: src/camel/providers/imapx/camel-imapx-server.c:3440
 msgid "Failed to authenticate"
 msgstr "Не вдалося пройти розпізнавання"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3537
+#: src/camel/providers/imapx/camel-imapx-server.c:3512
 msgid "Failed to issue ID"
 msgstr "Не вдалося видати ідентифікатор"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3639
+#: src/camel/providers/imapx/camel-imapx-server.c:3614
 msgid "Failed to issue ENABLE UTF8=ACCEPT"
 msgstr "Не вдалося видати ENABLE UTF8=ACCEPT"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3661
+#: src/camel/providers/imapx/camel-imapx-server.c:3636
 msgid "Failed to issue NAMESPACE"
 msgstr "Не вдалося видати NAMESPACE"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3679
+#: src/camel/providers/imapx/camel-imapx-server.c:3654
 msgid "Failed to enable QResync"
 msgstr "Не вдалося увімкнути QResync"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3724
+#: src/camel/providers/imapx/camel-imapx-server.c:3699
 msgid "Failed to issue NOTIFY"
 msgstr "Не вдалося видати NOTIFY"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4212
+#: src/camel/providers/imapx/camel-imapx-server.c:4191
 msgid "Failed to select mailbox"
 msgstr "Не вдалося вибрати поштову скриньку"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4313
+#: src/camel/providers/imapx/camel-imapx-server.c:4292
 msgid "Cannot issue command, no stream available"
 msgstr "Не вдалося видати команду, немає доступного потоку"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4576
+#: src/camel/providers/imapx/camel-imapx-server.c:4558
 #, c-format
 msgid "Cannot get message with message ID %s: %s"
 msgstr "Не вдалося отримати повідомлення з ідентифікатором %s: %s"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4577
+#: src/camel/providers/imapx/camel-imapx-server.c:4559
 msgid "No such message available."
 msgstr "Немає такого повідомлення."
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4621
-#: src/camel/providers/imapx/camel-imapx-server.c:4646
-#: src/camel/providers/imapx/camel-imapx-server.c:4685
+#: src/camel/providers/imapx/camel-imapx-server.c:4603
+#: src/camel/providers/imapx/camel-imapx-server.c:4628
+#: src/camel/providers/imapx/camel-imapx-server.c:4667
 msgid "Error fetching message"
 msgstr "Помилка отримання повідомлення"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4663
-#: src/camel/providers/imapx/camel-imapx-server.c:5387
+#: src/camel/providers/imapx/camel-imapx-server.c:4645
+#: src/camel/providers/imapx/camel-imapx-server.c:5353
 msgid "Error performing NOOP"
 msgstr "Помилка виконання NOOP"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4678
+#: src/camel/providers/imapx/camel-imapx-server.c:4660
 msgid "Failed to close the cache stream"
 msgstr "Не вдалося закрити потік даних кешу"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4937
+#: src/camel/providers/imapx/camel-imapx-server.c:4915
 msgid "Error moving messages"
 msgstr "Помилка переміщення повідомлень"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4937
+#: src/camel/providers/imapx/camel-imapx-server.c:4915
 msgid "Error copying messages"
 msgstr "Помилка копіювання повідомлень"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5170
-#: src/camel/providers/imapx/camel-imapx-server.c:5190
-#: src/camel/providers/imapx/camel-imapx-server.c:5198
+#: src/camel/providers/imapx/camel-imapx-server.c:5135
+#: src/camel/providers/imapx/camel-imapx-server.c:5155
+#: src/camel/providers/imapx/camel-imapx-server.c:5163
 msgid "Cannot create spool file: "
 msgstr "Не вдалося створити буферний файл: "
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5284
+#: src/camel/providers/imapx/camel-imapx-server.c:5249
 msgid "Error appending message"
 msgstr "Помилка додавання повідомлення"
 
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/providers/imapx/camel-imapx-server.c:5564
+#: src/camel/providers/imapx/camel-imapx-server.c:5574
 #, c-format
 msgid "Scanning for changed messages in “%s : %s”"
 msgstr "Пошук змінених повідомлень у «%s : %s»"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5568
+#: src/camel/providers/imapx/camel-imapx-server.c:5578
 msgid "Error scanning changes"
 msgstr "Помилка при скануванні змін"
 
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/providers/imapx/camel-imapx-server.c:5592
+#: src/camel/providers/imapx/camel-imapx-server.c:5602
 #, c-format
 msgid "Fetching summary information for new messages in “%s : %s”"
 msgstr "Отримання відомостей про нові повідомлення у «%s : %s»"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5627
+#: src/camel/providers/imapx/camel-imapx-server.c:5637
 msgid "Error fetching message info"
 msgstr "Помилка при отриманні інформації повідомлення"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5817
+#: src/camel/providers/imapx/camel-imapx-server.c:5832
 msgid "Error running STATUS"
 msgstr "Помилка виконання STATUS"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6447
-#: src/camel/providers/imapx/camel-imapx-server.c:6480
-#: src/camel/providers/imapx/camel-imapx-server.c:6543
+#: src/camel/providers/imapx/camel-imapx-server.c:6469
+#: src/camel/providers/imapx/camel-imapx-server.c:6502
+#: src/camel/providers/imapx/camel-imapx-server.c:6565
 msgid "Error syncing changes"
 msgstr "Помилка при синхронізації змін"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6618
-#: src/camel/providers/imapx/camel-imapx-server.c:6643
-#: src/camel/providers/imapx/camel-imapx-server.c:6802
+#: src/camel/providers/imapx/camel-imapx-server.c:6640
+#: src/camel/providers/imapx/camel-imapx-server.c:6665
+#: src/camel/providers/imapx/camel-imapx-server.c:6825
 msgid "Error expunging message"
 msgstr "Помилка очищення повідомлення"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6870
+#: src/camel/providers/imapx/camel-imapx-server.c:6893
 msgid "Error fetching folders"
 msgstr "Помилка отримання тек"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6878
+#: src/camel/providers/imapx/camel-imapx-server.c:6901
 msgid "Error fetching subscribed folders"
 msgstr "Помилка при отриманні підписних тек"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6935
+#: src/camel/providers/imapx/camel-imapx-server.c:6958
 msgid "Error creating folder"
 msgstr "Помилка створення теки"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6985
+#: src/camel/providers/imapx/camel-imapx-server.c:7008
 msgid "Error deleting folder"
 msgstr "Помилка при вилученні теки"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7031
+#: src/camel/providers/imapx/camel-imapx-server.c:7054
 msgid "Error renaming folder"
 msgstr "Помилка при перейменуванні теки"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7063
+#: src/camel/providers/imapx/camel-imapx-server.c:7086
 msgid "Error subscribing to folder"
 msgstr "Помилка підписування на теку"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7099
+#: src/camel/providers/imapx/camel-imapx-server.c:7122
 msgid "Error unsubscribing from folder"
 msgstr "Помилка відписування від теки"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7139
+#: src/camel/providers/imapx/camel-imapx-server.c:7162
 msgid "IMAP server does not support quotas"
 msgstr "Сервер IMAP %s не підтримує квоти"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7151
+#: src/camel/providers/imapx/camel-imapx-server.c:7174
 msgid "Error retrieving quota information"
 msgstr "Помилка при отриманні даних про квоту"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7216
-#: src/camel/providers/imapx/camel-imapx-server.c:7311
+#: src/camel/providers/imapx/camel-imapx-server.c:7239
+#: src/camel/providers/imapx/camel-imapx-server.c:7334
 msgid "Search failed"
 msgstr "Помилка пошуку"
 
 #. Blocks, until the DONE is issued or on inactivity timeout, error, ...
-#: src/camel/providers/imapx/camel-imapx-server.c:7450
+#: src/camel/providers/imapx/camel-imapx-server.c:7473
 msgid "Error running IDLE"
 msgstr "Помилка виконання IDLE"
 
@@ -5971,7 +5916,6 @@ msgid "Cannot get folder: %s: %s"
 msgstr "Не вдалося отримати теку: %s: %s"
 
 #: src/camel/providers/local/camel-local-store.c:265
-#, c-format
 msgid "Local stores do not have an inbox"
 msgstr "Локальне сховище не містить теку \"Вхідні\""
 
@@ -6123,7 +6067,6 @@ msgstr "Не вдалося заблокувати теку на %s: %s"
 
 #: src/camel/providers/local/camel-mbox-store.c:388
 #: src/camel/providers/local/camel-mbox-store.c:577
-#, c-format
 msgid "Cannot create a folder by this name."
 msgstr "Не вдалося створити теку з цією назвою."
 
@@ -6174,7 +6117,6 @@ msgid "Could not delete folder summary file “%s”: %s"
 msgstr "Не вдалося вилучити файл резюме теки «%s»: %s"
 
 #: src/camel/providers/local/camel-mbox-store.c:802
-#, c-format
 msgid "The new folder name is illegal."
 msgstr "Нова назва теки є некоректною."
 
@@ -6230,7 +6172,6 @@ msgstr "Не вдалося зберегти теку: %s"
 
 #: src/camel/providers/local/camel-mbox-summary.c:797
 #: src/camel/providers/local/camel-mbox-summary.c:1064
-#, c-format
 msgid ""
 "MBOX file is corrupted, please fix it. (Expected a From line, but didn’t get "
 "it.)"
@@ -6240,7 +6181,6 @@ msgstr ""
 
 #: src/camel/providers/local/camel-mbox-summary.c:807
 #: src/camel/providers/local/camel-mbox-summary.c:1076
-#, c-format
 msgid "Summary and folder mismatch, even after a sync"
 msgstr "Зведення та тека відрізняються навіть після синхронізації"
 
@@ -6339,17 +6279,14 @@ msgid "“%s” is not a mailbox file."
 msgstr "«%s» не є файлом поштової скриньки."
 
 #: src/camel/providers/local/camel-spool-store.c:579
-#, c-format
 msgid "Store does not support an INBOX"
 msgstr "Сховище не підтримує INBOX"
 
 #: src/camel/providers/local/camel-spool-store.c:598
-#, c-format
 msgid "Spool folders cannot be deleted"
 msgstr "Накопичувальні теки не можна вилучати"
 
 #: src/camel/providers/local/camel-spool-store.c:613
-#, c-format
 msgid "Spool folders cannot be renamed"
 msgstr "Накопичувальні теки не можна перейменовувати"
 
@@ -6389,20 +6326,20 @@ msgstr "Внутрішня помилка: UID у неправильному ф�
 #: src/camel/providers/nntp/camel-nntp-folder.c:264
 #: src/camel/providers/nntp/camel-nntp-folder.c:268
 #: src/camel/providers/nntp/camel-nntp-folder.c:571
-#: src/camel/providers/pop3/camel-pop3-folder.c:472
-#: src/camel/providers/pop3/camel-pop3-folder.c:505
-#: src/camel/providers/pop3/camel-pop3-folder.c:538
-#: src/camel/providers/pop3/camel-pop3-folder.c:558
-#: src/camel/providers/pop3/camel-pop3-folder.c:574
-#: src/camel/providers/pop3/camel-pop3-folder.c:586
+#: src/camel/providers/pop3/camel-pop3-folder.c:475
+#: src/camel/providers/pop3/camel-pop3-folder.c:508
+#: src/camel/providers/pop3/camel-pop3-folder.c:541
+#: src/camel/providers/pop3/camel-pop3-folder.c:562
+#: src/camel/providers/pop3/camel-pop3-folder.c:578
+#: src/camel/providers/pop3/camel-pop3-folder.c:591
 #, c-format
 msgid "Cannot get message %s: "
 msgstr "Не вдалося отримати повідомлення %s: "
 
 #: src/camel/providers/nntp/camel-nntp-folder.c:278
 #: src/camel/providers/nntp/camel-nntp-folder.c:283
-#: src/camel/providers/pop3/camel-pop3-folder.c:570
-#: src/camel/providers/pop3/camel-pop3-folder.c:1096
+#: src/camel/providers/pop3/camel-pop3-folder.c:574
+#: src/camel/providers/pop3/camel-pop3-folder.c:1110
 #, c-format
 msgid "Cannot get message %s: %s"
 msgstr "Не вдалося отримати повідомлення %s: %s"
@@ -6418,12 +6355,10 @@ msgid "Posting failed: "
 msgstr "Помилка при надсиланні: "
 
 #: src/camel/providers/nntp/camel-nntp-folder.c:560
-#, c-format
 msgid "This message is not currently available"
 msgstr "Цього повідомлення наразі недоступне"
 
 #: src/camel/providers/nntp/camel-nntp-folder.c:666
-#, c-format
 msgid "You cannot copy messages from a NNTP folder"
 msgstr "Ви не можете копіювати повідомлення з теки NNTP"
 
@@ -6517,23 +6452,19 @@ msgstr ""
 "%s"
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1358
-#, c-format
 msgid "You cannot create a folder in a News store: subscribe instead."
 msgstr "Не можна створювати теку у групах новин: натомість слід підписатись."
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1374
-#, c-format
 msgid "You cannot rename a folder in a News store."
 msgstr "Не можна перейменовувати теку у групах новин."
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1397
-#, c-format
 msgid "You cannot remove a folder in a News store: unsubscribe instead."
 msgstr ""
 "Не можна переміщувати теку у групах новин: натомість слід відписатись."
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1614
-#, c-format
 msgid ""
 "You cannot subscribe to this newsgroup:\n"
 "\n"
@@ -6544,7 +6475,6 @@ msgstr ""
 "Такої групи новин немає. Вибраний пункт можливо є батьківською текою."
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1681
-#, c-format
 msgid ""
 "You cannot unsubscribe to this newsgroup:\n"
 "\n"
@@ -6560,7 +6490,6 @@ msgstr "Збій команди NNTP: "
 
 #: src/camel/providers/nntp/camel-nntp-store.c:2294
 #: src/camel/providers/nntp/camel-nntp-store.c:2327
-#, c-format
 msgid "Not connected."
 msgstr "Немає з'єднання."
 
@@ -6590,38 +6519,38 @@ msgstr "Неочікувана відповідь сервера від head: %s
 msgid "Operation failed: %s"
 msgstr "Збій операції: %s"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:351
-#: src/camel/providers/pop3/camel-pop3-folder.c:435
+#: src/camel/providers/pop3/camel-pop3-folder.c:353
+#: src/camel/providers/pop3/camel-pop3-folder.c:437
 #, c-format
 msgid "No message with UID %s"
 msgstr "Немає повідомлення з UID %s"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:451
+#: src/camel/providers/pop3/camel-pop3-folder.c:453
 #, c-format
 msgid "Retrieving POP message %d"
 msgstr "Отримання повідомлення POP %d"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:571
+#: src/camel/providers/pop3/camel-pop3-folder.c:575
 msgid "Unknown reason"
 msgstr "Невідома причина"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:654
+#: src/camel/providers/pop3/camel-pop3-folder.c:659
 msgid "Retrieving POP summary"
 msgstr "Отримання POP-зведення"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:709
-#: src/camel/providers/pop3/camel-pop3-folder.c:712
-#: src/camel/providers/pop3/camel-pop3-folder.c:725
-#: src/camel/providers/pop3/camel-pop3-folder.c:738
-#: src/camel/providers/pop3/camel-pop3-folder.c:752
+#: src/camel/providers/pop3/camel-pop3-folder.c:721
+#: src/camel/providers/pop3/camel-pop3-folder.c:724
+#: src/camel/providers/pop3/camel-pop3-folder.c:737
+#: src/camel/providers/pop3/camel-pop3-folder.c:750
+#: src/camel/providers/pop3/camel-pop3-folder.c:764
 msgid "Cannot get POP summary: "
 msgstr "Не вдалося отримати зведення POP: "
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:900
+#: src/camel/providers/pop3/camel-pop3-folder.c:912
 msgid "Expunging old messages"
 msgstr "Очищення старих повідомлень"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:932
+#: src/camel/providers/pop3/camel-pop3-folder.c:944
 msgid "Expunging deleted messages"
 msgstr "Очищення вилучених повідомлень"
 
@@ -6794,12 +6723,10 @@ msgid "No such folder “%s”."
 msgstr "Немає такої теки «%s»"
 
 #: src/camel/providers/pop3/camel-pop3-store.c:1028
-#, c-format
 msgid "POP3 stores have no folder hierarchy"
 msgstr "У сховищах POP3 відсутня ієрархія тек"
 
 #: src/camel/providers/sendmail/camel-sendmail-provider.c:16
-#: src/services/evolution-source-registry/builtin/sendmail.source.desktop.in:3
 msgid "Sendmail"
 msgstr "Sendmail"
 
@@ -6818,22 +6745,18 @@ msgid "Mail delivery via the sendmail program"
 msgstr "Відправлення пошти через програму sendmail"
 
 #: src/camel/providers/sendmail/camel-sendmail-transport.c:123
-#, c-format
 msgid "Failed to read From address"
 msgstr "Не вдалося прочитати адресу відправника"
 
 #: src/camel/providers/sendmail/camel-sendmail-transport.c:140
-#, c-format
 msgid "Message send in offline mode is disabled"
 msgstr "Вимкнено надсилання повідомлень у автономному режимі"
 
 #: src/camel/providers/sendmail/camel-sendmail-transport.c:168
-#, c-format
 msgid "Could not parse recipient list"
 msgstr "Не вдалося проаналізувати список отримувачів"
 
 #: src/camel/providers/sendmail/camel-sendmail-transport.c:185
-#, c-format
 msgid "Could not parse arguments"
 msgstr "Не вдалося проаналізувати аргументи"
 
@@ -6931,7 +6854,6 @@ msgid "SMTP server %s does not support %s authentication"
 msgstr "SMTP сервер %s не підтримує автентифікацію %s."
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:677
-#, c-format
 msgid "No SASL mechanism was specified"
 msgstr "Не зазначений механізм SASL"
 
@@ -6946,12 +6868,10 @@ msgid "AUTH command failed: "
 msgstr "Помилка команди AUTH: "
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:958
-#, c-format
 msgid "Cannot send message: service not connected."
 msgstr "Не вдалося відіслати повідомлення: немає зв'язку з службою."
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:967
-#, c-format
 msgid "Cannot send message: sender address not valid."
 msgstr "Не вдалося відіслати повідомлення: неправильна адреса відправника."
 
@@ -6960,12 +6880,10 @@ msgid "Sending message"
 msgstr "Відсилання повідомлення"
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:1003
-#, c-format
 msgid "Cannot send message: no recipients defined."
 msgstr "Не вдалося відіслати повідомлення: не визначені отримувачі."
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:1018
-#, c-format
 msgid "Cannot send message: one or more invalid recipients"
 msgstr ""
 "Не вдалося відіслати повідомлення: один або більше неправильних отримувачів"
@@ -7679,12 +7597,12 @@ msgstr "Не вистачає пам'яті"
 msgid "Can not make parent directory: %s"
 msgstr "Не вдалося створити батьківський каталог: %s"
 
-#: src/libebackend/e-collection-backend.c:1101
+#: src/libebackend/e-collection-backend.c:1132
 #, c-format
 msgid "%s does not support creating remote resources"
 msgstr "%s не підтримує створення віддалених ресурсів"
 
-#: src/libebackend/e-collection-backend.c:1157
+#: src/libebackend/e-collection-backend.c:1188
 #, c-format
 msgid "%s does not support deleting remote resources"
 msgstr "%s не підтримує видалення віддалених ресурсів"
@@ -7711,7 +7629,7 @@ msgid "Failed to lookup credentials: "
 msgstr "Не вдалося знайти реєстраційні дані: "
 
 #: src/libebackend/e-server-side-source.c:1379
-#: src/libedataserver/e-source.c:1629
+#: src/libedataserver/e-source.c:1635
 #, c-format
 msgid "Data source “%s” does not support creating remote resources"
 msgstr ""
@@ -7724,7 +7642,7 @@ msgid ""
 msgstr "У джерела даних «%s» немає сервера для створення віддаленого ресурсу"
 
 #: src/libebackend/e-server-side-source.c:1421
-#: src/libedataserver/e-source.c:1725
+#: src/libedataserver/e-source.c:1731
 #, c-format
 msgid "Data source “%s” does not support deleting remote resources"
 msgstr "Джерело даних «%s» не підтримує видалення віддалених ресурсів"
@@ -7737,13 +7655,12 @@ msgstr "У джерела даних «%s» немає сервера для в�
 
 #: src/libebackend/e-server-side-source.c:1474
 #: src/libebackend/e-source-registry-server.c:1038
-#: src/libedataserver/e-source.c:1846
+#: src/libedataserver/e-source.c:1852
 #, c-format
 msgid "Data source “%s” does not support OAuth 2.0 authentication"
 msgstr "Джерело даних %s не підтримує розпізнавання OAuth 2.0"
 
 #: src/libebackend/e-server-side-source.c:1878
-#, c-format
 msgid "File must have a “.source” extension"
 msgstr "Файл повинен мати суфікс назви «.source»"
 
@@ -7781,119 +7698,114 @@ msgstr ""
 "Не вдалося створити драйвер типу «%s» для унікального ідентифікатора джерела "
 "«%s»"
 
-#: src/libebackend/e-user-prompter-server.c:288
-#, c-format
-msgid "Extension dialog “%s” not found."
-msgstr "Діалогове вікно розширень «%s» не знайдено."
-
-#: src/libedataserver/e-categories.c:34
+#: src/libedataserver/e-categories.c:35
 msgctxt "CategoryName"
 msgid "Anniversary"
 msgstr "Річниця"
 
-#: src/libedataserver/e-categories.c:35
+#: src/libedataserver/e-categories.c:36
 msgctxt "CategoryName"
 msgid "Birthday"
 msgstr "День народження"
 
-#: src/libedataserver/e-categories.c:36
+#: src/libedataserver/e-categories.c:37
 msgctxt "CategoryName"
 msgid "Business"
 msgstr "Бізнес"
 
-#: src/libedataserver/e-categories.c:37
+#: src/libedataserver/e-categories.c:38
 msgctxt "CategoryName"
 msgid "Competition"
 msgstr "Конкуренція"
 
-#: src/libedataserver/e-categories.c:38
+#: src/libedataserver/e-categories.c:39
 msgctxt "CategoryName"
 msgid "Favorites"
 msgstr "Улюблене"
 
-#: src/libedataserver/e-categories.c:39
+#: src/libedataserver/e-categories.c:40
 msgctxt "CategoryName"
 msgid "Gifts"
 msgstr "Подарунки"
 
-#: src/libedataserver/e-categories.c:40
+#: src/libedataserver/e-categories.c:41
 msgctxt "CategoryName"
 msgid "Goals/Objectives"
 msgstr "Цілі/завдання"
 
-#: src/libedataserver/e-categories.c:41
+#: src/libedataserver/e-categories.c:42
 msgctxt "CategoryName"
 msgid "Holiday"
 msgstr "Свято (вихідний)"
 
-#: src/libedataserver/e-categories.c:42
+#: src/libedataserver/e-categories.c:43
 msgctxt "CategoryName"
 msgid "Holiday Cards"
 msgstr "Святкові картки"
 
 #. important people (e.g. new business partners)
-#: src/libedataserver/e-categories.c:44
+#: src/libedataserver/e-categories.c:45
 msgctxt "CategoryName"
 msgid "Hot Contacts"
 msgstr "Гарячі контакти"
 
-#: src/libedataserver/e-categories.c:45
+#: src/libedataserver/e-categories.c:46
 msgctxt "CategoryName"
 msgid "Ideas"
 msgstr "Ідеї"
 
-#: src/libedataserver/e-categories.c:46
+#: src/libedataserver/e-categories.c:47
 msgctxt "CategoryName"
 msgid "International"
 msgstr "Міжнародне"
 
-#: src/libedataserver/e-categories.c:47
+#: src/libedataserver/e-categories.c:48
 msgctxt "CategoryName"
 msgid "Key Customer"
 msgstr "Ключовий замовник"
 
-#: src/libedataserver/e-categories.c:48
+#: src/libedataserver/e-categories.c:49
 msgctxt "CategoryName"
 msgid "Miscellaneous"
 msgstr "Різне"
 
-#: src/libedataserver/e-categories.c:49
+#: src/libedataserver/e-categories.c:50
 msgctxt "CategoryName"
 msgid "Personal"
 msgstr "Особисте"
 
-#: src/libedataserver/e-categories.c:50
+#: src/libedataserver/e-categories.c:51
 msgctxt "CategoryName"
 msgid "Phone Calls"
 msgstr "Телефонні дзвінки"
 
 #. Translators: "Status" is a category name; it can mean anything user wants to
-#: src/libedataserver/e-categories.c:52
+#: src/libedataserver/e-categories.c:53
 msgctxt "CategoryName"
 msgid "Status"
 msgstr "Статус"
 
-#: src/libedataserver/e-categories.c:53
+#: src/libedataserver/e-categories.c:54
 msgctxt "CategoryName"
 msgid "Strategies"
 msgstr "Стратегії"
 
-#: src/libedataserver/e-categories.c:54
+#: src/libedataserver/e-categories.c:55
 msgctxt "CategoryName"
 msgid "Suppliers"
 msgstr "Постачальники"
 
-#: src/libedataserver/e-categories.c:55
+#: src/libedataserver/e-categories.c:56
 msgctxt "CategoryName"
 msgid "Time & Expenses"
 msgstr "Час та видатки"
 
-#: src/libedataserver/e-categories.c:56
+#: src/libedataserver/e-categories.c:57
 msgctxt "CategoryName"
 msgid "VIP"
 msgstr "VIP"
 
-#: src/libedataserver/e-categories.c:57
+#: src/libedataserver/e-categories.c:58
 msgctxt "CategoryName"
 msgid "Waiting"
 msgstr "Очікування"
@@ -7973,7 +7885,7 @@ msgstr "Драйвер ще не відкритий"
 msgid "Object is out of sync"
 msgstr "Об'єкт несинхронізований"
 
-#: src/libedataserver/e-client.c:1952
+#: src/libedataserver/e-client.c:1973
 msgid "Timeout was reached"
 msgstr "Вичерпано час очікування"
 
@@ -8021,105 +7933,107 @@ msgstr "Сервером не повернуто жодного об'єкта JS
 msgid "Failed to call %s: "
 msgstr "Не вдалося викликати %s: "
 
-#: src/libedataserver/e-ms-oapxbc.c:121
+#: src/libedataserver/e-ms-oapxbc.c:126
 msgid "Failed to create broker proxy: "
 msgstr "Не вдалося створити проксі обробки: "
 
-#: src/libedataserver/e-ms-oapxbc.c:187
+#: src/libedataserver/e-ms-oapxbc.c:192
 msgid "Failed to call getAccounts: "
 msgstr "Не вдалося викликати getAccounts: "
 
-#: src/libedataserver/e-ms-oapxbc.c:195
+#: src/libedataserver/e-ms-oapxbc.c:200
 msgid "Failed to parse getAccounts response: "
 msgstr "Не вдалося обробити відповідь getAccounts: "
 
-#: src/libedataserver/e-ms-oapxbc.c:202
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:207
 msgid "Failed to parse getAccounts response: root is not an object"
 msgstr ""
 "Не вдалося обробити відповідь getAccounts: кореневий елемент не є об'єктом"
 
-#: src/libedataserver/e-ms-oapxbc.c:354
+#: src/libedataserver/e-ms-oapxbc.c:359
 msgid "Failed to acquire PRT SSO cookie: "
 msgstr "Не вдалося опитати щодо куки SSO PRT: "
 
-#: src/libedataserver/e-ms-oapxbc.c:362
+#: src/libedataserver/e-ms-oapxbc.c:367
 msgid "Failed to parse acquirePrtSsoCookie response: "
 msgstr "Не вдалося обробити відповідь acquirePrtSsoCookie: "
 
-#: src/libedataserver/e-ms-oapxbc.c:367
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:372
 msgid "Failed to parse acquirePrtSsoCookie response: root is not an object"
 msgstr ""
 "Не вдалося обробити відповідь acquirePrtSsoCookie: кореневий елемент не є "
 "об'єктом"
 
-#: src/libedataserver/e-ms-oapxbc.c:380
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:385
 msgid "No PrtSsoCookie in response"
 msgstr "Немає PrtSsoCookie у відповіді"
 
-#: src/libedataserver/e-ms-oapxbc.c:389 src/libedataserver/e-ms-oapxbc.c:396
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:394 src/libedataserver/e-ms-oapxbc.c:401
 msgid ""
 "Failed to parse acquirePrtSsoCookie response: invalid PrtSsoCookie data"
 msgstr ""
 "Не вдалося обробити відповідь acquirePrtSsoCookie: некоректні дані "
 "PrtSsoCookie"
 
-#: src/libedataserver/e-ms-oapxbc.c:407
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:412
 msgid "Failed to create SOAP cookie"
 msgstr "Не вдалося створити куку SOAP"
 
-#: src/libedataserver/e-oauth2-service.c:156
+#: src/libedataserver/e-oauth2-service.c:280
 #, c-format
 msgid "The OAuth2 service “%s” has no token endpoint set for this account"
 msgstr ""
 "Служба OAuth2 «%s» не має встановленого жетона кінцевої точки для цього "
 "облікового запису"
 
-#: src/libedataserver/e-oauth2-service.c:1163
+#: src/libedataserver/e-oauth2-service.c:1328
 msgid "Malformed, no message body set"
 msgstr "Неправильне формування, тіло повідомлення не встановлено"
 
-#: src/libedataserver/e-oauth2-service.c:1397
+#: src/libedataserver/e-oauth2-service.c:1562
 msgid "Token record is incomplete"
 msgstr "Запис жетона неповний"
 
 #. Translators: The first %s is a display name of the source, the second is its UID and
 #. the third is the name of the OAuth service.
-#: src/libedataserver/e-oauth2-service.c:1424
-#: src/libedataserver/e-oauth2-service.c:1466
+#: src/libedataserver/e-oauth2-service.c:1591
+#: src/libedataserver/e-oauth2-service.c:1636
 #, c-format
 msgid "Source “%s” (%s) is not valid for “%s” OAuth2 service"
 msgstr "Джерело «%s» (%s) є некоректним для служби OAuth2 «%s»"
 
-#: src/libedataserver/e-oauth2-service.c:1481
+#: src/libedataserver/e-oauth2-service.c:1651
 msgid "OAuth2 secret not found"
 msgstr "Не знайдено ключ OAuth2"
 
-#: src/libedataserver/e-oauth2-service.c:1508
+#: src/libedataserver/e-oauth2-service.c:1684
+#| msgid "OAuth2 secret record is incomplete"
+msgid "OAuth2 secret is outdated, sign in again, please."
+msgstr ""
+"Строк дії реєстраційних даних OAuth2 вичерпано, будь ласка, повторіть реєстра"
+"цію."
+
+#: src/libedataserver/e-oauth2-service.c:1684
 msgid "OAuth2 secret record is incomplete"
 msgstr "Запис реєстраційних даних OAuth2 є неповним"
 
-#: src/libedataserver/e-oauth2-service.c:1561
-#: src/libedataserver/e-oauth2-service.c:1666
+#: src/libedataserver/e-oauth2-service.c:1738
+#: src/libedataserver/e-oauth2-service.c:1843
 msgid "Failed to create HTTP session"
 msgstr "Не вдалося створити сеанс HTTP"
 
-#: src/libedataserver/e-oauth2-service.c:1575
-#: src/libedataserver/e-oauth2-service.c:1680
+#: src/libedataserver/e-oauth2-service.c:1752
+#: src/libedataserver/e-oauth2-service.c:1857
 #, c-format
 msgid "Failed to create HTTP request for “%s”"
 msgstr "Не вдалося створити запит HTTP щодо «%s»:"
 
-#: src/libedataserver/e-oauth2-service.c:1704
+#: src/libedataserver/e-oauth2-service.c:1881
 #, c-format
 msgid "Received incorrect response from server “%s”."
 msgstr "Отримано неправильну відповідь від сервера «%s»."
 
-#: src/libedataserver/e-oauth2-service.c:1727
+#: src/libedataserver/e-oauth2-service.c:1904
 #, c-format
 msgid ""
 "Failed to refresh access token. Sign to the server again, please.\n"
@@ -8130,18 +8044,18 @@ msgstr ""
 "\n"
 "Докладно про помилку: %s"
 
-#: src/libedataserver/e-oauth2-service.c:1730
+#: src/libedataserver/e-oauth2-service.c:1907
 msgid "Failed to refresh access token. Sign to the server again, please."
 msgstr ""
 "Не вдалося оновити ключ доступу. Увійдіть на сервер знову, будь ласка."
 
 #. Translators: The first %s is a display name of the source, the second is its UID.
-#: src/libedataserver/e-oauth2-service.c:1781
+#: src/libedataserver/e-oauth2-service.c:1958
 #, c-format
 msgid "Source “%s” (%s) is not a valid OAuth2 source"
 msgstr "Джерело «%s» (%s) є неприпустимим джерелом для OAuth2"
 
-#: src/libedataserver/e-oauth2-service.c:2157
+#: src/libedataserver/e-oauth2-service.c:2334
 msgid ""
 "The access token is expired and it failed to refresh it. Sign to the server "
 "again, please."
@@ -8149,31 +8063,31 @@ msgstr ""
 "Термін дії ключа доступу вичерпано, і його не вдалося оновити. Увійдіть на "
 "сервер знову, будь ласка."
 
-#: src/libedataserver/e-oauth2-service.c:2171
+#: src/libedataserver/e-oauth2-service.c:2348
 msgid "Failed to obtain access token. Sign to the server again, please."
 msgstr ""
 "Не вдалося отримати ключ доступу. Увійдіть на сервер знову, будь ласка."
 
 #. Translators: This is a user-visible string, display name of an OAuth2 service.
-#: src/libedataserver/e-oauth2-service-dynamic.c:126
+#: src/libedataserver/e-oauth2-service-dynamic.c:108
 msgctxt "OAuth2Service"
 msgid "OAuth2 (automatic)"
 msgstr "OAuth2 (автоматично)"
 
 #. Translators: This is a user-visible string, display name of an OAuth2 service.
-#: src/libedataserver/e-oauth2-service-google.c:48
+#: src/libedataserver/e-oauth2-service-google.c:54
 msgctxt "OAuth2Service"
 msgid "Google"
 msgstr "Google"
 
 #. Translators: This is a user-visible string, display name of an OAuth2 service.
-#: src/libedataserver/e-oauth2-service-outlook.c:51
+#: src/libedataserver/e-oauth2-service-outlook.c:57
 msgctxt "OAuth2Service"
 msgid "Outlook"
 msgstr "Outlook"
 
 #. Translators: This is a user-visible string, display name of an OAuth2 service.
-#: src/libedataserver/e-oauth2-service-yahoo.c:43
+#: src/libedataserver/e-oauth2-service-yahoo.c:49
 msgctxt "OAuth2Service"
 msgid "Yahoo!"
 msgstr "Yahoo!"
@@ -8196,7 +8110,7 @@ msgstr "Помилка HTTP %d: %s"
 msgid "Failed to setup authentication"
 msgstr "Не вдалося налаштувати розпізнавання"
 
-#: src/libedataserver/e-soup-session.c:1900
+#: src/libedataserver/e-soup-session.c:1902
 #, c-format
 msgid "Server is busy, waiting to retry (%d:%02d minute)"
 msgid_plural "Server is busy, waiting to retry (%d:%02d minutes)"
@@ -8205,7 +8119,7 @@ msgstr[1] "Сервер зайнято, очікуємо на повторну �
 msgstr[2] "Сервер зайнято, очікуємо на повторну спробу (%d:%02d хвилин)"
 msgstr[3] "Сервер зайнято, очікуємо на повторну спробу (%d:%02d хвилина)"
 
-#: src/libedataserver/e-soup-session.c:1906
+#: src/libedataserver/e-soup-session.c:1908
 #, c-format
 msgid "Server is busy, waiting to retry (%d second)"
 msgid_plural "Server is busy, waiting to retry (%d seconds)"
@@ -8214,11 +8128,11 @@ msgstr[1] "Сервер зайнято, чекаємо на повторну с�
 msgstr[2] "Сервер зайнято, чекаємо на повторну спробу (%d секунд)"
 msgstr[3] "Сервер зайнято, чекаємо на повторну спробу (%d секунду)"
 
-#: src/libedataserver/e-soup-session.c:2027
+#: src/libedataserver/e-soup-session.c:2029
 msgid "Too many redirects"
 msgstr "Забагато переспрямовувань"
 
-#: src/libedataserver/e-soup-session.c:2049
+#: src/libedataserver/e-soup-session.c:2051
 msgid "Redirect from HTTPS to HTTP is not allowed"
 msgstr "Переспрямовування з HTTPS до HTTP заборонено"
 
@@ -8227,21 +8141,21 @@ msgstr "Переспрямовування з HTTPS до HTTP заборонен
 msgid "Source file is missing a [%s] group"
 msgstr "У вихідному файлі відсутня група [%s]"
 
-#: src/libedataserver/e-source.c:1423
+#: src/libedataserver/e-source.c:1429
 #, c-format
 msgid "Data source “%s” is not removable"
 msgstr "Джерело даних «%s» не можна видалити"
 
-#: src/libedataserver/e-source.c:1540
+#: src/libedataserver/e-source.c:1546
 #, c-format
 msgid "Data source “%s” is not writable"
 msgstr "Джерело даних «%s» не можна змінити"
 
-#: src/libedataserver/e-source.c:1886
+#: src/libedataserver/e-source.c:1892
 msgid "Failed to obtain OAuth 2.0 access token"
 msgstr "Не вдалося отримати жетон доступу OAuth 2.0."
 
-#: src/libedataserver/e-source.c:2226
+#: src/libedataserver/e-source.c:2232
 msgid "Unnamed"
 msgstr "Неназване"
 
@@ -8262,7 +8176,6 @@ msgid "Password not found"
 msgstr "Пароль не знайдено"
 
 #: src/libedataserver/e-source-mail-signature.c:452
-#, c-format
 msgid "Signature script must be a local file"
 msgstr "Сценарій підпису повинен бути локальним файлом"
 
@@ -8422,11 +8335,11 @@ msgstr "%I %p"
 msgid "Notes"
 msgstr "Примітки"
 
-#: src/libedataserver/e-webdav-session.c:719
+#: src/libedataserver/e-webdav-session.c:738
 msgid "Cannot determine destination URL without WebDAV extension"
 msgstr "Неможливо визначити URL-адресу призначення без розширення WebDAV"
 
-#: src/libedataserver/e-webdav-session.c:981
+#: src/libedataserver/e-webdav-session.c:1000
 #, c-format
 msgid ""
 "The server responded with an HTML page, which can mean there’s an error on "
@@ -8435,8 +8348,7 @@ msgstr ""
 "Сервер відповів HTML-сторінкою, що може означати, що маємо помилку на "
 "сервері або помилку обробки запиту клієнта. Використана адреса: %s"
 
-#: src/libedataserver/e-webdav-session.c:983
-#, c-format
+#: src/libedataserver/e-webdav-session.c:1002
 msgid ""
 "The server responded with an HTML page, which can mean there’s an error on "
 "the server or with the client request."
@@ -8449,7 +8361,7 @@ msgstr ""
 #. The '%d' is replaced with actual HTTP status code.
 #. The second '%s' is replaced with a reason phrase of the error (user readable text).
 #. The last '%s' is replaced with detailed error text, as returned by the server.
-#: src/libedataserver/e-webdav-session.c:1004
+#: src/libedataserver/e-webdav-session.c:1023
 #, c-format
 msgid "%s: HTTP error code %d (%s): %s"
 msgstr "%s: код помилки HTTP %d (%s): %s"
@@ -8457,7 +8369,7 @@ msgstr "%s: код помилки HTTP %d (%s): %s"
 #. Translators: The '%d' is replaced with actual HTTP status code.
 #. The '%s' is replaced with a reason phrase of the error (user readable text).
 #. The last '%s' is replaced with detailed error text, as returned by the server.
-#: src/libedataserver/e-webdav-session.c:1012
+#: src/libedataserver/e-webdav-session.c:1031
 #, c-format
 msgid "Failed with HTTP error code %d (%s): %s"
 msgstr "Помилка з кодом помилки HTTP %d (%s): %s"
@@ -8466,162 +8378,162 @@ msgstr "Помилка з кодом помилки HTTP %d (%s): %s"
 #. by the caller, which can be in a form: "Failed with something".
 #. The '%d' is replaced with actual HTTP status code.
 #. The second '%s' is replaced with a reason phrase of the error (user readable text).
-#: src/libedataserver/e-webdav-session.c:1027
+#: src/libedataserver/e-webdav-session.c:1046
 #, c-format
 msgid "%s: HTTP error code %d (%s)"
 msgstr "%s: код помилки HTTP %d (%s)"
 
 #. Translators: The '%d' is replaced with actual HTTP status code.
 #. The '%s' is replaced with a reason phrase of the error (user readable text).
-#: src/libedataserver/e-webdav-session.c:1033
+#: src/libedataserver/e-webdav-session.c:1052
 #, c-format
 msgid "Failed with HTTP error code %d (%s)"
 msgstr "Помилка з кодом помилки HTTP %d (%s)"
 
-#: src/libedataserver/e-webdav-session.c:1348
+#: src/libedataserver/e-webdav-session.c:1347
 msgid "Failed to post data"
 msgstr "Не вдалося надіслати дані"
 
-#: src/libedataserver/e-webdav-session.c:1412
-#: src/libedataserver/e-webdav-session.c:1522
-#: src/libedataserver/e-webdav-session.c:1594
-#: src/libedataserver/e-webdav-session.c:2812
-#: src/libedataserver/e-webdav-session.c:4128
+#: src/libedataserver/e-webdav-session.c:1411
+#: src/libedataserver/e-webdav-session.c:1521
+#: src/libedataserver/e-webdav-session.c:1596
+#: src/libedataserver/e-webdav-session.c:2924
+#: src/libedataserver/e-webdav-session.c:4240
 msgid "Failed to get input XML content"
 msgstr "Не вдалося отримати вхідний XML-вміст"
 
-#: src/libedataserver/e-webdav-session.c:1423
+#: src/libedataserver/e-webdav-session.c:1422
 msgid "Failed to get properties"
 msgstr "Не вдалося отримати властивості"
 
-#: src/libedataserver/e-webdav-session.c:1532
+#: src/libedataserver/e-webdav-session.c:1531
 msgid "Failed to update properties"
 msgstr "Не вдалося оновити властивості"
 
-#: src/libedataserver/e-webdav-session.c:1604
+#: src/libedataserver/e-webdav-session.c:1606
 msgid "Failed to issue REPORT"
 msgstr "Не вдалося видати REPORT"
 
-#: src/libedataserver/e-webdav-session.c:1714
+#: src/libedataserver/e-webdav-session.c:1754
 msgid "Failed to create collection"
 msgstr "Не вдалося створити збірку"
 
-#: src/libedataserver/e-webdav-session.c:1797
-#: src/libedataserver/e-webdav-session.c:1947
+#: src/libedataserver/e-webdav-session.c:1837
+#: src/libedataserver/e-webdav-session.c:1987
 msgid "Failed to get XML request content"
 msgstr "Не вдалося отримати вміст запиту XML"
 
-#: src/libedataserver/e-webdav-session.c:1809
+#: src/libedataserver/e-webdav-session.c:1849
 msgid "Failed to create address book"
 msgstr "Не вдалося створити адресну книгу"
 
-#: src/libedataserver/e-webdav-session.c:1960
+#: src/libedataserver/e-webdav-session.c:2000
 msgid "Failed to create calendar"
 msgstr "Не вдалося створити календар"
 
-#: src/libedataserver/e-webdav-session.c:2085
-#: src/libedataserver/e-webdav-session.c:2096
+#: src/libedataserver/e-webdav-session.c:2161
+#: src/libedataserver/e-webdav-session.c:2172
 msgid "Failed to read resource"
 msgstr "Не вдалося прочитати ресурс"
 
-#: src/libedataserver/e-webdav-session.c:2332
-#: src/libedataserver/e-webdav-session.c:2474
+#: src/libedataserver/e-webdav-session.c:2444
+#: src/libedataserver/e-webdav-session.c:2586
 msgid "Failed to put data"
 msgstr "Не вдалося додати дані"
 
-#: src/libedataserver/e-webdav-session.c:2340
-#: src/libedataserver/e-webdav-session.c:2482
+#: src/libedataserver/e-webdav-session.c:2452
+#: src/libedataserver/e-webdav-session.c:2594
 #, c-format
 msgid "Failed to put data to server, error code %d (%s)"
 msgstr "Не вдалося додати дані на сервер, код помилки %d (%s)"
 
-#: src/libedataserver/e-webdav-session.c:2614
+#: src/libedataserver/e-webdav-session.c:2726
 msgid "Failed to delete resource"
 msgstr "Не вдалося вилучити ресурс"
 
-#: src/libedataserver/e-webdav-session.c:2673
+#: src/libedataserver/e-webdav-session.c:2785
 msgid "Failed to copy resource"
 msgstr "Не вдалося скопіювати ресурс"
 
-#: src/libedataserver/e-webdav-session.c:2727
+#: src/libedataserver/e-webdav-session.c:2839
 msgid "Failed to move resource"
 msgstr "Не вдалося перемістити ресурс"
 
-#: src/libedataserver/e-webdav-session.c:2823
+#: src/libedataserver/e-webdav-session.c:2935
 msgid "Failed to lock resource"
 msgstr "Не вдалося заблокувати ресурс"
 
-#: src/libedataserver/e-webdav-session.c:2837
-#: src/libedataserver/e-webdav-session.c:3026
+#: src/libedataserver/e-webdav-session.c:2949
+#: src/libedataserver/e-webdav-session.c:3138
 msgid "Expected application/xml response, but none returned"
 msgstr "Очікувалась відповідь application/xml, але нічого повернуто"
 
-#: src/libedataserver/e-webdav-session.c:2840
-#: src/libedataserver/e-webdav-session.c:3029
+#: src/libedataserver/e-webdav-session.c:2952
+#: src/libedataserver/e-webdav-session.c:3141
 #, c-format
 msgid "Expected application/xml response, but %s returned"
 msgstr "Очікувалась відповідь application/xml, але повернуто %s"
 
-#: src/libedataserver/e-webdav-session.c:2852
-#: src/libedataserver/e-webdav-session.c:3042
+#: src/libedataserver/e-webdav-session.c:2964
+#: src/libedataserver/e-webdav-session.c:3154
 msgid "Failed to parse XML data"
 msgstr "Не вдалося проаналізувати дані XML"
 
-#: src/libedataserver/e-webdav-session.c:2923
+#: src/libedataserver/e-webdav-session.c:3035
 msgid "Failed to refresh lock"
 msgstr "Не вдалося оновити блокування"
 
-#: src/libedataserver/e-webdav-session.c:2974
+#: src/libedataserver/e-webdav-session.c:3086
 msgid "Failed to unlock"
 msgstr "Не вдалося розблокувати"
 
-#: src/libedataserver/e-webdav-session.c:3014
+#: src/libedataserver/e-webdav-session.c:3126
 #, c-format
 msgid "Expected multistatus response, but %d returned (%s)"
 msgstr "Очікувана багатостанова відповідь, але повернуто %d (%s)"
 
-#: src/libedataserver/e-webdav-session.c:3051
+#: src/libedataserver/e-webdav-session.c:3163
 msgid "XML data does not have root node"
 msgstr "Дані XML не містять кореневого вузла"
 
-#: src/libedataserver/e-webdav-session.c:3074
+#: src/libedataserver/e-webdav-session.c:3186
 #, c-format
 msgid "XML data doesn't have required structure (%s)"
 msgstr "Структура даних XML є відмінною від обов'язкової (%s)"
 
-#: src/libedataserver/e-webdav-session.c:4138
+#: src/libedataserver/e-webdav-session.c:4250
 msgid "Failed to get access control list"
 msgstr "Не вдалося отримати список керування доступом"
 
-#: src/libedataserver/e-webdav-session.c:4873
+#: src/libedataserver/e-webdav-session.c:4985
 msgid "Cannot store protected nor inherited Access Control Entry."
 msgstr ""
 "Неможливо зберегти захищений або успадкований запис керування доступом"
 
-#: src/libedataserver/e-webdav-session.c:4880
+#: src/libedataserver/e-webdav-session.c:4992
 msgid "Provided invalid principal kind for Access Control Entry."
 msgstr "Надано недійсний основний тип для запису керування доступом"
 
-#: src/libedataserver/e-webdav-session.c:4887
+#: src/libedataserver/e-webdav-session.c:4999
 msgid "Cannot store property-based Access Control Entry."
 msgstr "Неможливо зберегти запис керування доступом на основі властивостей."
 
-#: src/libedataserver/e-webdav-session.c:4894
+#: src/libedataserver/e-webdav-session.c:5006
 msgid "Access Control Entry can be only to Grant or Deny, but not None."
 msgstr ""
 "Запис керування доступом може бути лише «Grant» або «Deny», але не «None»"
 
-#: src/libedataserver/e-webdav-session.c:4902
+#: src/libedataserver/e-webdav-session.c:5014
 msgid "Access Control Entry can be only to Grant or Deny, but not both."
 msgstr ""
 "Запис керування доступом може бути лише «Grant» або «Deny», а не обидва "
 "водночас"
 
-#: src/libedataserver/e-webdav-session.c:4961
+#: src/libedataserver/e-webdav-session.c:5073
 msgid "Access Control Entry privilege cannot be NULL."
 msgstr "Привілеї запису керування доступом не можуть бути порожніми."
 
-#: src/libedataserver/e-webdav-session.c:5313
+#: src/libedataserver/e-webdav-session.c:5425
 msgid "Server did not return sync-token"
 msgstr "Сервер не повернув жетон синхронізації"
 
@@ -8794,56 +8706,55 @@ msgstr "Запит щодо реєстраційних даних було ск�
 msgid "Source “%s” doesn’t support prompt for credentials"
 msgstr "Джерело «%s» не підтримує запит облікових даних"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:402
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:410
 #, c-format
 msgid "Failed to obtain access token from address “%s”: %s"
 msgstr "Не вдалося отримати ключ доступу з адреси «%s»: %s"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:433
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:441
 msgid "Checking returned code"
 msgstr "Перевіряємо повернутий код"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:433
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:441
 msgid "Requesting access token, please wait…"
 msgstr "Просимо надати ключ доступу, будь ласка, зачекайте…"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:526
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1123
-#| msgid "Server response did not contain authorization data"
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:534
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1132
 msgid "The address does not contain an authorization code for this sign-in."
 msgstr "В адресі не міститься коду уповноваження для цього входу."
 
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Address Book authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:744
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:752
 #, c-format
 msgid "%s Address Book authentication request"
 msgstr "Запит щодо розпізнавання для доступу до адресної книги %s"
 
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Calendar authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:749
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:757
 #, c-format
 msgid "%s Calendar authentication request"
 msgstr "Запит щодо розпізнавання для доступу до календаря %s"
 
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Memo List authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:754
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:762
 #, c-format
 msgid "%s Memo List authentication request"
 msgstr "Запит щодо розпізнавання для доступу до списку приміток %s"
 
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Task List authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:759
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:767
 #, c-format
 msgid "%s Task List authentication request"
 msgstr "Запит щодо розпізнавання для доступу до списку завдань %s"
 
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Mail authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:765
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:773
 #, c-format
 msgid "%s Mail authentication request"
 msgstr "Запит розпізнавання від пошти %s"
@@ -8851,7 +8762,7 @@ msgstr "Запит розпізнавання від пошти %s"
 #. generic account prompt
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google account authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:770
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:778
 #, c-format
 msgid "%s account authentication request"
 msgstr "Запит щодо розпізнавання для доступу до облікового запису %s"
@@ -8859,7 +8770,7 @@ msgstr "Запит щодо розпізнавання для доступу д�
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:784
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:792
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your "
@@ -8871,7 +8782,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:791
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:799
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your "
@@ -8883,7 +8794,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:798
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:806
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your mail "
@@ -8895,7 +8806,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:805
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:813
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your mail "
@@ -8907,7 +8818,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:812
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:820
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your memo "
@@ -8919,7 +8830,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:819
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:827
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your task "
@@ -8931,7 +8842,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:826
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:834
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your "
@@ -8940,37 +8851,37 @@ msgstr ""
 "Щоб мати доступ до вашого облікового запису «%s», ви маєте увійти до вашого "
 "облікового запису %s і погодитися із умовами."
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1266
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1275
 #, c-format
 msgid "Failed to open browser: %s"
 msgstr "Не вдалося відкрити браузер: %s"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1341
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1350
 msgid "_Copy URL"
 msgstr "_Копіювати адресу"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1343
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1374
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1352
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1383
 msgid "Open in _Browser"
 msgstr "В_ідкрити у інтернет-навігаторі"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1360
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1369
 #, c-format
 msgid "Open with “%s”"
 msgstr "Відкрити за допомогою «%s»"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1470
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1479
 #: src/libedataserverui/e-credentials-prompter-impl-password.c:335
 #: src/libedataserverui/e-trust-prompt.c:105
 #: src/libedataserverui/e-webdav-discover-widget.c:1138
 msgid "_Cancel"
 msgstr "_Скасувати"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1570
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1579
 msgid "URL:"
 msgstr "Адреса:"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1645
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1654
 msgid ""
 "Open the above URL in a browser and go through the OAuth2 wizard there. Copy "
 "the resulting authorization code, or the URL the OAuth2 wizard finished "
@@ -8981,16 +8892,16 @@ msgstr ""
 "завершив роботу майстер OAuth2, до наведеного нижче поля і продовжіть "
 "процедуру розпізнавання."
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1682
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1691
 msgid "_Authorization code:"
 msgstr "Код _уповноваження:"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1695
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1704
 msgid "C_ontinue"
 msgstr "Пр_одовжити"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1903
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1904
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1912
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1913
 msgid "Preparing request, please wait…"
 msgstr "Готуємо запит, будь ласка, зачекайте…"
 
@@ -9222,27 +9133,22 @@ msgid "Dismiss _All"
 msgstr "Скасувати _все"
 
 #: src/libedataserverui/e-reminders-widget.c:1898
-#: src/services/evolution-user-prompter/prompt-user-gtk.c:106
 msgid "_Dismiss"
 msgstr "_Скасувати"
 
 #: src/libedataserverui/e-trust-prompt.c:104
-#: src/modules/trust-prompt/trust-prompt-gtk.c:116
 msgid "Certificate trust..."
 msgstr "Довіряти сертифікату…"
 
 #: src/libedataserverui/e-trust-prompt.c:106
-#: src/modules/trust-prompt/trust-prompt-gtk.c:117
 msgid "_Reject"
 msgstr "_Відхилити"
 
 #: src/libedataserverui/e-trust-prompt.c:107
-#: src/modules/trust-prompt/trust-prompt-gtk.c:118
 msgid "Accept _Temporarily"
 msgstr "Прийняти _тимчасово"
 
 #: src/libedataserverui/e-trust-prompt.c:108
-#: src/modules/trust-prompt/trust-prompt-gtk.c:119
 msgid "_Accept Permanently"
 msgstr "Прийняти _постійно"
 
@@ -9263,13 +9169,11 @@ msgid "Permanently accept the certificate"
 msgstr "Остаточно прийняти сертифікацію"
 
 #: src/libedataserverui/e-trust-prompt.c:206
-#: src/modules/trust-prompt/trust-prompt-gtk.c:156
 #, c-format
 msgid "SSL/TLS certificate for “%s” is not trusted. Do you wish to accept it?"
 msgstr "Сертифікат SSL/TLS для «%s» не є довіреним. Прийняти сертифікат?"
 
 #: src/libedataserverui/e-trust-prompt.c:228
-#: src/modules/trust-prompt/trust-prompt-gtk.c:171
 msgid "Reason:"
 msgstr "Причина:"
 
@@ -9278,29 +9182,24 @@ msgid "Detailed error:"
 msgstr "Повідомлення про помилку:"
 
 #: src/libedataserverui/e-trust-prompt.c:290
-#: src/modules/trust-prompt/module-trust-prompt.c:67
 msgid "The signing certificate authority is not known."
 msgstr "Засвідчуваний центр сертифіката невідомий."
 
 #: src/libedataserverui/e-trust-prompt.c:292
-#: src/modules/trust-prompt/module-trust-prompt.c:69
 msgid ""
 "The certificate does not match the expected identity of the site that it was "
 "retrieved from."
 msgstr "Сертифікат, отриманий від сайту, не відповідає очікуваному."
 
 #: src/libedataserverui/e-trust-prompt.c:294
-#: src/modules/trust-prompt/module-trust-prompt.c:71
 msgid "The certificate’s activation time is still in the future."
 msgstr "Час активації сертифіката ще не настав."
 
 #: src/libedataserverui/e-trust-prompt.c:296
-#: src/modules/trust-prompt/module-trust-prompt.c:73
 msgid "The certificate has expired."
 msgstr "Сертифікат вже застарілий."
 
 #: src/libedataserverui/e-trust-prompt.c:298
-#: src/modules/trust-prompt/module-trust-prompt.c:75
 msgid ""
 "The certificate has been revoked according to the connection’s certificate "
 "revocation list."
@@ -9309,7 +9208,6 @@ msgstr ""
 "з'єднання."
 
 #: src/libedataserverui/e-trust-prompt.c:300
-#: src/modules/trust-prompt/module-trust-prompt.c:77
 msgid "The certificate’s algorithm is considered insecure."
 msgstr "Алгоритм сертифіката вважається небезпечним."
 
@@ -9379,41 +9277,36 @@ msgstr "Код:%u — неочікувана відповідь від серв�
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:241
-#, c-format
 msgid "Failed to parse autodiscover response XML"
 msgstr "Не вдалося проаналізувати XML відповідь автовиявлення"
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:250
-#, c-format
 msgid "Failed to find Autodiscover element"
 msgstr "Не вдалося знайти елемент Autodiscover"
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:262
-#, c-format
 msgid "Failed to find Response element"
 msgstr "Не вдалося знайти елемент Response"
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:274
-#, c-format
 msgid "Failed to find Account element"
 msgstr "Не вдалося знайти елемент Account"
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:293
-#, c-format
 msgid "Failed to find ASUrl and OABUrl in autodiscover response"
 msgstr "Не вдалося знайти ASUrl і OABUrl у відповіді автовизначення"
 
-#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1758
+#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1805
 msgid "Unable to connect to the GNOME Online Accounts service"
 msgstr ""
 "Не вдалося встановити з'єднання із службою облікових записів в інтернеті "
 "GNOME"
 
-#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1770
+#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1817
 #, c-format
 msgid ""
 "Cannot find a corresponding account in the org.gnome.OnlineAccounts service "
@@ -9422,14 +9315,13 @@ msgstr ""
 "Не вдалося знайти відповідний запис у службі org.gnome.OnlineAccounts, за "
 "допомогою якого можна отримати ключ доступу до «%s»"
 
-#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1820
+#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1867
 #, c-format
 msgid "Failed to obtain an access token for “%s”: "
 msgstr "Не вдалося отримати маркер доступу для «%s»: "
 
 #: src/services/evolution-addressbook-factory/evolution-addressbook-factory.c:21
 #: src/services/evolution-calendar-factory/evolution-calendar-factory.c:23
-#: src/services/evolution-user-prompter/evolution-user-prompter.c:20
 msgid "Keep running after the last client is closed"
 msgstr "Зберігати запущеним після закриття останнього клієнта"
 
@@ -9744,65 +9636,51 @@ msgid "Failed to connect to source registry: %s\n"
 msgstr "Не вдалося з'єднатися із регістром джерела: %s\n"
 
 #: src/tools/list-sources/list-sources.c:433
-#, c-format
 msgid "No sources had been found\n"
 msgstr "Жодних джерел не знайдено\n"
 
-#: src/services/evolution-source-registry/builtin/birthdays.source.desktop.in:3
-msgid "Birthdays & Anniversaries"
-msgstr "Дні народження і річниці"
+#, c-format
+#~ msgid "Extension dialog “%s” not found."
+#~ msgstr "Діалогове вікно розширень «%s» не знайдено."
 
-#: src/services/evolution-source-registry/builtin/caldav-stub.source.desktop.in:3
-msgid "CalDAV"
-msgstr "CalDAV"
+#~ msgid "Birthdays & Anniversaries"
+#~ msgstr "Дні народження і річниці"
 
-#: src/services/evolution-source-registry/builtin/carddav-stub.source.desktop.in:3
-msgid "CardDAV"
-msgstr "CardDAV"
+#~ msgid "CalDAV"
+#~ msgstr "CalDAV"
 
-#: src/services/evolution-source-registry/builtin/contacts-stub.source.desktop.in:3
-msgid "Contacts"
-msgstr "Контакти"
+#~ msgid "CardDAV"
+#~ msgstr "CardDAV"
 
-#: src/services/evolution-source-registry/builtin/google-stub.source.desktop.in:3
-msgid "Google"
-msgstr "Google"
+#~ msgid "Contacts"
+#~ msgstr "Контакти"
 
-#: src/services/evolution-source-registry/builtin/ldap-stub.source.desktop.in:3
-msgid "On LDAP Servers"
-msgstr "На серверах LDAP"
+#~ msgid "Google"
+#~ msgstr "Google"
 
-#: src/services/evolution-source-registry/builtin/local.source.desktop.in:4
-#: src/services/evolution-source-registry/builtin/local-stub.source.desktop.in:5
-msgid "On This Computer"
-msgstr "На цьому комп'ютері"
+#~ msgid "On LDAP Servers"
+#~ msgstr "На серверах LDAP"
 
-#: src/services/evolution-source-registry/builtin/system-address-book.source.desktop.in:3
-#: src/services/evolution-source-registry/builtin/system-calendar.source.desktop.in:3
-#: src/services/evolution-source-registry/builtin/system-memo-list.source.desktop.in:3
-#: src/services/evolution-source-registry/builtin/system-task-list.source.desktop.in:3
-msgid "Personal"
-msgstr "Особисте"
+#~ msgid "On This Computer"
+#~ msgstr "На цьому комп'ютері"
 
-#: src/services/evolution-source-registry/builtin/system-proxy.source.desktop.in:3
-msgid "Default Proxy Settings"
-msgstr "Типові параметри проксі-сервера"
+#~ msgid "Personal"
+#~ msgstr "Особисте"
 
-#: src/services/evolution-source-registry/builtin/vfolder.source.desktop.in:4
-msgid "Search Folders"
-msgstr "Теки пошуку"
+#~ msgid "Default Proxy Settings"
+#~ msgstr "Типові параметри проксі-сервера"
 
-#: src/services/evolution-source-registry/builtin/weather-stub.source.desktop.in:3
-msgid "Weather"
-msgstr "Погода"
+#~ msgid "Search Folders"
+#~ msgstr "Теки пошуку"
 
-#: src/services/evolution-source-registry/builtin/webcal-stub.source.desktop.in:3
-msgid "On The Web"
-msgstr "У інтернеті"
+#~ msgid "Weather"
+#~ msgstr "Погода"
 
-#: src/services/evolution-source-registry/builtin/webdav-notes-stub.source.desktop.in:3
-msgid "WebDAV Notes"
-msgstr "Нотатки WebDAV"
+#~ msgid "On The Web"
+#~ msgstr "У інтернеті"
+
+#~ msgid "WebDAV Notes"
+#~ msgstr "Нотатки WebDAV"
 
 #~ msgid "This is a digitally encrypted message part"
 #~ msgstr "Ця частина повідомлення зашифрована"
