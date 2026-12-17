@@ -17,8 +17,8 @@ msgstr ""
 "Project-Id-Version: evolution-data-server.HEAD.tr\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/evolution-data-server/"
 "issues/\n"
-"POT-Creation-Date: 2026-10-21 09:55+0000\n"
-"PO-Revision-Date: 2026-10-22 08:00+0300\n"
+"POT-Creation-Date: 2026-12-11 09:51+0000\n"
+"PO-Revision-Date: 2026-12-17 08:00+0300\n"
 "Last-Translator: Emin Tufan Çetin <etcetin@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
 "Language: tr\n"
@@ -41,24 +41,24 @@ msgstr "Yıl Dönümü"
 msgid "Given URL “%s” doesn’t reference CardDAV address book"
 msgstr "Verilen URL “%s”, CardDAV adres defterine ait değil"
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1822
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:1753
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1833
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:2518
 #: src/calendar/backends/webdav-notes/e-cal-backend-webdav-notes.c:988
 msgid "Server didn’t return object’s href"
 msgstr "Sunucu nesnenin hrefʼini döndürmedi"
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1824
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:1755
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1835
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:2520
 #: src/calendar/backends/webdav-notes/e-cal-backend-webdav-notes.c:990
 msgid "Server didn’t return object’s ETag"
 msgstr "Sunucu nesnenin ETagʼini döndürmedi"
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1826
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1837
 msgid "Received object is not a valid vCard"
 msgstr "Alınan nesne geçerli bir vCard değil"
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1948
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:1925
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1959
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:2693
 #: src/calendar/backends/webdav-notes/e-cal-backend-webdav-notes.c:1273
 #, c-format
 msgid ""
@@ -70,7 +70,7 @@ msgstr ""
 "kaldırmayı ve evolution-data-server arka plan süreçlerini yeniden başlatmayı "
 "deneyebilirsiniz. Önbellek dosyası: %s"
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1954
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1965
 msgid "Object to save is not a valid vCard"
 msgstr "Kaydedilecek nesne geçerli bir vCard değil"
 
@@ -95,7 +95,6 @@ msgid "No UID in the contact"
 msgstr "Bağlantıda UID yok"
 
 #: src/addressbook/backends/file/e-book-backend-file.c:1057
-#, c-format
 msgid "Conflicting UIDs found in added contacts"
 msgstr "Eklenen bağlantılarda çakışan UIDʼler bulundu"
 
@@ -185,16 +184,16 @@ msgstr "Eski veri tabanını “%s”, “%s” olarak adlandırılamadı: %s"
 #: src/calendar/libedata-cal/e-cal-cache.c:1827
 #: src/camel/camel-filter-driver.c:1843 src/camel/camel-filter-driver.c:1978
 #: src/camel/camel-gpg-context.c:3232
-#: src/camel/providers/imapx/camel-imapx-server.c:3486
-#: src/camel/providers/imapx/camel-imapx-server.c:3492
-#: src/camel/providers/imapx/camel-imapx-server.c:3502
-#: src/camel/providers/imapx/camel-imapx-server.c:3514
+#: src/camel/providers/imapx/camel-imapx-server.c:3461
+#: src/camel/providers/imapx/camel-imapx-server.c:3467
+#: src/camel/providers/imapx/camel-imapx-server.c:3477
+#: src/camel/providers/imapx/camel-imapx-server.c:3489
 #: src/camel/providers/nntp/camel-nntp-store.c:410
 #: src/libebackend/e-server-side-source.c:504 src/libedataserver/e-client.c:172
 #: src/libedataserver/e-soup-session.c:1129
-#: src/libedataserver/e-soup-session.c:2245
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:404
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1266
+#: src/libedataserver/e-soup-session.c:2247
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:412
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1275
 #: src/libedataserverui/e-reminders-widget.c:2278
 #: src/tools/list-sources/list-sources.c:417
 msgid "Unknown error"
@@ -1065,12 +1064,10 @@ msgstr "“%s”e bağlanılamadı: "
 
 #: src/addressbook/libebook/e-book-client-view.c:978
 #: src/calendar/libecal/e-cal-client-view.c:656
-#, c-format
 msgid "Client disappeared"
 msgstr "İstemci yitirildi"
 
 #: src/addressbook/libedata-book/e-book-backend.c:3388
-#, c-format
 msgid "Addressbook backend does not support cursors"
 msgstr "Adres defteri art alanı imleçleri desteklemiyor"
 
@@ -1089,7 +1086,6 @@ msgstr "Düzenli ifade ayrıştırmada hata"
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:1536
 #: src/addressbook/libedata-book/e-book-cache.c:4859
 #: src/addressbook/libedata-book/e-book-sqlite.c:1896 src/camel/camel-db.c:843
-#, c-format
 msgid "Insufficient memory"
 msgstr "Yetersiz bellek"
 
@@ -1111,7 +1107,6 @@ msgstr ""
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:3051
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4152
-#, c-format
 msgid ""
 "Full search_contacts are not stored in cache. vcards cannot be returned."
 msgstr ""
@@ -1121,17 +1116,14 @@ msgstr ""
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4376
 #: src/addressbook/libedata-book/e-book-cache.c:3557
 #: src/addressbook/libedata-book/e-book-sqlite.c:5927
-#, c-format
 msgid "Query contained unsupported elements"
 msgstr "Sorgu desteklenmeyen elemanlar içeriyordu"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4287
-#, c-format
 msgid "Invalid Query"
 msgstr "Geçersiz Sorgu"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4311
-#, c-format
 msgid ""
 "Full search_contacts are not stored in cache. Hence only summary query is "
 "supported."
@@ -1143,12 +1135,10 @@ msgstr ""
 #: src/addressbook/libedata-book/e-data-book.c:855
 #: src/calendar/libedata-cal/e-data-cal.c:1134
 #: src/libedataserver/e-client.c:159
-#, c-format
 msgid "Invalid query"
 msgstr "Geçersiz sorgu"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4423
-#, c-format
 msgid ""
 "Full vcards are not stored in cache. Hence only summary query is supported."
 msgstr ""
@@ -1162,30 +1152,25 @@ msgstr "Veri tabanı dosyası silinemedi: hata no %d"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6035
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6435
-#, c-format
 msgid "Only summary queries are supported by EbSdbCursor"
 msgstr "EbSdbCursor yalnızca özet sorguları destekler"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6042
-#, c-format
 msgid "At least one sort field must be specified to use an EbSdbCursor"
 msgstr "EbSdbCursor kullanabilmek için en az bir sıralama alanı belirtilmeli"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6056
-#, c-format
 msgid "Cannot sort by a field that is not in the summary"
 msgstr ""
 "EbSdbCursorʼun kullanılabilmesi için en az bir arama alanı belirtilmelidir"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6063
-#, c-format
 msgid "Cannot sort by a field which may have multiple values"
 msgstr "Birden çok değeri olabilecek bir alan sıralanamıyor"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6196
 #: src/addressbook/libedata-book/e-book-cache.c:6190
 #: src/addressbook/libedata-book/e-book-sqlite.c:8225
-#, c-format
 msgid ""
 "Tried to step a cursor in reverse, but cursor is already at the beginning of "
 "the contact list"
@@ -1196,7 +1181,6 @@ msgstr ""
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6204
 #: src/addressbook/libedata-book/e-book-cache.c:6197
 #: src/addressbook/libedata-book/e-book-sqlite.c:8233
-#, c-format
 msgid ""
 "Tried to step a cursor forwards, but cursor is already at the end of the "
 "contact list"
@@ -1238,7 +1222,7 @@ msgstr "%s veri tabanı açılamadı: %s"
 #: src/calendar/libedata-cal/e-cal-cache.c:2939
 #: src/calendar/libedata-cal/e-cal-cache.c:3002
 #: src/calendar/libedata-cal/e-cal-cache.c:3173
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:1424
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:1426
 #: src/libebackend/e-cache.c:1358 src/libebackend/e-cache.c:2334
 #: src/libebackend/e-cache.c:2374
 #, c-format
@@ -1289,7 +1273,7 @@ msgid "Received object for UID “%s” is invalid"
 msgstr "UID “%s” için alınan nesne geçersiz"
 
 #: src/addressbook/libedata-book/e-book-meta-backend.c:1319
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:1372
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:1374
 msgid ""
 "Refresh skipped due to enabled Power Saver mode. Disable Power Saver mode "
 "and repeat the action."
@@ -1298,13 +1282,13 @@ msgstr ""
 "devre dışı bırakın ve eylemi yineleyin."
 
 #: src/addressbook/libedata-book/e-book-meta-backend.c:1325
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:1378
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:1380
 msgid "Refresh skipped due to being disabled on metered network."
 msgstr "Kotalı ağda devre dışı bırakıldığı için yenileme atlandı."
 
 #: src/addressbook/libedata-book/e-book-meta-backend.c:2042
 #: src/addressbook/libedata-book/e-book-meta-backend.c:2541
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:3435
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:3437
 #, c-format
 msgid "Failed to create cache “%s”:"
 msgstr "“%s” önbelleği oluşturulamadı:"
@@ -1403,12 +1387,12 @@ msgstr "İmleç hareket ettirilirken eşleşmemiş sürüm"
 msgid "Alphabetic index was set for incorrect locale"
 msgstr "Alfabetik indeks geçersiz bir yerele ayarlanmış"
 
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:347
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:786
 #, c-format
 msgid "Given URL “%s” doesn’t reference CalDAV calendar"
 msgstr "Verilen URL “%s”, CalDAV takvimine ait değil"
 
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:2479
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:3254
 msgid "Failed to parse response data"
 msgstr "Yanıt verisi ayrıştırılamadı"
 
@@ -1451,24 +1435,24 @@ msgstr "Takvim verisi kaydedilemedi: Hatalı URI."
 msgid "Cannot save calendar data"
 msgstr "Takvim verisi kaydedilemedi"
 
-#: src/calendar/backends/file/e-cal-backend-file.c:1190
-#: src/calendar/backends/file/e-cal-backend-file.c:1319
+#: src/calendar/backends/file/e-cal-backend-file.c:1213
+#: src/calendar/backends/file/e-cal-backend-file.c:1342
 #, c-format
 msgid "Cannot parse ICS file “%s”"
 msgstr "“%s” ISC dosyası ayrıştırılamadı"
 
-#: src/calendar/backends/file/e-cal-backend-file.c:1201
-#: src/calendar/backends/file/e-cal-backend-file.c:1330
+#: src/calendar/backends/file/e-cal-backend-file.c:1224
+#: src/calendar/backends/file/e-cal-backend-file.c:1353
 #, c-format
 msgid "File “%s” is not a VCALENDAR component"
 msgstr "“%s” dosyası bir VCALENDAR bileşeni değil"
 
 #. FIXME This should be doable once all the recurid stuff is done
-#: src/calendar/backends/file/e-cal-backend-file.c:3765
-#: src/calendar/backends/file/e-cal-backend-file.c:3771
-#: src/calendar/backends/file/e-cal-backend-file.c:3777
-#: src/calendar/backends/file/e-cal-backend-file.c:3804
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:2641
+#: src/calendar/backends/file/e-cal-backend-file.c:3788
+#: src/calendar/backends/file/e-cal-backend-file.c:3794
+#: src/calendar/backends/file/e-cal-backend-file.c:3800
+#: src/calendar/backends/file/e-cal-backend-file.c:3827
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:2643
 msgid "Unsupported method"
 msgstr "Desteklenmeyen yöntem"
 
@@ -1482,12 +1466,10 @@ msgid "Malformed URI “%s”: %s"
 msgstr "Bozuk URI “%s”: %s"
 
 #: src/calendar/backends/http/e-cal-backend-http.c:432
-#, c-format
 msgid "Bad file format."
 msgstr "Geçersiz dosya biçimi."
 
 #: src/calendar/backends/http/e-cal-backend-http.c:441
-#, c-format
 msgid "Not a calendar."
 msgstr "Takvim değil."
 
@@ -2481,14 +2463,14 @@ msgid "%d second"
 msgid_plural "%d seconds"
 msgstr[0] "%d saniye"
 
-#: src/calendar/libecal/e-reminder-watcher.c:3281
+#: src/calendar/libecal/e-reminder-watcher.c:3388
 msgid "No Summary"
 msgstr "Özet Yok"
 
 #. Translators: The first %s is replaced with the time string,
 #. the second %s with a duration, and the third %s with an event location,
 #. making it something like: "24.1.2018 10:30 (30 minutes) Meeting room A1"
-#: src/calendar/libecal/e-reminder-watcher.c:3297
+#: src/calendar/libecal/e-reminder-watcher.c:3404
 #, c-format
 msgctxt "overdue"
 msgid "%s (%s) %s"
@@ -2497,7 +2479,7 @@ msgstr "%s (%s) %s"
 #. Translators: The first %s is replaced with the time string,
 #. the second %s with a duration, making is something like:
 #. "24.1.2018 10:30 (30 minutes)"
-#: src/calendar/libecal/e-reminder-watcher.c:3302
+#: src/calendar/libecal/e-reminder-watcher.c:3409
 #, c-format
 msgctxt "overdue"
 msgid "%s (%s)"
@@ -2506,7 +2488,7 @@ msgstr "%s (%s)"
 #. Translators: The first %s is replaced with the time string,
 #. the second %s with an event location, making it something like:
 #. "24.1.2018 10:30 Meeting room A1"
-#: src/calendar/libecal/e-reminder-watcher.c:3307
+#: src/calendar/libecal/e-reminder-watcher.c:3414
 #, c-format
 msgctxt "overdue"
 msgid "%s %s"
@@ -2659,7 +2641,7 @@ msgstr "Geçersiz bileşenle saat dilimi eklenemedi"
 msgid "Received object for UID “%s” doesn’t contain any expected component"
 msgstr "UID “%s” için alınan nesne herhangi bir beklenen bileşeni içermiyor"
 
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:1929
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:1931
 msgid ""
 "Cannot modify all instances from a detached instance. Modify a series "
 "instance instead."
@@ -2667,7 +2649,7 @@ msgstr ""
 "Ayrılmış bir örnekten tüm örnekler değiştirilemez. Bunun yerine bir seri "
 "örneğini değiştirin."
 
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:4334
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:4336
 msgid "attachment.dat"
 msgstr "ek.dat"
 
@@ -2742,22 +2724,18 @@ msgid "Could not add calendar time zone: "
 msgstr "Takvim saat dilimi eklenemedi: "
 
 #: src/camel/camel-cipher-context.c:209
-#, c-format
 msgid "Signing is not supported by this cipher"
 msgstr "Bu şifreleyici ile imza desteklenmiyor"
 
 #: src/camel/camel-cipher-context.c:222
-#, c-format
 msgid "Verifying is not supported by this cipher"
 msgstr "Bu şifreleyici ile onaylama desteklenmiyor"
 
 #: src/camel/camel-cipher-context.c:238
-#, c-format
 msgid "Encryption is not supported by this cipher"
 msgstr "Bu şifreleyici ile şifreleme desteklenmiyor"
 
 #: src/camel/camel-cipher-context.c:252
-#, c-format
 msgid "Decryption is not supported by this cipher"
 msgstr "Bu şifreleyici ile şifre çözümü desteklenmiyor"
 
@@ -2774,7 +2752,6 @@ msgid "Decrypting message"
 msgstr "İletinin şifresi çözülüyor"
 
 #: src/camel/camel-data-cache.c:233
-#, c-format
 msgid "Unable to create cache path"
 msgstr "Önbellek yolu oluşturulamadı"
 
@@ -2841,12 +2818,10 @@ msgid "Error executing filter: %s: %s"
 msgstr "%s süzgecini çalıştırırken hata oluştu: %s"
 
 #: src/camel/camel-filter-driver.c:1753
-#, c-format
 msgid "Unable to open spool folder"
 msgstr "Kuyruk klasörü açılamadı"
 
 #: src/camel/camel-filter-driver.c:1765
-#, c-format
 msgid "Unable to process spool folder"
 msgstr "Kuyruk klasörü işlenemedi"
 
@@ -2954,19 +2929,19 @@ msgid "Filtering new message in “%s : %s”"
 msgid_plural "Filtering new messages in “%s : %s”"
 msgstr[0] "“%s : %s” içindeki yeni ileti süzülüyor"
 
-#: src/camel/camel-folder.c:1282
+#: src/camel/camel-folder.c:1283
 #: src/camel/providers/local/camel-maildir-folder.c:319
 msgid "Moving messages"
 msgstr "İletiler taşınıyor"
 
-#: src/camel/camel-folder.c:1285
+#: src/camel/camel-folder.c:1286
 msgid "Copying messages"
 msgstr "İletiler kopyalanıyor"
 
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:1330
+#: src/camel/camel-folder.c:1331
 #, c-format
 msgid "Quota information not supported for folder “%s : %s”"
 msgstr "“%s : %s” klasörü için kota bilgisi desteklenmiyor"
@@ -2974,27 +2949,27 @@ msgstr "“%s : %s” klasörü için kota bilgisi desteklenmiyor"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:1432
+#: src/camel/camel-folder.c:1433
 #, c-format
 msgid "Filtering folder “%s : %s”"
 msgstr "“%s : %s” klasörü süzülüyor"
 
-#: src/camel/camel-folder.c:1534
+#: src/camel/camel-folder.c:1535
 msgid "Cannot get message headers, local message file not found"
 msgstr "İleti başlıkları alınamadı, yerel ileti dosyası bulunamadı"
 
-#: src/camel/camel-folder.c:1550
+#: src/camel/camel-folder.c:1551
 msgid "Cannot search message headers remotely, not supported"
 msgstr "İleti başlıkları uzaktan aranamaz, desteklenmiyor"
 
-#: src/camel/camel-folder.c:1648
+#: src/camel/camel-folder.c:1649
 msgid "Cannot search message bodies remotely, not supported"
 msgstr "İleti gövdeleri uzaktan aranamaz, desteklenmiyor"
 
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:3407
+#: src/camel/camel-folder.c:3408
 #, c-format
 msgid "Expunging folder “%s : %s”"
 msgstr "“%s : %s” klasörü siliniyor"
@@ -3002,7 +2977,7 @@ msgstr "“%s : %s” klasörü siliniyor"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:3542
+#: src/camel/camel-folder.c:3543
 #, c-format
 msgid "Retrieving message “%s” in “%s : %s”"
 msgstr "“%2$s : %3$s” içindeki %1$s iletisi alınıyor"
@@ -3010,7 +2985,7 @@ msgstr "“%2$s : %3$s” içindeki %1$s iletisi alınıyor"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:3767
+#: src/camel/camel-folder.c:3768
 #, c-format
 msgid "Retrieving quota information for “%s : %s”"
 msgstr "“%s : %s” için kota bilgisi alınıyor"
@@ -3018,7 +2993,7 @@ msgstr "“%s : %s” için kota bilgisi alınıyor"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:4067
+#: src/camel/camel-folder.c:4068
 #, c-format
 msgid "Refreshing folder “%s : %s”"
 msgstr "“%s : %s” klasörü tazeleniyor"
@@ -3026,99 +3001,99 @@ msgstr "“%s : %s” klasörü tazeleniyor"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder-summary.c:1887
+#: src/camel/camel-folder-summary.c:1894
 #, c-format
 msgid "Release unused memory for folder “%s : %s”"
 msgstr "“%s : %s” klasörü için kullanılmayan belleği serbest bırak"
 
-#: src/camel/camel-folder-summary.c:2078
+#: src/camel/camel-folder-summary.c:2076
 msgid "Failed to load folder summary from the database"
 msgstr "Veri tabanından klasör özeti yüklenemedi"
 
-#: src/camel/camel-folder-view.c:2253 src/camel/camel-folder-view.c:2326
+#: src/camel/camel-folder-view.c:2234 src/camel/camel-folder-view.c:2307
 msgid "Older"
 msgstr "Eski"
 
-#: src/camel/camel-folder-view.c:2256
+#: src/camel/camel-folder-view.c:2237
 msgid "Future"
 msgstr "Gelecek"
 
-#: src/camel/camel-folder-view.c:2274
+#: src/camel/camel-folder-view.c:2255
 msgid "Today"
 msgstr "Bugün"
 
-#: src/camel/camel-folder-view.c:2276 src/camel/camel-folder-view.c:2285
+#: src/camel/camel-folder-view.c:2257 src/camel/camel-folder-view.c:2266
 msgid "Yesterday"
 msgstr "Dün"
 
-#: src/camel/camel-folder-view.c:2278 src/camel/camel-folder-view.c:2289
+#: src/camel/camel-folder-view.c:2259 src/camel/camel-folder-view.c:2270
 msgid "Last 7 Days"
 msgstr "Son 7 Gün"
 
-#: src/camel/camel-folder-view.c:2280
+#: src/camel/camel-folder-view.c:2261
 msgid "This Month"
 msgstr "Bu Ay"
 
-#: src/camel/camel-folder-view.c:2300
+#: src/camel/camel-folder-view.c:2281
 msgid "Last Month"
 msgstr "Son Ay"
 
-#: src/camel/camel-folder-view.c:2305
+#: src/camel/camel-folder-view.c:2286
 msgctxt "group-label"
 msgid "January"
 msgstr "Ocak"
 
-#: src/camel/camel-folder-view.c:2306
+#: src/camel/camel-folder-view.c:2287
 msgctxt "group-label"
 msgid "February"
 msgstr "Şubat"
 
-#: src/camel/camel-folder-view.c:2307
+#: src/camel/camel-folder-view.c:2288
 msgctxt "group-label"
 msgid "March"
 msgstr "Mart"
 
-#: src/camel/camel-folder-view.c:2308
+#: src/camel/camel-folder-view.c:2289
 msgctxt "group-label"
 msgid "April"
 msgstr "Nisan"
 
-#: src/camel/camel-folder-view.c:2309
+#: src/camel/camel-folder-view.c:2290
 msgctxt "group-label"
 msgid "May"
 msgstr "Mayıs"
 
-#: src/camel/camel-folder-view.c:2310
+#: src/camel/camel-folder-view.c:2291
 msgctxt "group-label"
 msgid "June"
 msgstr "Haziran"
 
-#: src/camel/camel-folder-view.c:2311
+#: src/camel/camel-folder-view.c:2292
 msgctxt "group-label"
 msgid "July"
 msgstr "Temmuz"
 
-#: src/camel/camel-folder-view.c:2312
+#: src/camel/camel-folder-view.c:2293
 msgctxt "group-label"
 msgid "August"
 msgstr "Ağustos"
 
-#: src/camel/camel-folder-view.c:2313
+#: src/camel/camel-folder-view.c:2294
 msgctxt "group-label"
 msgid "September"
 msgstr "Eylül"
 
-#: src/camel/camel-folder-view.c:2314
+#: src/camel/camel-folder-view.c:2295
 msgctxt "group-label"
 msgid "October"
 msgstr "Ekim"
 
-#: src/camel/camel-folder-view.c:2315
+#: src/camel/camel-folder-view.c:2296
 msgctxt "group-label"
 msgid "November"
 msgstr "Kasım"
 
-#: src/camel/camel-folder-view.c:2316
+#: src/camel/camel-folder-view.c:2297
 msgctxt "group-label"
 msgid "December"
 msgstr "Aralık"
@@ -3152,12 +3127,10 @@ msgstr ""
 "%s"
 
 #: src/camel/camel-gpg-context.c:1306
-#, c-format
 msgid "Failed to parse gpg userid hint."
 msgstr "gpg userid bilgisi ayrıştırılamadı."
 
 #: src/camel/camel-gpg-context.c:1331 src/camel/camel-gpg-context.c:1346
-#, c-format
 msgid "Failed to parse gpg passphrase request."
 msgstr "gpg parola metni isteği ayrıştırılamadı."
 
@@ -3195,12 +3168,10 @@ msgstr ""
 #: src/camel/camel-gpg-context.c:1426 src/camel/camel-net-utils.c:510
 #: src/camel/providers/nntp/camel-nntp-summary.c:404
 #: src/libedataserver/e-client.c:145
-#, c-format
 msgid "Cancelled"
 msgstr "İptal Edildi"
 
 #: src/camel/camel-gpg-context.c:1448
-#, c-format
 msgid "Failed to unlock secret key: 3 bad passphrases given."
 msgstr "Gizli anahtarın kilidi kaldırılamadı: 3 yanlış parola metni girildi."
 
@@ -3210,7 +3181,6 @@ msgid "Unexpected response from GnuPG: %s"
 msgstr "GnuPGʼden beklenmeyen yanıt: %s"
 
 #: src/camel/camel-gpg-context.c:1578
-#, c-format
 msgid "Failed to encrypt: No valid recipients specified."
 msgstr "Şifrelenemedi: Geçerli alıcı belirtilmedi."
 
@@ -3287,7 +3257,6 @@ msgstr "gpg çalıştırılamadı."
 #: src/camel/camel-gpg-context.c:2742 src/camel/camel-gpg-context.c:2762
 #: src/camel/camel-smime-context.c:1177 src/camel/camel-smime-context.c:1191
 #: src/camel/camel-smime-context.c:1203
-#, c-format
 msgid "Cannot verify message signature: Incorrect message format"
 msgstr "İleti imzası doğrulanamadı: Geçersiz ileti biçimi"
 
@@ -3301,17 +3270,14 @@ msgstr "Şifreleme verisi oluşturulamadı: "
 
 #: src/camel/camel-gpg-context.c:3121 src/camel/camel-gpg-context.c:3130
 #: src/camel/camel-gpg-context.c:3155
-#, c-format
 msgid "Cannot decrypt message: Incorrect message format"
 msgstr "İletinin şifresi çözülemedi: Geçersiz ileti biçimi"
 
 #: src/camel/camel-gpg-context.c:3143
-#, c-format
 msgid "Failed to decrypt MIME part: protocol error"
 msgstr "MIME parçasının şifresi çözülemedi: İletişim kuralı hatası"
 
 #: src/camel/camel-gpg-context.c:3226
-#, c-format
 msgid "Failed to decrypt MIME part: Secret key not found"
 msgstr "MIME parçasının şifresi çözülemedi: Gizli anahtar bulunamadı"
 
@@ -3440,18 +3406,15 @@ msgstr "Geçici mektup dosyası kopyalanırken hata: %s"
 
 #: src/camel/camel-multipart-signed.c:277
 #: src/camel/camel-multipart-signed.c:430
-#, c-format
 msgid "No content available"
 msgstr "Kullanılabilir içerik yok"
 
 #: src/camel/camel-multipart-signed.c:285
 #: src/camel/camel-multipart-signed.c:438
-#, c-format
 msgid "No signature available"
 msgstr "Kullanılabilir imza yok"
 
 #: src/camel/camel-multipart-signed.c:842
-#, c-format
 msgid "parse error"
 msgstr "ayrıştırma hatası"
 
@@ -3565,7 +3528,6 @@ msgid "This option will connect to the server using an anonymous login."
 msgstr "Bu seçenek sunucuya anonim bağlantı kuracaktır."
 
 #: src/camel/camel-sasl-anonymous.c:57
-#, c-format
 msgid "Authentication failed."
 msgstr "Kimlik doğrulanamadı."
 
@@ -3622,34 +3584,28 @@ msgstr ""
 "bağlantı kuracaktır."
 
 #: src/camel/camel-sasl-digest-md5.c:835
-#, c-format
 msgid "Server challenge too long (>2048 octets)"
 msgstr "Sunucu yanıtı çok uzun (>2048 oktet)"
 
 #: src/camel/camel-sasl-digest-md5.c:846
-#, c-format
 msgid "Server challenge invalid\n"
 msgstr "Sunucu sınaması geçersiz\n"
 
 #: src/camel/camel-sasl-digest-md5.c:854
-#, c-format
 msgid "Server challenge contained invalid “Quality of Protection” token"
 msgstr ""
 "Sunucu sınaması geçersiz “Quality of Protection” (Koruma Niteliği) jetonu "
 "içerdi"
 
 #: src/camel/camel-sasl-digest-md5.c:887
-#, c-format
 msgid "Server response did not contain authorization data"
 msgstr "Sunucu yanıtı kimlik doğrulama bilgisi içermiyor"
 
 #: src/camel/camel-sasl-digest-md5.c:908
-#, c-format
 msgid "Server response contained incomplete authorization data"
 msgstr "Sunucu yanıtı eksik kimlik doğrulama bilgisi içeriyor"
 
 #: src/camel/camel-sasl-digest-md5.c:921
-#, c-format
 msgid "Server response does not match"
 msgstr "Sunucu yanıtı uyuşmuyor"
 
@@ -3738,7 +3694,6 @@ msgstr "Yönlendirilen koşulların zamanı doldu."
 #: src/camel/camel-sasl-gssapi.c:224 src/camel/camel-sasl-gssapi.c:428
 #: src/camel/camel-sasl-gssapi.c:478 src/camel/camel-sasl-gssapi.c:495
 #: src/camel/providers/smtp/camel-smtp-transport.c:850
-#, c-format
 msgid "Bad authentication response from server."
 msgstr "Sunucudan hatalı kimlik doğrulama yanıtı."
 
@@ -3758,7 +3713,6 @@ msgstr ""
 "Bildirilen hata: %s"
 
 #: src/camel/camel-sasl-gssapi.c:507
-#, c-format
 msgid "Unsupported security layer."
 msgstr "Desteklenmeyen güvenlik katmanı."
 
@@ -3771,7 +3725,6 @@ msgid "This option will connect to the server using a simple password."
 msgstr "Bu seçenek sunucuya basit bir parola kullanarak bağlantı kuracaktır."
 
 #: src/camel/camel-sasl-login.c:88
-#, c-format
 msgid "Unknown authentication state."
 msgstr "Bilinmeyen kimlik doğrulama durumu."
 
@@ -3804,7 +3757,6 @@ msgid "POP Source UID"
 msgstr "POP Kaynak UIDʼi"
 
 #: src/camel/camel-sasl-popb4smtp.c:78
-#, c-format
 msgid "POP Before SMTP authentication using an unknown transport"
 msgstr "POP Before SMTP kimlik doğrulama bilinmeyen bir aktarım kullanıyor"
 
@@ -3880,7 +3832,7 @@ msgid "Invalid GType registered for protocol “%s”"
 msgstr "“%s” iletişim kuralı için geçersiz GType kaydedilmiş"
 
 #: src/camel/camel-session.c:532
-#: src/camel/providers/imapx/camel-imapx-server.c:3407
+#: src/camel/providers/imapx/camel-imapx-server.c:3382
 #: src/camel/providers/pop3/camel-pop3-store.c:292
 #: src/camel/providers/pop3/camel-pop3-store.c:901
 #: src/camel/providers/smtp/camel-smtp-transport.c:687
@@ -4791,12 +4743,10 @@ msgid "Certificate import failed"
 msgstr "Sertifika içe aktarılamadı"
 
 #: src/camel/camel-smime-context.c:763
-#, c-format
 msgid "Certificate is the only message, cannot verify certificates"
 msgstr "Yalnızca sertifikadan oluşan ileti, sertifikalar denetlenemiyor"
 
 #: src/camel/camel-smime-context.c:765
-#, c-format
 msgid "Certificate is the only message, certificates imported and verified"
 msgstr ""
 "Yalnızca sertifikadan oluşan ileti, sertifikalar aktarıldı ve denetlendi"
@@ -4871,43 +4821,43 @@ msgstr "Kodlayıcıya veri eklenemedi"
 msgid "S/MIME Decrypt: No encrypted content found"
 msgstr "S/MIME Şifre çözümü: Şifrelenemiş içerik bulunamadı"
 
-#: src/camel/camel-store.c:1582
+#: src/camel/camel-store.c:1589
 #, c-format
 msgid "Opening folder “%s”"
 msgstr "“%s” klasörü açılıyor"
 
-#: src/camel/camel-store.c:1887
+#: src/camel/camel-store.c:1895
 #, c-format
 msgid "Scanning folders in “%s”"
 msgstr "“%s” içerisindeki klasörler taranıyor"
 
-#: src/camel/camel-store.c:1915 src/camel/camel-store.c:1960
+#: src/camel/camel-store.c:1923 src/camel/camel-store.c:1968
 #: src/camel/camel-vtrash-folder.c:35
 msgid "Trash"
 msgstr "Çöp"
 
-#: src/camel/camel-store.c:1929 src/camel/camel-store.c:1977
+#: src/camel/camel-store.c:1937 src/camel/camel-store.c:1985
 #: src/camel/camel-vtrash-folder.c:37
 msgid "Junk"
 msgstr "Gereksiz"
 
-#: src/camel/camel-store.c:2582
+#: src/camel/camel-store.c:2590
 #, c-format
 msgid "Cannot create folder: %s: folder exists"
 msgstr "Klasör oluşturulamadı: %s: klasör zaten var"
 
-#: src/camel/camel-store.c:2589
+#: src/camel/camel-store.c:2597
 #, c-format
 msgid "Creating folder “%s”"
 msgstr "“%s” klasörü oluşturuluyor"
 
-#: src/camel/camel-store.c:2767
+#: src/camel/camel-store.c:2775
 #: src/camel/providers/local/camel-maildir-store.c:334
 #, c-format
 msgid "Cannot delete folder: %s: Invalid operation"
 msgstr "Klasör silinemedi: %s: Geçersiz işlem"
 
-#: src/camel/camel-store.c:2958
+#: src/camel/camel-store.c:2966
 #: src/camel/providers/local/camel-maildir-store.c:908
 #, c-format
 msgid "Cannot rename folder: %s: Invalid operation"
@@ -4997,7 +4947,6 @@ msgstr "CamelHttpStream ile yalnızca başa dönme desteklenir"
 
 #: src/camel/camel-stream-process.c:267
 #: src/camel/providers/smtp/camel-smtp-transport.c:738
-#, c-format
 msgid "Connection cancelled"
 msgstr "Bağlantı iptal edildi"
 
@@ -5026,8 +4975,7 @@ msgstr "URL “%s” ayrıştırılamadı"
 msgid "Updating search folder “%s”"
 msgstr "“%s” arama klasörü güncelleniyor"
 
-#: src/camel/camel-vee-folder.c:1222 src/camel/camel-vee-folder.c:1348
-#, c-format
+#: src/camel/camel-vee-folder.c:1232 src/camel/camel-vee-folder.c:1358
 msgid "Cannot copy or move messages into a Virtual Folder"
 msgstr "İletiler Sanal Klasöre kopyalanamıyor ya da taşınamıyor"
 
@@ -5035,17 +4983,17 @@ msgstr "İletiler Sanal Klasöre kopyalanamıyor ya da taşınamıyor"
 #. is replaced with an account name and the third “%s” is replaced with a full
 #. path name. The spaces around “:” are intentional, as the whole “%s : %s” is
 #. meant as an absolute identification of the folder.
-#: src/camel/camel-vee-folder.c:1259
+#: src/camel/camel-vee-folder.c:1269
 #, c-format
 msgid "No such message %s in “%s : %s”"
 msgstr "“%2$s : %3$s” içerisinde %1$s iletisi yok"
 
-#: src/camel/camel-vee-folder.c:1324
+#: src/camel/camel-vee-folder.c:1334
 #, c-format
 msgid "Error storing “%s”: "
 msgstr "“%s” depolanırken hata oluştu: "
 
-#: src/camel/camel-vee-folder.c:1432
+#: src/camel/camel-vee-folder.c:1442
 msgid "Automatically _update on change in source folders"
 msgstr "Kaynak klasörlerde değişikliklerde kendiliğinden _güncelle"
 
@@ -5067,46 +5015,44 @@ msgstr "İletiler Çöp klasörüne kopyalanamıyor"
 msgid "Cannot copy messages to the Junk folder"
 msgstr "İletiler Gereksiz klasörüne kopyalanamıyor"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:971
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:974
 #, c-format
 msgid "You must be working online to complete this operation (%s)"
 msgstr "Bu işlemi tamamlayabilmek için çevrim içi çalışmalısınız (%s)"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:979
-#: src/camel/providers/imapx/camel-imapx-server.c:3579
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:982
+#: src/camel/providers/imapx/camel-imapx-server.c:3554
 #: src/camel/providers/nntp/camel-nntp-store.c:339
 #: src/camel/providers/nntp/camel-nntp-store.c:1341
 #: src/camel/providers/nntp/camel-nntp-store.c:2154
 #: src/camel/providers/nntp/camel-nntp-store.c:2390
-#: src/camel/providers/pop3/camel-pop3-folder.c:443
-#: src/camel/providers/pop3/camel-pop3-folder.c:642
-#: src/camel/providers/pop3/camel-pop3-folder.c:927
-#: src/camel/providers/pop3/camel-pop3-folder.c:1140
+#: src/camel/providers/pop3/camel-pop3-folder.c:445
+#: src/camel/providers/pop3/camel-pop3-folder.c:647
+#: src/camel/providers/pop3/camel-pop3-folder.c:939
+#: src/camel/providers/pop3/camel-pop3-folder.c:1154
 #: src/camel/providers/pop3/camel-pop3-store.c:280
 #: src/camel/providers/pop3/camel-pop3-store.c:611
 #: src/camel/providers/pop3/camel-pop3-store.c:661
 #: src/camel/providers/pop3/camel-pop3-store.c:758
 #: src/camel/providers/pop3/camel-pop3-store.c:1216
 #: src/camel/providers/smtp/camel-smtp-transport.c:538
-#, c-format
 msgid "You must be working online to complete this operation"
 msgstr "Bu işlemi tamamlayabilmek için çevrim içi çalışmalısınız"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1625
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1730
-#, c-format
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1628
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1733
 msgid "No destination folder specified"
 msgstr "Hedef klasör belirtilmedi"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1652
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1655
 msgid "Unable to move junk messages"
 msgstr "Önemsiz iletiler taşınamadı"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1763
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1766
 msgid "Unable to move deleted messages"
 msgstr "Silinen iletiler taşınamadı"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1851
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1854
 msgid "Unable to move Not-Junk messages"
 msgstr "Önemsiz olmayan iletiler taşınamadı"
 
@@ -5163,7 +5109,6 @@ msgid "No IMAP mailbox available for folder “%s : %s”"
 msgstr "“%s : %s” klasörü için geçerli IMAP posta kutusu yok"
 
 #: src/camel/providers/imapx/camel-imapx-input-stream.c:88
-#, c-format
 msgid "Source stream returned no data"
 msgstr "Kaynak akışı veri döndürmedi"
 
@@ -5317,41 +5262,41 @@ msgstr "IMAP"
 msgid "For reading and storing mail on IMAP servers."
 msgstr "IMAP sunucularından ileti alma ve göndermede kullanmak için."
 
-#: src/camel/providers/imapx/camel-imapx-server.c:1185
+#: src/camel/providers/imapx/camel-imapx-server.c:1160
 msgid "Error writing to cache stream"
 msgstr "Ön bellek akışına yazmada hata"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3202
-#: src/camel/providers/imapx/camel-imapx-server.c:3289
-#: src/camel/providers/imapx/camel-imapx-server.c:3612
+#: src/camel/providers/imapx/camel-imapx-server.c:3177
+#: src/camel/providers/imapx/camel-imapx-server.c:3264
+#: src/camel/providers/imapx/camel-imapx-server.c:3587
 msgid "Failed to get capabilities"
 msgstr "Yetenekler alınamadı"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3221
+#: src/camel/providers/imapx/camel-imapx-server.c:3196
 #, c-format
 msgid "Failed to connect to IMAP server %s in secure mode: %s"
 msgstr "%s IMAP sunucusuna güvenli kipte bağlanamadı: %s"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3222
+#: src/camel/providers/imapx/camel-imapx-server.c:3197
 #: src/camel/providers/smtp/camel-smtp-transport.c:274
 msgid "STARTTLS not supported"
 msgstr "STARTTLS desteklenmiyor"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3231
+#: src/camel/providers/imapx/camel-imapx-server.c:3206
 msgid "Failed to issue STARTTLS"
 msgstr "STARTTLS verilemedi"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3278
+#: src/camel/providers/imapx/camel-imapx-server.c:3253
 #, c-format
 msgid "Failed to connect to IMAP server %s in secure mode: "
 msgstr "%s IMAP sunucusuna güvenli kipte bağlanamadı: "
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3394
+#: src/camel/providers/imapx/camel-imapx-server.c:3369
 #, c-format
 msgid "IMAP server %s does not support %s authentication"
 msgstr "%s IMAP sunucusu %s kimlik doğrulamayı desteklemiyor"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3420
+#: src/camel/providers/imapx/camel-imapx-server.c:3395
 #, c-format
 msgid ""
 "Plaintext authentication disallowed on insecure connections. Change "
@@ -5360,177 +5305,177 @@ msgstr ""
 "Güvenli olmayan bağlantılarda düz metin kimlik doğrulamaya izin verilmedi. "
 "“%s” hesabı için şifrelemeyi STARTTLS veya TLS olarak değiştirin."
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3433
+#: src/camel/providers/imapx/camel-imapx-server.c:3408
 #: src/camel/providers/nntp/camel-nntp-store.c:445
 #: src/camel/providers/nntp/camel-nntp-store.c:587
 msgid "Cannot authenticate without a username"
 msgstr "Kullanıcı adı olmadan kimlik doğrulanamaz"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3442
+#: src/camel/providers/imapx/camel-imapx-server.c:3417
 #: src/camel/providers/nntp/camel-nntp-store.c:596
 #: src/camel/providers/pop3/camel-pop3-store.c:794
 #: src/camel/providers/pop3/camel-pop3-store.c:844
 msgid "Authentication password not available"
 msgstr "Kimlik doğrulama parolası kullanılabilir değil"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3452
-#: src/camel/providers/imapx/camel-imapx-server.c:3465
+#: src/camel/providers/imapx/camel-imapx-server.c:3427
+#: src/camel/providers/imapx/camel-imapx-server.c:3440
 msgid "Failed to authenticate"
 msgstr "Kimlik doğrulanamadı"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3537
+#: src/camel/providers/imapx/camel-imapx-server.c:3512
 msgid "Failed to issue ID"
 msgstr "ID verilemedi"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3639
+#: src/camel/providers/imapx/camel-imapx-server.c:3614
 msgid "Failed to issue ENABLE UTF8=ACCEPT"
 msgstr "ENABLE UTF8=ACCEPT verilemedi"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3661
+#: src/camel/providers/imapx/camel-imapx-server.c:3636
 msgid "Failed to issue NAMESPACE"
 msgstr "NAMESPACE verilemedi"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3679
+#: src/camel/providers/imapx/camel-imapx-server.c:3654
 msgid "Failed to enable QResync"
 msgstr "QResync etkinleştirilemedi"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3724
+#: src/camel/providers/imapx/camel-imapx-server.c:3699
 msgid "Failed to issue NOTIFY"
 msgstr "NOTIFY verilemedi"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4212
+#: src/camel/providers/imapx/camel-imapx-server.c:4191
 msgid "Failed to select mailbox"
 msgstr "Posta kutusu seçilemedi"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4313
+#: src/camel/providers/imapx/camel-imapx-server.c:4292
 msgid "Cannot issue command, no stream available"
 msgstr "Komut verilemiyor, kullanılabilir akış yok"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4576
+#: src/camel/providers/imapx/camel-imapx-server.c:4558
 #, c-format
 msgid "Cannot get message with message ID %s: %s"
 msgstr "%s ileti IDʼsine sahip ileti alınamıyor: %s"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4577
+#: src/camel/providers/imapx/camel-imapx-server.c:4559
 msgid "No such message available."
 msgstr "Böyle bir ileti yok."
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4621
-#: src/camel/providers/imapx/camel-imapx-server.c:4646
-#: src/camel/providers/imapx/camel-imapx-server.c:4685
+#: src/camel/providers/imapx/camel-imapx-server.c:4603
+#: src/camel/providers/imapx/camel-imapx-server.c:4628
+#: src/camel/providers/imapx/camel-imapx-server.c:4667
 msgid "Error fetching message"
 msgstr "İleti alınırken hata"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4663
-#: src/camel/providers/imapx/camel-imapx-server.c:5387
+#: src/camel/providers/imapx/camel-imapx-server.c:4645
+#: src/camel/providers/imapx/camel-imapx-server.c:5353
 msgid "Error performing NOOP"
 msgstr "NOOP İşlemi başarısız"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4678
+#: src/camel/providers/imapx/camel-imapx-server.c:4660
 msgid "Failed to close the cache stream"
 msgstr "Önbellek akışı kapatılamadı"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4937
+#: src/camel/providers/imapx/camel-imapx-server.c:4915
 msgid "Error moving messages"
 msgstr "İletiler taşınırken hata"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4937
+#: src/camel/providers/imapx/camel-imapx-server.c:4915
 msgid "Error copying messages"
 msgstr "İletiler kopyalanırken hata"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5170
-#: src/camel/providers/imapx/camel-imapx-server.c:5190
-#: src/camel/providers/imapx/camel-imapx-server.c:5198
+#: src/camel/providers/imapx/camel-imapx-server.c:5135
+#: src/camel/providers/imapx/camel-imapx-server.c:5155
+#: src/camel/providers/imapx/camel-imapx-server.c:5163
 msgid "Cannot create spool file: "
 msgstr "Kuyruk dosyası oluşturulamadı: "
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5284
+#: src/camel/providers/imapx/camel-imapx-server.c:5249
 msgid "Error appending message"
 msgstr "İleti eklenirken hata"
 
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/providers/imapx/camel-imapx-server.c:5564
+#: src/camel/providers/imapx/camel-imapx-server.c:5574
 #, c-format
 msgid "Scanning for changed messages in “%s : %s”"
 msgstr "“%s : %s” içerisindeki değiştirilen iletiler taranıyor"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5568
+#: src/camel/providers/imapx/camel-imapx-server.c:5578
 msgid "Error scanning changes"
 msgstr "Değişiklikler taranırken hata"
 
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/providers/imapx/camel-imapx-server.c:5592
+#: src/camel/providers/imapx/camel-imapx-server.c:5602
 #, c-format
 msgid "Fetching summary information for new messages in “%s : %s”"
 msgstr "“%s : %s” içindeki yeni iletilerin özet bilgisi getiriliyor"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5627
+#: src/camel/providers/imapx/camel-imapx-server.c:5637
 msgid "Error fetching message info"
 msgstr "İleti bilgisi getirilirken hata"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5817
+#: src/camel/providers/imapx/camel-imapx-server.c:5832
 msgid "Error running STATUS"
 msgstr "STATUS çalıştırılırken hata"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6447
-#: src/camel/providers/imapx/camel-imapx-server.c:6480
-#: src/camel/providers/imapx/camel-imapx-server.c:6543
+#: src/camel/providers/imapx/camel-imapx-server.c:6469
+#: src/camel/providers/imapx/camel-imapx-server.c:6502
+#: src/camel/providers/imapx/camel-imapx-server.c:6565
 msgid "Error syncing changes"
 msgstr "Değişiklikler eşlenirken hata"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6618
-#: src/camel/providers/imapx/camel-imapx-server.c:6643
-#: src/camel/providers/imapx/camel-imapx-server.c:6802
+#: src/camel/providers/imapx/camel-imapx-server.c:6640
+#: src/camel/providers/imapx/camel-imapx-server.c:6665
+#: src/camel/providers/imapx/camel-imapx-server.c:6825
 msgid "Error expunging message"
 msgstr "İleti silinirken hata"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6870
+#: src/camel/providers/imapx/camel-imapx-server.c:6893
 msgid "Error fetching folders"
 msgstr "Klasörler alınırken hata"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6878
+#: src/camel/providers/imapx/camel-imapx-server.c:6901
 msgid "Error fetching subscribed folders"
 msgstr "Abone olunan klasörler getirilirken hata"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6935
+#: src/camel/providers/imapx/camel-imapx-server.c:6958
 msgid "Error creating folder"
 msgstr "Klasör oluştururken hata"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6985
+#: src/camel/providers/imapx/camel-imapx-server.c:7008
 msgid "Error deleting folder"
 msgstr "Klasör silinirken hata"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7031
+#: src/camel/providers/imapx/camel-imapx-server.c:7054
 msgid "Error renaming folder"
 msgstr "Klasör yeniden adlandırılırken hata"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7063
+#: src/camel/providers/imapx/camel-imapx-server.c:7086
 msgid "Error subscribing to folder"
 msgstr "Klasöre abone olunurken hata"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7099
+#: src/camel/providers/imapx/camel-imapx-server.c:7122
 msgid "Error unsubscribing from folder"
 msgstr "Klasör aboneliği iptal edilirken hata"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7139
+#: src/camel/providers/imapx/camel-imapx-server.c:7162
 msgid "IMAP server does not support quotas"
 msgstr "IMAP sunucusu kotaları desteklemiyor"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7151
+#: src/camel/providers/imapx/camel-imapx-server.c:7174
 msgid "Error retrieving quota information"
 msgstr "Kota bilgisi getirilirken hata"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7216
-#: src/camel/providers/imapx/camel-imapx-server.c:7311
+#: src/camel/providers/imapx/camel-imapx-server.c:7239
+#: src/camel/providers/imapx/camel-imapx-server.c:7334
 msgid "Search failed"
 msgstr "Arama başarısız"
 
 #. Blocks, until the DONE is issued or on inactivity timeout, error, ...
-#: src/camel/providers/imapx/camel-imapx-server.c:7450
+#: src/camel/providers/imapx/camel-imapx-server.c:7473
 msgid "Error running IDLE"
 msgstr "IDLE çalıştırılırken hata"
 
@@ -5849,7 +5794,6 @@ msgid "Cannot get folder: %s: %s"
 msgstr "Klasör alınamıyor: %s: %s"
 
 #: src/camel/providers/local/camel-local-store.c:265
-#, c-format
 msgid "Local stores do not have an inbox"
 msgstr "Yerel kayıtlar bir gelen kutusuna sahip değil"
 
@@ -6001,7 +5945,6 @@ msgstr "%s üzerinde klasör kilidi oluşturulamadı: %s"
 
 #: src/camel/providers/local/camel-mbox-store.c:388
 #: src/camel/providers/local/camel-mbox-store.c:577
-#, c-format
 msgid "Cannot create a folder by this name."
 msgstr "Bu adda bir klasör oluşturulamıyor."
 
@@ -6052,7 +5995,6 @@ msgid "Could not delete folder summary file “%s”: %s"
 msgstr "“%s” klasör özet dosyası silinemedi: %s"
 
 #: src/camel/providers/local/camel-mbox-store.c:802
-#, c-format
 msgid "The new folder name is illegal."
 msgstr "Yeni klasör adı geçerli bir ad değil."
 
@@ -6108,7 +6050,6 @@ msgstr "Klasör kaydedilemedi: %s"
 
 #: src/camel/providers/local/camel-mbox-summary.c:797
 #: src/camel/providers/local/camel-mbox-summary.c:1064
-#, c-format
 msgid ""
 "MBOX file is corrupted, please fix it. (Expected a From line, but didn’t get "
 "it.)"
@@ -6117,7 +6058,6 @@ msgstr ""
 
 #: src/camel/providers/local/camel-mbox-summary.c:807
 #: src/camel/providers/local/camel-mbox-summary.c:1076
-#, c-format
 msgid "Summary and folder mismatch, even after a sync"
 msgstr "Özet ve klasör, eşzamanlandırmadan sonra bile eşleşmiyor"
 
@@ -6216,17 +6156,14 @@ msgid "“%s” is not a mailbox file."
 msgstr "“%s” bir posta kutusu dosyası değil."
 
 #: src/camel/providers/local/camel-spool-store.c:579
-#, c-format
 msgid "Store does not support an INBOX"
 msgstr "Saklama Gelen Kutusu desteklemiyor"
 
 #: src/camel/providers/local/camel-spool-store.c:598
-#, c-format
 msgid "Spool folders cannot be deleted"
 msgstr "Kuyruk klasörleri silinemez"
 
 #: src/camel/providers/local/camel-spool-store.c:613
-#, c-format
 msgid "Spool folders cannot be renamed"
 msgstr "Kuyruk klasörleri yeniden adlandırılamaz"
 
@@ -6266,20 +6203,20 @@ msgstr "İç hata: UID geçersiz biçimde: %s"
 #: src/camel/providers/nntp/camel-nntp-folder.c:264
 #: src/camel/providers/nntp/camel-nntp-folder.c:268
 #: src/camel/providers/nntp/camel-nntp-folder.c:571
-#: src/camel/providers/pop3/camel-pop3-folder.c:472
-#: src/camel/providers/pop3/camel-pop3-folder.c:505
-#: src/camel/providers/pop3/camel-pop3-folder.c:538
-#: src/camel/providers/pop3/camel-pop3-folder.c:558
-#: src/camel/providers/pop3/camel-pop3-folder.c:574
-#: src/camel/providers/pop3/camel-pop3-folder.c:586
+#: src/camel/providers/pop3/camel-pop3-folder.c:475
+#: src/camel/providers/pop3/camel-pop3-folder.c:508
+#: src/camel/providers/pop3/camel-pop3-folder.c:541
+#: src/camel/providers/pop3/camel-pop3-folder.c:562
+#: src/camel/providers/pop3/camel-pop3-folder.c:578
+#: src/camel/providers/pop3/camel-pop3-folder.c:591
 #, c-format
 msgid "Cannot get message %s: "
 msgstr "İleti %s alınamıyor: "
 
 #: src/camel/providers/nntp/camel-nntp-folder.c:278
 #: src/camel/providers/nntp/camel-nntp-folder.c:283
-#: src/camel/providers/pop3/camel-pop3-folder.c:570
-#: src/camel/providers/pop3/camel-pop3-folder.c:1096
+#: src/camel/providers/pop3/camel-pop3-folder.c:574
+#: src/camel/providers/pop3/camel-pop3-folder.c:1110
 #, c-format
 msgid "Cannot get message %s: %s"
 msgstr "İleti %s alınamıyor: %s"
@@ -6295,12 +6232,10 @@ msgid "Posting failed: "
 msgstr "Gönderme başarısız: "
 
 #: src/camel/providers/nntp/camel-nntp-folder.c:560
-#, c-format
 msgid "This message is not currently available"
 msgstr "Bu ileti kullanılabilir değil"
 
 #: src/camel/providers/nntp/camel-nntp-folder.c:666
-#, c-format
 msgid "You cannot copy messages from a NNTP folder"
 msgstr "NNTP klasöründen iletileri kopyalayamazsınız"
 
@@ -6394,22 +6329,18 @@ msgstr ""
 "%s"
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1358
-#, c-format
 msgid "You cannot create a folder in a News store: subscribe instead."
 msgstr "Haber grubu kaydında klasör oluşturamazsınız: onun yerine kaydolun."
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1374
-#, c-format
 msgid "You cannot rename a folder in a News store."
 msgstr "Haber grubu kaydında yeniden adlandırma yapamazsınız."
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1397
-#, c-format
 msgid "You cannot remove a folder in a News store: unsubscribe instead."
 msgstr "Haber grubu kaydında klasör silemezsiniz: onun yerine kaydınızı silin."
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1614
-#, c-format
 msgid ""
 "You cannot subscribe to this newsgroup:\n"
 "\n"
@@ -6420,7 +6351,6 @@ msgstr ""
 "Böyle bir haber grubu yok. Seçilen öge muhtemelen bir ana klasör."
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1681
-#, c-format
 msgid ""
 "You cannot unsubscribe to this newsgroup:\n"
 "\n"
@@ -6436,7 +6366,6 @@ msgstr "NNTP Komutu başarısız oldu: "
 
 #: src/camel/providers/nntp/camel-nntp-store.c:2294
 #: src/camel/providers/nntp/camel-nntp-store.c:2327
-#, c-format
 msgid "Not connected."
 msgstr "Bağlı değil."
 
@@ -6466,38 +6395,38 @@ msgstr "Headʼden beklenmeyen sunucu yanıtı: %s"
 msgid "Operation failed: %s"
 msgstr "İşlem başarısız oldu: %s"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:351
-#: src/camel/providers/pop3/camel-pop3-folder.c:435
+#: src/camel/providers/pop3/camel-pop3-folder.c:353
+#: src/camel/providers/pop3/camel-pop3-folder.c:437
 #, c-format
 msgid "No message with UID %s"
 msgstr "%s UIDʼli ileti yok"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:451
+#: src/camel/providers/pop3/camel-pop3-folder.c:453
 #, c-format
 msgid "Retrieving POP message %d"
 msgstr "POP iletisi %d alınıyor"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:571
+#: src/camel/providers/pop3/camel-pop3-folder.c:575
 msgid "Unknown reason"
 msgstr "Bilinmeyen neden"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:654
+#: src/camel/providers/pop3/camel-pop3-folder.c:659
 msgid "Retrieving POP summary"
 msgstr "POP özeti alınıyor"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:709
-#: src/camel/providers/pop3/camel-pop3-folder.c:712
-#: src/camel/providers/pop3/camel-pop3-folder.c:725
-#: src/camel/providers/pop3/camel-pop3-folder.c:738
-#: src/camel/providers/pop3/camel-pop3-folder.c:752
+#: src/camel/providers/pop3/camel-pop3-folder.c:721
+#: src/camel/providers/pop3/camel-pop3-folder.c:724
+#: src/camel/providers/pop3/camel-pop3-folder.c:737
+#: src/camel/providers/pop3/camel-pop3-folder.c:750
+#: src/camel/providers/pop3/camel-pop3-folder.c:764
 msgid "Cannot get POP summary: "
 msgstr "POP özeti alınamıyor: "
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:900
+#: src/camel/providers/pop3/camel-pop3-folder.c:912
 msgid "Expunging old messages"
 msgstr "Eski iletiler yokediliyor"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:932
+#: src/camel/providers/pop3/camel-pop3-folder.c:944
 msgid "Expunging deleted messages"
 msgstr "Silinen iletiler yokediliyor"
 
@@ -6669,12 +6598,10 @@ msgid "No such folder “%s”."
 msgstr "“%s” klasörü yok."
 
 #: src/camel/providers/pop3/camel-pop3-store.c:1028
-#, c-format
 msgid "POP3 stores have no folder hierarchy"
 msgstr "POP3 kayıtlarının klasör hiyerarşisi yok"
 
 #: src/camel/providers/sendmail/camel-sendmail-provider.c:16
-#: src/services/evolution-source-registry/builtin/sendmail.source.desktop.in:3
 msgid "Sendmail"
 msgstr "Sendmail"
 
@@ -6693,22 +6620,18 @@ msgid "Mail delivery via the sendmail program"
 msgstr "Sendmail üzerinden mektup gönderimi"
 
 #: src/camel/providers/sendmail/camel-sendmail-transport.c:123
-#, c-format
 msgid "Failed to read From address"
 msgstr "Gönderen adresi okunamadı"
 
 #: src/camel/providers/sendmail/camel-sendmail-transport.c:140
-#, c-format
 msgid "Message send in offline mode is disabled"
 msgstr "Çevrim dışı kipte ileti gönderimi etkin değil"
 
 #: src/camel/providers/sendmail/camel-sendmail-transport.c:168
-#, c-format
 msgid "Could not parse recipient list"
 msgstr "Alıcı listesi ayrıştırılamadı"
 
 #: src/camel/providers/sendmail/camel-sendmail-transport.c:185
-#, c-format
 msgid "Could not parse arguments"
 msgstr "Değişkenler ayrıştırılamadı"
 
@@ -6806,7 +6729,6 @@ msgid "SMTP server %s does not support %s authentication"
 msgstr "%s SMTP sunucusu %s kimlik doğrulama desteklemiyor"
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:677
-#, c-format
 msgid "No SASL mechanism was specified"
 msgstr "Herhangi bir SASL mekanizması belirtilmemiş"
 
@@ -6821,12 +6743,10 @@ msgid "AUTH command failed: "
 msgstr "AUTH komutu başarısız: "
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:958
-#, c-format
 msgid "Cannot send message: service not connected."
 msgstr "İleti gönderilemiyor: hizmet bağlı değil."
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:967
-#, c-format
 msgid "Cannot send message: sender address not valid."
 msgstr "İleti gönderilemiyor: gönderen adresi geçerli değil."
 
@@ -6835,12 +6755,10 @@ msgid "Sending message"
 msgstr "İletiler gönderiliyor"
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:1003
-#, c-format
 msgid "Cannot send message: no recipients defined."
 msgstr "İleti gönderilemiyor: hiçbir alıcı belirtilmemiş."
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:1018
-#, c-format
 msgid "Cannot send message: one or more invalid recipients"
 msgstr "İleti gönderilemiyor: bir ya da daha fazla hatalı alıcı"
 
@@ -7541,12 +7459,12 @@ msgstr "Bellek yetersiz"
 msgid "Can not make parent directory: %s"
 msgstr "Üst dizin yapılamıyor: %s"
 
-#: src/libebackend/e-collection-backend.c:1101
+#: src/libebackend/e-collection-backend.c:1132
 #, c-format
 msgid "%s does not support creating remote resources"
 msgstr "%s uzak kaynakların oluşturulmasını desteklemiyor"
 
-#: src/libebackend/e-collection-backend.c:1157
+#: src/libebackend/e-collection-backend.c:1188
 #, c-format
 msgid "%s does not support deleting remote resources"
 msgstr "%s uzak kaynakların silinmesini desteklemiyor"
@@ -7572,7 +7490,7 @@ msgid "Failed to lookup credentials: "
 msgstr "Kimlik bilgilerini aranamadı: "
 
 #: src/libebackend/e-server-side-source.c:1379
-#: src/libedataserver/e-source.c:1629
+#: src/libedataserver/e-source.c:1635
 #, c-format
 msgid "Data source “%s” does not support creating remote resources"
 msgstr "Veri kaynağı “%s” uzak kaynakların oluşturulmasını desteklemiyor"
@@ -7585,7 +7503,7 @@ msgstr ""
 "“%s” veri kaynağının uzak kaynakları oluşturacak bir toplama arka ucu yok"
 
 #: src/libebackend/e-server-side-source.c:1421
-#: src/libedataserver/e-source.c:1725
+#: src/libedataserver/e-source.c:1731
 #, c-format
 msgid "Data source “%s” does not support deleting remote resources"
 msgstr "Veri kaynağı “%s” uzak kaynakların silinmesini desteklemiyor"
@@ -7598,13 +7516,12 @@ msgstr "“%s” veri kaynağının uzak kaynakları silecek bir toplama arka uc
 
 #: src/libebackend/e-server-side-source.c:1474
 #: src/libebackend/e-source-registry-server.c:1038
-#: src/libedataserver/e-source.c:1846
+#: src/libedataserver/e-source.c:1852
 #, c-format
 msgid "Data source “%s” does not support OAuth 2.0 authentication"
 msgstr "Veri kaynağı “%s” OAuth 2.0 kimlik doğrulama desteklemiyor"
 
 #: src/libebackend/e-server-side-source.c:1878
-#, c-format
 msgid "File must have a “.source” extension"
 msgstr "Dosyanın “.source” uzantısı olmalı"
 
@@ -7638,119 +7555,114 @@ msgstr "“%s” kaynak UID’i için “%s” modülü yüklenemez"
 msgid "Failed to create backend of type “%s” for source UID “%s”"
 msgstr "“%s” kaynak UID’i için “%s” türünün arka ucu oluşturulamadı"
 
-#: src/libebackend/e-user-prompter-server.c:288
-#, c-format
-msgid "Extension dialog “%s” not found."
-msgstr "Uzantı iletişim penceresi “%s” bulunamadı."
-
-#: src/libedataserver/e-categories.c:34
+#: src/libedataserver/e-categories.c:35
 msgctxt "CategoryName"
 msgid "Anniversary"
 msgstr "Yıl Dönümü"
 
-#: src/libedataserver/e-categories.c:35
+#: src/libedataserver/e-categories.c:36
 msgctxt "CategoryName"
 msgid "Birthday"
 msgstr "Doğum Günü"
 
-#: src/libedataserver/e-categories.c:36
+#: src/libedataserver/e-categories.c:37
 msgctxt "CategoryName"
 msgid "Business"
 msgstr "İş"
 
-#: src/libedataserver/e-categories.c:37
+#: src/libedataserver/e-categories.c:38
 msgctxt "CategoryName"
 msgid "Competition"
 msgstr "Rekabet"
 
-#: src/libedataserver/e-categories.c:38
+#: src/libedataserver/e-categories.c:39
 msgctxt "CategoryName"
 msgid "Favorites"
 msgstr "Gözdeler"
 
-#: src/libedataserver/e-categories.c:39
+#: src/libedataserver/e-categories.c:40
 msgctxt "CategoryName"
 msgid "Gifts"
 msgstr "Hediyeler"
 
-#: src/libedataserver/e-categories.c:40
+#: src/libedataserver/e-categories.c:41
 msgctxt "CategoryName"
 msgid "Goals/Objectives"
 msgstr "Hedefler/Amaçlar"
 
-#: src/libedataserver/e-categories.c:41
+#: src/libedataserver/e-categories.c:42
 msgctxt "CategoryName"
 msgid "Holiday"
 msgstr "Tatil"
 
-#: src/libedataserver/e-categories.c:42
+#: src/libedataserver/e-categories.c:43
 msgctxt "CategoryName"
 msgid "Holiday Cards"
 msgstr "Tatil Kartları"
 
 #. important people (e.g. new business partners)
-#: src/libedataserver/e-categories.c:44
+#: src/libedataserver/e-categories.c:45
 msgctxt "CategoryName"
 msgid "Hot Contacts"
 msgstr "Yeni Bağlantılar"
 
-#: src/libedataserver/e-categories.c:45
+#: src/libedataserver/e-categories.c:46
 msgctxt "CategoryName"
 msgid "Ideas"
 msgstr "Fikirler"
 
-#: src/libedataserver/e-categories.c:46
+#: src/libedataserver/e-categories.c:47
 msgctxt "CategoryName"
 msgid "International"
 msgstr "Uluslararası"
 
-#: src/libedataserver/e-categories.c:47
+#: src/libedataserver/e-categories.c:48
 msgctxt "CategoryName"
 msgid "Key Customer"
 msgstr "Anahtar Müşteri"
 
-#: src/libedataserver/e-categories.c:48
+#: src/libedataserver/e-categories.c:49
 msgctxt "CategoryName"
 msgid "Miscellaneous"
 msgstr "Çeşitli"
 
-#: src/libedataserver/e-categories.c:49
+#: src/libedataserver/e-categories.c:50
 msgctxt "CategoryName"
 msgid "Personal"
 msgstr "Kişisel"
 
-#: src/libedataserver/e-categories.c:50
+#: src/libedataserver/e-categories.c:51
 msgctxt "CategoryName"
 msgid "Phone Calls"
 msgstr "Telefon Görüşmeleri"
 
 #. Translators: "Status" is a category name; it can mean anything user wants to
-#: src/libedataserver/e-categories.c:52
+#: src/libedataserver/e-categories.c:53
 msgctxt "CategoryName"
 msgid "Status"
 msgstr "Durum"
 
-#: src/libedataserver/e-categories.c:53
+#: src/libedataserver/e-categories.c:54
 msgctxt "CategoryName"
 msgid "Strategies"
 msgstr "Stratejiler"
 
-#: src/libedataserver/e-categories.c:54
+#: src/libedataserver/e-categories.c:55
 msgctxt "CategoryName"
 msgid "Suppliers"
 msgstr "Tedarikçiler"
 
-#: src/libedataserver/e-categories.c:55
+#: src/libedataserver/e-categories.c:56
 msgctxt "CategoryName"
 msgid "Time & Expenses"
 msgstr "Zaman ve Harcamalar"
 
-#: src/libedataserver/e-categories.c:56
+#: src/libedataserver/e-categories.c:57
 msgctxt "CategoryName"
 msgid "VIP"
 msgstr "VIP"
 
-#: src/libedataserver/e-categories.c:57
+#: src/libedataserver/e-categories.c:58
 msgctxt "CategoryName"
 msgid "Waiting"
 msgstr "Bekliyor"
@@ -7830,7 +7742,7 @@ msgstr "Art alan henüz açık değil"
 msgid "Object is out of sync"
 msgstr "Nesne eşleşmiş değil"
 
-#: src/libedataserver/e-client.c:1952
+#: src/libedataserver/e-client.c:1973
 msgid "Timeout was reached"
 msgstr "Zaman aşımı gerçekleşti"
 
@@ -7870,98 +7782,97 @@ msgstr "Sunucudan JSON nesnesi dönmedi"
 msgid "Failed to call %s: "
 msgstr "%s aranamıyor: "
 
-#: src/libedataserver/e-ms-oapxbc.c:121
+#: src/libedataserver/e-ms-oapxbc.c:126
 msgid "Failed to create broker proxy: "
 msgstr "Kesici vekili oluşturulamadı: "
 
-#: src/libedataserver/e-ms-oapxbc.c:187
+#: src/libedataserver/e-ms-oapxbc.c:192
 msgid "Failed to call getAccounts: "
 msgstr "getAccounts aranamadı: "
 
-#: src/libedataserver/e-ms-oapxbc.c:195
+#: src/libedataserver/e-ms-oapxbc.c:200
 msgid "Failed to parse getAccounts response: "
 msgstr "getAccounts yanıtı ayrıştırılamadı"
 
-#: src/libedataserver/e-ms-oapxbc.c:202
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:207
 msgid "Failed to parse getAccounts response: root is not an object"
 msgstr "GetAccounts yanıtı ayrıştırılamadı: kök bir nesne değil"
 
-#: src/libedataserver/e-ms-oapxbc.c:354
+#: src/libedataserver/e-ms-oapxbc.c:359
 msgid "Failed to acquire PRT SSO cookie: "
 msgstr "PRT SSO çerezi alınamadı: "
 
-#: src/libedataserver/e-ms-oapxbc.c:362
+#: src/libedataserver/e-ms-oapxbc.c:367
 msgid "Failed to parse acquirePrtSsoCookie response: "
 msgstr "acquirePrtSsoCookie yanıtı ayrıştırılamadı: "
 
-#: src/libedataserver/e-ms-oapxbc.c:367
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:372
 msgid "Failed to parse acquirePrtSsoCookie response: root is not an object"
 msgstr "AcquirePrtSsoCookie yanıtı ayrıştırılamadı: kök bir nesne değil"
 
-#: src/libedataserver/e-ms-oapxbc.c:380
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:385
 msgid "No PrtSsoCookie in response"
 msgstr "Yanıtta PrtSsoCookie yok"
 
-#: src/libedataserver/e-ms-oapxbc.c:389 src/libedataserver/e-ms-oapxbc.c:396
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:394 src/libedataserver/e-ms-oapxbc.c:401
 msgid "Failed to parse acquirePrtSsoCookie response: invalid PrtSsoCookie data"
 msgstr ""
 "acquirePrtSsoCookie yanıtı ayrıştırılamadı: geçersiz PrtSsoCookie verisi"
 
-#: src/libedataserver/e-ms-oapxbc.c:407
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:412
 msgid "Failed to create SOAP cookie"
 msgstr "SOAP çerezi oluşturulamadı"
 
-#: src/libedataserver/e-oauth2-service.c:156
+#: src/libedataserver/e-oauth2-service.c:280
 #, c-format
 msgid "The OAuth2 service “%s” has no token endpoint set for this account"
 msgstr "“%s” OAuth2 hizmetinde bu hesap için belirlenmiş jeton uç noktası yok"
 
-#: src/libedataserver/e-oauth2-service.c:1163
+#: src/libedataserver/e-oauth2-service.c:1328
 msgid "Malformed, no message body set"
 msgstr "Hatalı biçimlendirilmiş, ileti gövdesi takımı yok"
 
-#: src/libedataserver/e-oauth2-service.c:1397
+#: src/libedataserver/e-oauth2-service.c:1562
 msgid "Token record is incomplete"
 msgstr "Jeton kaydı tamamlanmamış"
 
 #. Translators: The first %s is a display name of the source, the second is its UID and
 #. the third is the name of the OAuth service.
-#: src/libedataserver/e-oauth2-service.c:1424
-#: src/libedataserver/e-oauth2-service.c:1466
+#: src/libedataserver/e-oauth2-service.c:1591
+#: src/libedataserver/e-oauth2-service.c:1636
 #, c-format
 msgid "Source “%s” (%s) is not valid for “%s” OAuth2 service"
 msgstr "“%s” (%s) kaynağı, “%s” OAuth2 hizmeti için geçerli değil"
 
-#: src/libedataserver/e-oauth2-service.c:1481
+#: src/libedataserver/e-oauth2-service.c:1651
 msgid "OAuth2 secret not found"
 msgstr "OAuth2 gizi bulunamadı"
 
-#: src/libedataserver/e-oauth2-service.c:1508
+#: src/libedataserver/e-oauth2-service.c:1684
+msgid "OAuth2 secret is outdated, sign in again, please."
+msgstr "OAuth2 giz tarihi dolmuş, lütfen yeniden oturum açın."
+
+#: src/libedataserver/e-oauth2-service.c:1684
 msgid "OAuth2 secret record is incomplete"
 msgstr "OAuth2 giz kaydı tamamlanmamış"
 
-#: src/libedataserver/e-oauth2-service.c:1561
-#: src/libedataserver/e-oauth2-service.c:1666
+#: src/libedataserver/e-oauth2-service.c:1738
+#: src/libedataserver/e-oauth2-service.c:1843
 msgid "Failed to create HTTP session"
 msgstr "HTTP oturumu oluşturulamadı"
 
-#: src/libedataserver/e-oauth2-service.c:1575
-#: src/libedataserver/e-oauth2-service.c:1680
+#: src/libedataserver/e-oauth2-service.c:1752
+#: src/libedataserver/e-oauth2-service.c:1857
 #, c-format
 msgid "Failed to create HTTP request for “%s”"
 msgstr "“%s” için HTTP isteği oluşturulamadı"
 
-#: src/libedataserver/e-oauth2-service.c:1704
+#: src/libedataserver/e-oauth2-service.c:1881
 #, c-format
 msgid "Received incorrect response from server “%s”."
 msgstr "“%s” sunucusundan geçersiz yanıt alındı."
 
-#: src/libedataserver/e-oauth2-service.c:1727
+#: src/libedataserver/e-oauth2-service.c:1904
 #, c-format
 msgid ""
 "Failed to refresh access token. Sign to the server again, please.\n"
@@ -7972,47 +7883,47 @@ msgstr ""
 "\n"
 "Ayrıntılı hata: %s"
 
-#: src/libedataserver/e-oauth2-service.c:1730
+#: src/libedataserver/e-oauth2-service.c:1907
 msgid "Failed to refresh access token. Sign to the server again, please."
 msgstr "Erişim jetonu yenilenemedi. Lütfen sunucuya yeniden giriş yapın."
 
 #. Translators: The first %s is a display name of the source, the second is its UID.
-#: src/libedataserver/e-oauth2-service.c:1781
+#: src/libedataserver/e-oauth2-service.c:1958
 #, c-format
 msgid "Source “%s” (%s) is not a valid OAuth2 source"
 msgstr "“%s” (%s) kaynağı geçerli bir OAuth2 kaynağı değil"
 
-#: src/libedataserver/e-oauth2-service.c:2157
+#: src/libedataserver/e-oauth2-service.c:2334
 msgid ""
 "The access token is expired and it failed to refresh it. Sign to the server "
 "again, please."
 msgstr ""
 "Erişim jetonunun süresi dolmuş ve yenilenemedi. Lütfen yeniden giriş yapın."
 
-#: src/libedataserver/e-oauth2-service.c:2171
+#: src/libedataserver/e-oauth2-service.c:2348
 msgid "Failed to obtain access token. Sign to the server again, please."
 msgstr "Erişim jetonu alınamadı. Lütfen sunucuya yeniden giriş yapın."
 
 #. Translators: This is a user-visible string, display name of an OAuth2 service.
-#: src/libedataserver/e-oauth2-service-dynamic.c:126
+#: src/libedataserver/e-oauth2-service-dynamic.c:108
 msgctxt "OAuth2Service"
 msgid "OAuth2 (automatic)"
 msgstr "OAuth2 (kendiliğinden)"
 
 #. Translators: This is a user-visible string, display name of an OAuth2 service.
-#: src/libedataserver/e-oauth2-service-google.c:48
+#: src/libedataserver/e-oauth2-service-google.c:54
 msgctxt "OAuth2Service"
 msgid "Google"
 msgstr "Google"
 
 #. Translators: This is a user-visible string, display name of an OAuth2 service.
-#: src/libedataserver/e-oauth2-service-outlook.c:51
+#: src/libedataserver/e-oauth2-service-outlook.c:57
 msgctxt "OAuth2Service"
 msgid "Outlook"
 msgstr "Outlook"
 
 #. Translators: This is a user-visible string, display name of an OAuth2 service.
-#: src/libedataserver/e-oauth2-service-yahoo.c:43
+#: src/libedataserver/e-oauth2-service-yahoo.c:49
 msgctxt "OAuth2Service"
 msgid "Yahoo!"
 msgstr "Yahoo!"
@@ -8035,23 +7946,23 @@ msgstr "HTTP hatası %d ile başarısızlık: %s"
 msgid "Failed to setup authentication"
 msgstr "Kimlik doğrulama kurulamadı"
 
-#: src/libedataserver/e-soup-session.c:1900
+#: src/libedataserver/e-soup-session.c:1902
 #, c-format
 msgid "Server is busy, waiting to retry (%d:%02d minute)"
 msgid_plural "Server is busy, waiting to retry (%d:%02d minutes)"
 msgstr[0] "Sunucu meşgul, yeniden denemek için bekleniyor (%d:%02d dakika)"
 
-#: src/libedataserver/e-soup-session.c:1906
+#: src/libedataserver/e-soup-session.c:1908
 #, c-format
 msgid "Server is busy, waiting to retry (%d second)"
 msgid_plural "Server is busy, waiting to retry (%d seconds)"
 msgstr[0] "Sunucu meşgul, yeniden denemek için bekleniyor (%d saniye)"
 
-#: src/libedataserver/e-soup-session.c:2027
+#: src/libedataserver/e-soup-session.c:2029
 msgid "Too many redirects"
 msgstr "Çok sayıda yönlendirme"
 
-#: src/libedataserver/e-soup-session.c:2049
+#: src/libedataserver/e-soup-session.c:2051
 msgid "Redirect from HTTPS to HTTP is not allowed"
 msgstr "HTTPS’den HTTP’ye yönlendirmeye izin verilmiyor"
 
@@ -8060,21 +7971,21 @@ msgstr "HTTPS’den HTTP’ye yönlendirmeye izin verilmiyor"
 msgid "Source file is missing a [%s] group"
 msgstr "Kaynak dosyası [%s] grubu içermiyor"
 
-#: src/libedataserver/e-source.c:1423
+#: src/libedataserver/e-source.c:1429
 #, c-format
 msgid "Data source “%s” is not removable"
 msgstr "Veri kaynağı “%s” kaldırılabilir değil"
 
-#: src/libedataserver/e-source.c:1540
+#: src/libedataserver/e-source.c:1546
 #, c-format
 msgid "Data source “%s” is not writable"
 msgstr "Ver kaynağı “%s” yazılabilir değil"
 
-#: src/libedataserver/e-source.c:1886
+#: src/libedataserver/e-source.c:1892
 msgid "Failed to obtain OAuth 2.0 access token"
 msgstr "OAuth 2.0 erişim jetonu alınamadı"
 
-#: src/libedataserver/e-source.c:2226
+#: src/libedataserver/e-source.c:2232
 msgid "Unnamed"
 msgstr "Adsız"
 
@@ -8095,7 +8006,6 @@ msgid "Password not found"
 msgstr "Parola bulunamadı"
 
 #: src/libedataserver/e-source-mail-signature.c:452
-#, c-format
 msgid "Signature script must be a local file"
 msgstr "İmza betiği yerel bir dosya olmalı"
 
@@ -8254,11 +8164,11 @@ msgstr "%I %p"
 msgid "Notes"
 msgstr "Notlar"
 
-#: src/libedataserver/e-webdav-session.c:719
+#: src/libedataserver/e-webdav-session.c:738
 msgid "Cannot determine destination URL without WebDAV extension"
 msgstr "WebDAV uzantısı olmadan hedef URL saptanamaz"
 
-#: src/libedataserver/e-webdav-session.c:981
+#: src/libedataserver/e-webdav-session.c:1000
 #, c-format
 msgid ""
 "The server responded with an HTML page, which can mean there’s an error on "
@@ -8267,8 +8177,7 @@ msgstr ""
 "Sunucu, bir HTML sayfasıyla yanıt verdi; bu, sunucuda veya istemci isteğinde "
 "bir hata olduğu anlamına gelebilir. Kullanılan URI şu: %s"
 
-#: src/libedataserver/e-webdav-session.c:983
-#, c-format
+#: src/libedataserver/e-webdav-session.c:1002
 msgid ""
 "The server responded with an HTML page, which can mean there’s an error on "
 "the server or with the client request."
@@ -8281,7 +8190,7 @@ msgstr ""
 #. The '%d' is replaced with actual HTTP status code.
 #. The second '%s' is replaced with a reason phrase of the error (user readable text).
 #. The last '%s' is replaced with detailed error text, as returned by the server.
-#: src/libedataserver/e-webdav-session.c:1004
+#: src/libedataserver/e-webdav-session.c:1023
 #, c-format
 msgid "%s: HTTP error code %d (%s): %s"
 msgstr "%s: HTTP hata kodu %d (%s): %s"
@@ -8289,7 +8198,7 @@ msgstr "%s: HTTP hata kodu %d (%s): %s"
 #. Translators: The '%d' is replaced with actual HTTP status code.
 #. The '%s' is replaced with a reason phrase of the error (user readable text).
 #. The last '%s' is replaced with detailed error text, as returned by the server.
-#: src/libedataserver/e-webdav-session.c:1012
+#: src/libedataserver/e-webdav-session.c:1031
 #, c-format
 msgid "Failed with HTTP error code %d (%s): %s"
 msgstr "HTTP hatası %d ile başarısızlık (%s): %s"
@@ -8298,162 +8207,162 @@ msgstr "HTTP hatası %d ile başarısızlık (%s): %s"
 #. by the caller, which can be in a form: "Failed with something".
 #. The '%d' is replaced with actual HTTP status code.
 #. The second '%s' is replaced with a reason phrase of the error (user readable text).
-#: src/libedataserver/e-webdav-session.c:1027
+#: src/libedataserver/e-webdav-session.c:1046
 #, c-format
 msgid "%s: HTTP error code %d (%s)"
 msgstr "%s: HTTP hata kodu %d (%s)"
 
 #. Translators: The '%d' is replaced with actual HTTP status code.
 #. The '%s' is replaced with a reason phrase of the error (user readable text).
-#: src/libedataserver/e-webdav-session.c:1033
+#: src/libedataserver/e-webdav-session.c:1052
 #, c-format
 msgid "Failed with HTTP error code %d (%s)"
 msgstr "HTTP hatası %d ile başarısızlık (%s)"
 
-#: src/libedataserver/e-webdav-session.c:1348
+#: src/libedataserver/e-webdav-session.c:1347
 msgid "Failed to post data"
 msgstr "Veri gönderilemedi"
 
-#: src/libedataserver/e-webdav-session.c:1412
-#: src/libedataserver/e-webdav-session.c:1522
-#: src/libedataserver/e-webdav-session.c:1594
-#: src/libedataserver/e-webdav-session.c:2812
-#: src/libedataserver/e-webdav-session.c:4128
+#: src/libedataserver/e-webdav-session.c:1411
+#: src/libedataserver/e-webdav-session.c:1521
+#: src/libedataserver/e-webdav-session.c:1596
+#: src/libedataserver/e-webdav-session.c:2924
+#: src/libedataserver/e-webdav-session.c:4240
 msgid "Failed to get input XML content"
 msgstr "Girdi XML içeriği alınamadı"
 
-#: src/libedataserver/e-webdav-session.c:1423
+#: src/libedataserver/e-webdav-session.c:1422
 msgid "Failed to get properties"
 msgstr "Özellikler alınamadı"
 
-#: src/libedataserver/e-webdav-session.c:1532
+#: src/libedataserver/e-webdav-session.c:1531
 msgid "Failed to update properties"
 msgstr "Özellikler güncellenemedi"
 
-#: src/libedataserver/e-webdav-session.c:1604
+#: src/libedataserver/e-webdav-session.c:1606
 msgid "Failed to issue REPORT"
 msgstr "RAPOR bildirilemedi"
 
-#: src/libedataserver/e-webdav-session.c:1714
+#: src/libedataserver/e-webdav-session.c:1754
 msgid "Failed to create collection"
 msgstr "Koleksiyon oluşturulamadı"
 
-#: src/libedataserver/e-webdav-session.c:1797
-#: src/libedataserver/e-webdav-session.c:1947
+#: src/libedataserver/e-webdav-session.c:1837
+#: src/libedataserver/e-webdav-session.c:1987
 msgid "Failed to get XML request content"
 msgstr "XML istek içeriği alınamadı"
 
-#: src/libedataserver/e-webdav-session.c:1809
+#: src/libedataserver/e-webdav-session.c:1849
 msgid "Failed to create address book"
 msgstr "Adres defteri oluşturulamadı"
 
-#: src/libedataserver/e-webdav-session.c:1960
+#: src/libedataserver/e-webdav-session.c:2000
 msgid "Failed to create calendar"
 msgstr "Takvim oluşturulamadı"
 
-#: src/libedataserver/e-webdav-session.c:2085
-#: src/libedataserver/e-webdav-session.c:2096
+#: src/libedataserver/e-webdav-session.c:2161
+#: src/libedataserver/e-webdav-session.c:2172
 msgid "Failed to read resource"
 msgstr "Kaynak okunamadı"
 
-#: src/libedataserver/e-webdav-session.c:2332
-#: src/libedataserver/e-webdav-session.c:2474
+#: src/libedataserver/e-webdav-session.c:2444
+#: src/libedataserver/e-webdav-session.c:2586
 msgid "Failed to put data"
 msgstr "Veri konulamadı"
 
-#: src/libedataserver/e-webdav-session.c:2340
-#: src/libedataserver/e-webdav-session.c:2482
+#: src/libedataserver/e-webdav-session.c:2452
+#: src/libedataserver/e-webdav-session.c:2594
 #, c-format
 msgid "Failed to put data to server, error code %d (%s)"
 msgstr "Veri sunucuya konulamadı, hata kodu %d (%s)"
 
-#: src/libedataserver/e-webdav-session.c:2614
+#: src/libedataserver/e-webdav-session.c:2726
 msgid "Failed to delete resource"
 msgstr "Kaynak silinemedi"
 
-#: src/libedataserver/e-webdav-session.c:2673
+#: src/libedataserver/e-webdav-session.c:2785
 msgid "Failed to copy resource"
 msgstr "Kaynak kopyalanamadı"
 
-#: src/libedataserver/e-webdav-session.c:2727
+#: src/libedataserver/e-webdav-session.c:2839
 msgid "Failed to move resource"
 msgstr "Kaynak taşınamadı"
 
-#: src/libedataserver/e-webdav-session.c:2823
+#: src/libedataserver/e-webdav-session.c:2935
 msgid "Failed to lock resource"
 msgstr "Kaynak kilitlenemedi"
 
-#: src/libedataserver/e-webdav-session.c:2837
-#: src/libedataserver/e-webdav-session.c:3026
+#: src/libedataserver/e-webdav-session.c:2949
+#: src/libedataserver/e-webdav-session.c:3138
 msgid "Expected application/xml response, but none returned"
 msgstr "Uygulama/xml yanıtı beklendi ama hiçbiri dönmedi"
 
-#: src/libedataserver/e-webdav-session.c:2840
-#: src/libedataserver/e-webdav-session.c:3029
+#: src/libedataserver/e-webdav-session.c:2952
+#: src/libedataserver/e-webdav-session.c:3141
 #, c-format
 msgid "Expected application/xml response, but %s returned"
 msgstr "Uygulama/xml yanıtı beklendi ama %s döndü"
 
-#: src/libedataserver/e-webdav-session.c:2852
-#: src/libedataserver/e-webdav-session.c:3042
+#: src/libedataserver/e-webdav-session.c:2964
+#: src/libedataserver/e-webdav-session.c:3154
 msgid "Failed to parse XML data"
 msgstr "XML verisi ayrıştırılamadı"
 
-#: src/libedataserver/e-webdav-session.c:2923
+#: src/libedataserver/e-webdav-session.c:3035
 msgid "Failed to refresh lock"
 msgstr "Kilit yenilenemedi"
 
-#: src/libedataserver/e-webdav-session.c:2974
+#: src/libedataserver/e-webdav-session.c:3086
 msgid "Failed to unlock"
 msgstr "Kilit kaldırılamadı"
 
-#: src/libedataserver/e-webdav-session.c:3014
+#: src/libedataserver/e-webdav-session.c:3126
 #, c-format
 msgid "Expected multistatus response, but %d returned (%s)"
 msgstr "Çoklu durum yanıtı beklendi, ama %d döndü (%s)"
 
-#: src/libedataserver/e-webdav-session.c:3051
+#: src/libedataserver/e-webdav-session.c:3163
 msgid "XML data does not have root node"
 msgstr "XML verisinde kök düğüm yok"
 
-#: src/libedataserver/e-webdav-session.c:3074
+#: src/libedataserver/e-webdav-session.c:3186
 #, c-format
 msgid "XML data doesn't have required structure (%s)"
 msgstr "XML verisinde gerekli yapı (%s) yok"
 
-#: src/libedataserver/e-webdav-session.c:4138
+#: src/libedataserver/e-webdav-session.c:4250
 msgid "Failed to get access control list"
 msgstr "Denetim listesine erişilemedi"
 
-#: src/libedataserver/e-webdav-session.c:4873
+#: src/libedataserver/e-webdav-session.c:4985
 msgid "Cannot store protected nor inherited Access Control Entry."
 msgstr "Ne korunmuş ne de devralınan Erişim Denetimi Girdisi depolanabilir."
 
-#: src/libedataserver/e-webdav-session.c:4880
+#: src/libedataserver/e-webdav-session.c:4992
 msgid "Provided invalid principal kind for Access Control Entry."
 msgstr "Erişim Denetimi Girdisi için geçersiz tanıtıcı kimlik türü girildi."
 
-#: src/libedataserver/e-webdav-session.c:4887
+#: src/libedataserver/e-webdav-session.c:4999
 msgid "Cannot store property-based Access Control Entry."
 msgstr "Özellik tabanlı Erişim Denetimi Girdisi depolanamaz."
 
-#: src/libedataserver/e-webdav-session.c:4894
+#: src/libedataserver/e-webdav-session.c:5006
 msgid "Access Control Entry can be only to Grant or Deny, but not None."
 msgstr ""
 "Erişim Denetimi Girdisi yalnızca Grant (Ver) veya Deny (Reddet) olabilir, "
 "None (Hiçbiri) olamaz."
 
-#: src/libedataserver/e-webdav-session.c:4902
+#: src/libedataserver/e-webdav-session.c:5014
 msgid "Access Control Entry can be only to Grant or Deny, but not both."
 msgstr ""
 "Erişim Denetimi Girdisi yalnızca Grant (Ver) veya Deny (Reddet) olabilir, "
 "her ikisi birden olamaz."
 
-#: src/libedataserver/e-webdav-session.c:4961
+#: src/libedataserver/e-webdav-session.c:5073
 msgid "Access Control Entry privilege cannot be NULL."
 msgstr "Erişim Denetimi Girdisi ayrıcalığı NULL olamaz."
 
-#: src/libedataserver/e-webdav-session.c:5313
+#: src/libedataserver/e-webdav-session.c:5425
 msgid "Server did not return sync-token"
 msgstr "Sunucu sync-token döndürmedi"
 
@@ -8626,55 +8535,55 @@ msgstr "Kimlik bilgileri istemi iptal edildi"
 msgid "Source “%s” doesn’t support prompt for credentials"
 msgstr "“%s” kaynağı kimlik bilgilerinin sorulmasını desteklemiyor"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:402
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:410
 #, c-format
 msgid "Failed to obtain access token from address “%s”: %s"
 msgstr "“%s” adresinden erişim jetonu alınamadı: %s"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:433
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:441
 msgid "Checking returned code"
 msgstr "Dönen kod denetleniyor"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:433
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:441
 msgid "Requesting access token, please wait…"
 msgstr "Erişim jetonu isteniyor, lütfen bekleyin…"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:526
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1123
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:534
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1132
 msgid "The address does not contain an authorization code for this sign-in."
 msgstr "Adres, bu oturum açış için yetkilendirme kodu içermiyor"
 
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Address Book authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:744
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:752
 #, c-format
 msgid "%s Address Book authentication request"
 msgstr "%s Adres defteri kimlik doğrulama isteği"
 
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Calendar authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:749
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:757
 #, c-format
 msgid "%s Calendar authentication request"
 msgstr "%s Takvim kimlik doğrulama isteği"
 
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Memo List authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:754
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:762
 #, c-format
 msgid "%s Memo List authentication request"
 msgstr "%s Not Listesi kimlik doğrulama isteği"
 
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Task List authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:759
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:767
 #, c-format
 msgid "%s Task List authentication request"
 msgstr "%s Görev Listesi kimlik doğrulama isteği"
 
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Mail authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:765
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:773
 #, c-format
 msgid "%s Mail authentication request"
 msgstr "%s E-posta kimlik doğrulama isteği"
@@ -8682,7 +8591,7 @@ msgstr "%s E-posta kimlik doğrulama isteği"
 #. generic account prompt
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google account authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:770
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:778
 #, c-format
 msgid "%s account authentication request"
 msgstr "%s hesabı kimlik doğrulama isteği"
@@ -8690,7 +8599,7 @@ msgstr "%s hesabı kimlik doğrulama isteği"
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:784
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:792
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your "
@@ -8702,7 +8611,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:791
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:799
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your "
@@ -8714,7 +8623,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:798
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:806
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your mail "
@@ -8726,7 +8635,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:805
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:813
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your mail "
@@ -8738,7 +8647,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:812
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:820
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your memo "
@@ -8750,7 +8659,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:819
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:827
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your task "
@@ -8762,7 +8671,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:826
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:834
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your "
@@ -8771,37 +8680,37 @@ msgstr ""
 "%s hesabınıza giriş yapın ve “%s” hesabınıza erişmek için koşulları kabul "
 "edin."
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1266
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1275
 #, c-format
 msgid "Failed to open browser: %s"
 msgstr "Tarayıcı açılamadı: %s"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1341
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1350
 msgid "_Copy URL"
 msgstr "URL’yi _Kopyala"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1343
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1374
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1352
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1383
 msgid "Open in _Browser"
 msgstr "Tarayıcıda _Aç"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1360
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1369
 #, c-format
 msgid "Open with “%s”"
 msgstr "“%s” ile aç"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1470
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1479
 #: src/libedataserverui/e-credentials-prompter-impl-password.c:335
 #: src/libedataserverui/e-trust-prompt.c:105
 #: src/libedataserverui/e-webdav-discover-widget.c:1138
 msgid "_Cancel"
 msgstr "İ_ptal"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1570
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1579
 msgid "URL:"
 msgstr "URL:"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1645
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1654
 msgid ""
 "Open the above URL in a browser and go through the OAuth2 wizard there. Copy "
 "the resulting authorization code, or the URL the OAuth2 wizard finished "
@@ -8811,16 +8720,16 @@ msgstr ""
 "yetkilendirme kodunu veya OAuth2 sihirbazının bittiği URL’yi aşağıya "
 "kopyalayın ve kimlik doğrulama sürecini sürdürün."
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1682
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1691
 msgid "_Authorization code:"
 msgstr "_Yetkilendirme kodu:"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1695
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1704
 msgid "C_ontinue"
 msgstr "_Sürdür"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1903
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1904
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1912
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1913
 msgid "Preparing request, please wait…"
 msgstr "İstek hazırlanıyor, lütfen bekleyin…"
 
@@ -9049,27 +8958,22 @@ msgid "Dismiss _All"
 msgstr "_Tümünden Vazgeç"
 
 #: src/libedataserverui/e-reminders-widget.c:1898
-#: src/services/evolution-user-prompter/prompt-user-gtk.c:106
 msgid "_Dismiss"
 msgstr "İ_ptal Et"
 
 #: src/libedataserverui/e-trust-prompt.c:104
-#: src/modules/trust-prompt/trust-prompt-gtk.c:116
 msgid "Certificate trust..."
 msgstr "Sertifika güvenilirliği..."
 
 #: src/libedataserverui/e-trust-prompt.c:106
-#: src/modules/trust-prompt/trust-prompt-gtk.c:117
 msgid "_Reject"
 msgstr "_Reddet"
 
 #: src/libedataserverui/e-trust-prompt.c:107
-#: src/modules/trust-prompt/trust-prompt-gtk.c:118
 msgid "Accept _Temporarily"
 msgstr "_Geçici Olarak Kabul Et"
 
 #: src/libedataserverui/e-trust-prompt.c:108
-#: src/modules/trust-prompt/trust-prompt-gtk.c:119
 msgid "_Accept Permanently"
 msgstr "_Kalıcı Olarak Kabul Et"
 
@@ -9090,14 +8994,12 @@ msgid "Permanently accept the certificate"
 msgstr "Sertifikayı kalıcı olarak kabul et"
 
 #: src/libedataserverui/e-trust-prompt.c:206
-#: src/modules/trust-prompt/trust-prompt-gtk.c:156
 #, c-format
 msgid "SSL/TLS certificate for “%s” is not trusted. Do you wish to accept it?"
 msgstr ""
 "“%s” için SSL/TLS sertifikası güvenilir değil. Kabul etmek istiyor musunuz?"
 
 #: src/libedataserverui/e-trust-prompt.c:228
-#: src/modules/trust-prompt/trust-prompt-gtk.c:171
 msgid "Reason:"
 msgstr "Neden:"
 
@@ -9106,36 +9008,30 @@ msgid "Detailed error:"
 msgstr "Ayrıntılı hata:"
 
 #: src/libedataserverui/e-trust-prompt.c:290
-#: src/modules/trust-prompt/module-trust-prompt.c:67
 msgid "The signing certificate authority is not known."
 msgstr "İmzalayan sertifika yetkilisi bilinmiyor."
 
 #: src/libedataserverui/e-trust-prompt.c:292
-#: src/modules/trust-prompt/module-trust-prompt.c:69
 msgid ""
 "The certificate does not match the expected identity of the site that it was "
 "retrieved from."
 msgstr "Sertifika, alındığı sitenin kimliğiyle eşleşmiyor."
 
 #: src/libedataserverui/e-trust-prompt.c:294
-#: src/modules/trust-prompt/module-trust-prompt.c:71
 msgid "The certificate’s activation time is still in the future."
 msgstr "Sertifikanın etkinleştirilme tarihi henüz gelmemiş."
 
 #: src/libedataserverui/e-trust-prompt.c:296
-#: src/modules/trust-prompt/module-trust-prompt.c:73
 msgid "The certificate has expired."
 msgstr "Sertifikanın süresi dolmuş."
 
 #: src/libedataserverui/e-trust-prompt.c:298
-#: src/modules/trust-prompt/module-trust-prompt.c:75
 msgid ""
 "The certificate has been revoked according to the connection’s certificate "
 "revocation list."
 msgstr "Sertifika, bağlantının sertifika iptal listesine göre iptal edildi."
 
 #: src/libedataserverui/e-trust-prompt.c:300
-#: src/modules/trust-prompt/module-trust-prompt.c:77
 msgid "The certificate’s algorithm is considered insecure."
 msgstr "Sertifikanın algoritması güvensiz kabul ediliyor."
 
@@ -9205,39 +9101,34 @@ msgstr "Kod: %u — Sunucudan beklenmeyen yanıt"
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:241
-#, c-format
 msgid "Failed to parse autodiscover response XML"
 msgstr "XML autodiscover yanıtı ayrıştırılamadı"
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:250
-#, c-format
 msgid "Failed to find Autodiscover element"
 msgstr "Autodiscover ögesi bulunamadı"
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:262
-#, c-format
 msgid "Failed to find Response element"
 msgstr "Yanıt ögesi bulunamadı"
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:274
-#, c-format
 msgid "Failed to find Account element"
 msgstr "Hesap ögesi bulunamadı"
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:293
-#, c-format
 msgid "Failed to find ASUrl and OABUrl in autodiscover response"
 msgstr "Autodiscover yanıtında ASUrl ve OABUrl bulunamadı"
 
-#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1758
+#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1805
 msgid "Unable to connect to the GNOME Online Accounts service"
 msgstr "GNOME Çevrim İçi Hesaplar hizmetine bağlanılamadı"
 
-#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1770
+#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1817
 #, c-format
 msgid ""
 "Cannot find a corresponding account in the org.gnome.OnlineAccounts service "
@@ -9246,14 +9137,13 @@ msgstr ""
 "org.gnome.OnlineAccounts hizmetinde “%s” için erişim jetonu almaya uygun bir "
 "hesap bulunamadı"
 
-#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1820
+#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1867
 #, c-format
 msgid "Failed to obtain an access token for “%s”: "
 msgstr "“%s” için erişim jetonu alınamadı: "
 
 #: src/services/evolution-addressbook-factory/evolution-addressbook-factory.c:21
 #: src/services/evolution-calendar-factory/evolution-calendar-factory.c:23
-#: src/services/evolution-user-prompter/evolution-user-prompter.c:20
 msgid "Keep running after the last client is closed"
 msgstr "Son istemci kapandıktan sonra çalışmayı sürdür"
 
@@ -9562,65 +9452,51 @@ msgid "Failed to connect to source registry: %s\n"
 msgstr "Kaynak kayda bağlanılamadı: %s\n"
 
 #: src/tools/list-sources/list-sources.c:433
-#, c-format
 msgid "No sources had been found\n"
 msgstr "Kaynak bulunamadı\n"
 
-#: src/services/evolution-source-registry/builtin/birthdays.source.desktop.in:3
-msgid "Birthdays & Anniversaries"
-msgstr "Doğum Günleri ve Yıl Dönümleri"
+#, c-format
+#~ msgid "Extension dialog “%s” not found."
+#~ msgstr "Uzantı iletişim penceresi “%s” bulunamadı."
 
-#: src/services/evolution-source-registry/builtin/caldav-stub.source.desktop.in:3
-msgid "CalDAV"
-msgstr "CalDAV"
+#~ msgid "Birthdays & Anniversaries"
+#~ msgstr "Doğum Günleri ve Yıl Dönümleri"
 
-#: src/services/evolution-source-registry/builtin/carddav-stub.source.desktop.in:3
-msgid "CardDAV"
-msgstr "CardDAV"
+#~ msgid "CalDAV"
+#~ msgstr "CalDAV"
 
-#: src/services/evolution-source-registry/builtin/contacts-stub.source.desktop.in:3
-msgid "Contacts"
-msgstr "Bağlantılar"
+#~ msgid "CardDAV"
+#~ msgstr "CardDAV"
 
-#: src/services/evolution-source-registry/builtin/google-stub.source.desktop.in:3
-msgid "Google"
-msgstr "Google"
+#~ msgid "Contacts"
+#~ msgstr "Bağlantılar"
 
-#: src/services/evolution-source-registry/builtin/ldap-stub.source.desktop.in:3
-msgid "On LDAP Servers"
-msgstr "LDAP Sunucularında"
+#~ msgid "Google"
+#~ msgstr "Google"
 
-#: src/services/evolution-source-registry/builtin/local.source.desktop.in:4
-#: src/services/evolution-source-registry/builtin/local-stub.source.desktop.in:5
-msgid "On This Computer"
-msgstr "Bu Bilgisayarda"
+#~ msgid "On LDAP Servers"
+#~ msgstr "LDAP Sunucularında"
 
-#: src/services/evolution-source-registry/builtin/system-address-book.source.desktop.in:3
-#: src/services/evolution-source-registry/builtin/system-calendar.source.desktop.in:3
-#: src/services/evolution-source-registry/builtin/system-memo-list.source.desktop.in:3
-#: src/services/evolution-source-registry/builtin/system-task-list.source.desktop.in:3
-msgid "Personal"
-msgstr "Kişisel"
+#~ msgid "On This Computer"
+#~ msgstr "Bu Bilgisayarda"
 
-#: src/services/evolution-source-registry/builtin/system-proxy.source.desktop.in:3
-msgid "Default Proxy Settings"
-msgstr "Öntanımlı Vekil Ayarları"
+#~ msgid "Personal"
+#~ msgstr "Kişisel"
 
-#: src/services/evolution-source-registry/builtin/vfolder.source.desktop.in:4
-msgid "Search Folders"
-msgstr "Arama Klasörleri"
+#~ msgid "Default Proxy Settings"
+#~ msgstr "Öntanımlı Vekil Ayarları"
 
-#: src/services/evolution-source-registry/builtin/weather-stub.source.desktop.in:3
-msgid "Weather"
-msgstr "Hava durumu"
+#~ msgid "Search Folders"
+#~ msgstr "Arama Klasörleri"
 
-#: src/services/evolution-source-registry/builtin/webcal-stub.source.desktop.in:3
-msgid "On The Web"
-msgstr "Web Üzerinde"
+#~ msgid "Weather"
+#~ msgstr "Hava durumu"
 
-#: src/services/evolution-source-registry/builtin/webdav-notes-stub.source.desktop.in:3
-msgid "WebDAV Notes"
-msgstr "WebDAV Notları"
+#~ msgid "On The Web"
+#~ msgstr "Web Üzerinde"
+
+#~ msgid "WebDAV Notes"
+#~ msgstr "WebDAV Notları"
 
 #~ msgid "This is a digitally encrypted message part"
 #~ msgstr "Bu dijital olarak şifrelenmiş ileti parçasıdır"
