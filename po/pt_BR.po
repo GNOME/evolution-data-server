@@ -19,24 +19,24 @@
 # Leônidas Araújo <leorusvellt@hotmail.com>, 2022.
 # Matheus Barbosa <mdpb.matheus@gmail.com>, 2022.
 # Rafael Fontenelle <rafaelff@gnome.org>, 2012-2025.
-# Álvaro Burns <>, 2025-2026.
 # Juliano de Souza Camargo <julianosc@pm.me>, 2024-2026.
+# Álvaro Burns <(null)>, 2025-2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: evolution-data-server\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/evolution-data-server/"
 "issues/\n"
-"POT-Creation-Date: 2026-09-02 09:52+0000\n"
-"PO-Revision-Date: 2026-09-07 12:04-0300\n"
-"Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
+"POT-Creation-Date: 2026-12-11 09:51+0000\n"
+"PO-Revision-Date: 2026-12-17 17:42-0300\n"
+"Last-Translator: Álvaro Burns <\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Gtranslator 50.0\n"
+"X-Generator: Gtranslator 51.0\n"
 "X-DamnedLies-Scope: partial\n"
 "X-Project-Style: gnome\n"
 "X-DL-Team: pt_BR\n"
@@ -57,25 +57,25 @@ msgstr "Bodas"
 msgid "Given URL “%s” doesn’t reference CardDAV address book"
 msgstr "A URL “%s” dada não faz referência ao catálogo de endereços CardDAV"
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1822
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:1686
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1833
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:2518
 #: src/calendar/backends/webdav-notes/e-cal-backend-webdav-notes.c:988
 msgid "Server didn’t return object’s href"
 msgstr "O servidor não retornou o href do objeto"
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1824
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:1688
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1835
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:2520
 #: src/calendar/backends/webdav-notes/e-cal-backend-webdav-notes.c:990
 msgid "Server didn’t return object’s ETag"
 msgstr "O servidor não retornou o ETag do objeto"
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1826
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1837
 msgid "Received object is not a valid vCard"
 msgstr "O objeto recebido não é um vCard válido"
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1948
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:1858
-#: src/calendar/backends/webdav-notes/e-cal-backend-webdav-notes.c:1272
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1959
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:2693
+#: src/calendar/backends/webdav-notes/e-cal-backend-webdav-notes.c:1273
 #, c-format
 msgid ""
 "Missing information about component URL, local cache is possibly incomplete "
@@ -86,7 +86,7 @@ msgstr ""
 "está incompleto ou quebrado. Você pode tentar remover e reiniciar o processo "
 "evolution-data-server em segundo plano. Arquivo de cache: %s"
 
-#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1954
+#: src/addressbook/backends/carddav/e-book-backend-carddav.c:1965
 msgid "Object to save is not a valid vCard"
 msgstr "Objeto a salvar não é um vCard válido"
 
@@ -111,7 +111,6 @@ msgid "No UID in the contact"
 msgstr "Não há UID no contato"
 
 #: src/addressbook/backends/file/e-book-backend-file.c:1057
-#, c-format
 msgid "Conflicting UIDs found in added contacts"
 msgstr "Encontrados UIDs conflitantes em contatos adicionados"
 
@@ -120,7 +119,7 @@ msgid "Loading..."
 msgstr "Carregando…"
 
 #: src/addressbook/backends/file/e-book-backend-file.c:1180
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:4817
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:4913
 msgid "Searching..."
 msgstr "Pesquisando…"
 
@@ -161,8 +160,8 @@ msgid "Failed to rename old database from “%s” to “%s”: %s"
 msgstr "Não foi possível renomear a velha base de dados de “%s” para “%s”: %s"
 
 #: src/addressbook/backends/file/e-book-backend-file-migrate-bdb.c:132
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:1133
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:4700
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:1138
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:4796
 #: src/addressbook/libebook-contacts/e-book-contacts-utils.c:41
 #: src/addressbook/libebook-contacts/e-phone-number.c:41
 #: src/addressbook/libebook/e-book.c:1065
@@ -201,16 +200,16 @@ msgstr "Não foi possível renomear a velha base de dados de “%s” para “%s
 #: src/calendar/libedata-cal/e-cal-cache.c:1827
 #: src/camel/camel-filter-driver.c:1843 src/camel/camel-filter-driver.c:1978
 #: src/camel/camel-gpg-context.c:3232
-#: src/camel/providers/imapx/camel-imapx-server.c:3486
-#: src/camel/providers/imapx/camel-imapx-server.c:3492
-#: src/camel/providers/imapx/camel-imapx-server.c:3502
-#: src/camel/providers/imapx/camel-imapx-server.c:3514
+#: src/camel/providers/imapx/camel-imapx-server.c:3461
+#: src/camel/providers/imapx/camel-imapx-server.c:3467
+#: src/camel/providers/imapx/camel-imapx-server.c:3477
+#: src/camel/providers/imapx/camel-imapx-server.c:3489
 #: src/camel/providers/nntp/camel-nntp-store.c:410
 #: src/libebackend/e-server-side-source.c:504 src/libedataserver/e-client.c:172
 #: src/libedataserver/e-soup-session.c:1129
-#: src/libedataserver/e-soup-session.c:2245
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:349
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1168
+#: src/libedataserver/e-soup-session.c:2247
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:412
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1275
 #: src/libedataserverui/e-reminders-widget.c:2278
 #: src/tools/list-sources/list-sources.c:417
 msgid "Unknown error"
@@ -222,49 +221,49 @@ msgstr "Erro desconhecido"
 msgid "Not connected"
 msgstr "Não conectado"
 
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:875
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:880
 msgid "Failed to bind using either v3 or v2 binds"
 msgstr "Falha ao associar usando tanto associações v3 e v2"
 
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:982
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:987
 msgid "Reconnecting to LDAP server..."
 msgstr "Reconectando ao servidor LDAP…"
 
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:1114
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:1119
 msgid "Invalid DN syntax"
 msgstr "Sintaxe DN inválida"
 
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:1130
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:4699
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:1135
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:4795
 #, c-format
 msgid "LDAP error 0x%x (%s)"
 msgstr "Erro LDAP 0x%x (%s)"
 
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:1783
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:2131
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:2144
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:1788
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:2136
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:2149
 #, c-format
 msgid "%s: NULL returned from ldap_first_entry"
 msgstr "%s: Retornado NULL de ldap_first_entry"
 
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:2060
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:2200
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:2065
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:2205
 #, c-format
 msgid "%s: Unhandled result type %d returned"
 msgstr "%s: Retornou um tipo de resultado não manipulado %d"
 
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:2342
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:2480
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:6359
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:2347
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:2485
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:6455
 #, c-format
 msgid "%s: Unhandled search result type %d returned"
 msgstr "%s: Retornou um tipo de pesquisa não manipulada %d"
 
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:2637
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:2642
 msgid "LDAP contact lists cannot be empty."
 msgstr "Listas de contatos LDAP não pode estar vazias."
 
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:2675
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:2680
 #, c-format
 msgid ""
 "Contact lists in LDAP address books require each member to be from the same "
@@ -281,46 +280,46 @@ msgstr[1] ""
 "seja do mesmo catálogo de endereços LDAP, mas %d membros não puderam ser "
 "reconhecidos."
 
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:4646
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:4742
 msgid "Receiving LDAP search results..."
 msgstr "Recebendo resultados da pesquisa LDAP…"
 
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:4843
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:4939
 msgid "Error performing search"
 msgstr "Erro ao executar pesquisa"
 
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:5053
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:5149
 #, c-format
 msgid "Downloading contacts (%d)..."
 msgstr "Baixando contatos (%d)…"
 
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:5163
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:5259
 #: src/addressbook/libedata-book/e-book-meta-backend.c:784
 #: src/calendar/libedata-cal/e-cal-meta-backend.c:726
 msgid "Refreshing…"
 msgstr "Atualizando…"
 
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:5666
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:5762
 msgid "The backend does not support bulk additions"
 msgstr "O backend não tem suporte a adição em massa"
 
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:5761
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:5857
 msgid "Adding contact to LDAP server..."
 msgstr "Adicionando contato ao servidor LDAP…"
 
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:5823
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:5919
 msgid "The backend does not support bulk modifications"
 msgstr "O backend não tem suporte a alterações em massa"
 
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:5845
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:5941
 msgid "Modifying contact from LDAP server..."
 msgstr "Modificando contato do servidor LDAP…"
 
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:5917
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:6013
 msgid "Removing contact from LDAP server..."
 msgstr "Removendo contato do servidor LDAP…"
 
-#: src/addressbook/backends/ldap/e-book-backend-ldap.c:6556
+#: src/addressbook/backends/ldap/e-book-backend-ldap.c:6652
 #, c-format
 msgid "Failed to get the DN for user “%s”"
 msgstr "Falha ao adquirir o DN para o usuário “%s”"
@@ -1088,12 +1087,10 @@ msgstr "Não é possível conectar-se a “%s”: "
 
 #: src/addressbook/libebook/e-book-client-view.c:978
 #: src/calendar/libecal/e-cal-client-view.c:656
-#, c-format
 msgid "Client disappeared"
 msgstr "O cliente desapareceu"
 
 #: src/addressbook/libedata-book/e-book-backend.c:3388
-#, c-format
 msgid "Addressbook backend does not support cursors"
 msgstr "O backend do catálogo de endereços não tem suporte a cursores"
 
@@ -1112,7 +1109,6 @@ msgstr "Erro ao analisar expressão regular"
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:1536
 #: src/addressbook/libedata-book/e-book-cache.c:4859
 #: src/addressbook/libedata-book/e-book-sqlite.c:1896 src/camel/camel-db.c:843
-#, c-format
 msgid "Insufficient memory"
 msgstr "Memória insuficiente"
 
@@ -1134,7 +1130,6 @@ msgstr ""
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:3051
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4152
-#, c-format
 msgid ""
 "Full search_contacts are not stored in cache. vcards cannot be returned."
 msgstr ""
@@ -1145,17 +1140,14 @@ msgstr ""
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4376
 #: src/addressbook/libedata-book/e-book-cache.c:3557
 #: src/addressbook/libedata-book/e-book-sqlite.c:5927
-#, c-format
 msgid "Query contained unsupported elements"
 msgstr "A consulta contém elementos sem suporte"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4287
-#, c-format
 msgid "Invalid Query"
 msgstr "Consulta inválida"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4311
-#, c-format
 msgid ""
 "Full search_contacts are not stored in cache. Hence only summary query is "
 "supported."
@@ -1167,12 +1159,10 @@ msgstr ""
 #: src/addressbook/libedata-book/e-data-book.c:855
 #: src/calendar/libedata-cal/e-data-cal.c:1134
 #: src/libedataserver/e-client.c:159
-#, c-format
 msgid "Invalid query"
 msgstr "Consulta inválida"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:4423
-#, c-format
 msgid ""
 "Full vcards are not stored in cache. Hence only summary query is supported."
 msgstr ""
@@ -1186,31 +1176,26 @@ msgstr "Não é possível remover o arquivo db: erro de número %d"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6035
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6435
-#, c-format
 msgid "Only summary queries are supported by EbSdbCursor"
 msgstr "Apenas consultas a resumos têm suporte no EbSdbCursor"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6042
-#, c-format
 msgid "At least one sort field must be specified to use an EbSdbCursor"
 msgstr ""
 "Pelo menos um campo de ordenação deve ser especificado para usar um "
 "EbSdbCursor"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6056
-#, c-format
 msgid "Cannot sort by a field that is not in the summary"
 msgstr "Não é possível ordenar por um campo que não está no resumo"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6063
-#, c-format
 msgid "Cannot sort by a field which may have multiple values"
 msgstr "Não é possível ordenar por um campo que pode ter múltiplos valores"
 
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6196
 #: src/addressbook/libedata-book/e-book-cache.c:6190
 #: src/addressbook/libedata-book/e-book-sqlite.c:8225
-#, c-format
 msgid ""
 "Tried to step a cursor in reverse, but cursor is already at the beginning of "
 "the contact list"
@@ -1221,7 +1206,6 @@ msgstr ""
 #: src/addressbook/libedata-book/e-book-backend-sqlitedb.c:6204
 #: src/addressbook/libedata-book/e-book-cache.c:6197
 #: src/addressbook/libedata-book/e-book-sqlite.c:8233
-#, c-format
 msgid ""
 "Tried to step a cursor forwards, but cursor is already at the end of the "
 "contact list"
@@ -1263,7 +1247,7 @@ msgstr "Não foi possível abrir o banco de dados %s: %s"
 #: src/calendar/libedata-cal/e-cal-cache.c:2939
 #: src/calendar/libedata-cal/e-cal-cache.c:3002
 #: src/calendar/libedata-cal/e-cal-cache.c:3173
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:1421
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:1426
 #: src/libebackend/e-cache.c:1358 src/libebackend/e-cache.c:2334
 #: src/libebackend/e-cache.c:2374
 #, c-format
@@ -1303,19 +1287,19 @@ msgid "Contact field “%s” not in summary"
 msgstr "Campo de contato “%s” não está no resumo"
 
 #: src/addressbook/libedata-book/e-book-meta-backend.c:1080
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:1132
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:1133
 #, c-format
 msgid "Preloaded object for UID “%s” is invalid"
 msgstr "O objeto pré-carregado para UID “%s” é inválido"
 
 #: src/addressbook/libedata-book/e-book-meta-backend.c:1088
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:1140
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:1141
 #, c-format
 msgid "Received object for UID “%s” is invalid"
 msgstr "O objeto recebido para UID “%s” é inválido"
 
 #: src/addressbook/libedata-book/e-book-meta-backend.c:1319
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:1369
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:1374
 msgid ""
 "Refresh skipped due to enabled Power Saver mode. Disable Power Saver mode "
 "and repeat the action."
@@ -1324,13 +1308,13 @@ msgstr ""
 "Desabilite o modo de economia de energia e repita a ação."
 
 #: src/addressbook/libedata-book/e-book-meta-backend.c:1325
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:1375
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:1380
 msgid "Refresh skipped due to being disabled on metered network."
 msgstr "Atualização ignorada pois está desabilitada em redes limitadas."
 
 #: src/addressbook/libedata-book/e-book-meta-backend.c:2042
 #: src/addressbook/libedata-book/e-book-meta-backend.c:2541
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:3430
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:3437
 #, c-format
 msgid "Failed to create cache “%s”:"
 msgstr "Falha ao criar o cache “%s”:"
@@ -1431,12 +1415,12 @@ msgstr "Revisão fora de sincronia enquanto movia o cursor"
 msgid "Alphabetic index was set for incorrect locale"
 msgstr "Índice alfabético foi configurado para o local incorreto"
 
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:347
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:786
 #, c-format
 msgid "Given URL “%s” doesn’t reference CalDAV calendar"
 msgstr "A URL “%s” dada não faz referência a uma agenda CalDAV"
 
-#: src/calendar/backends/caldav/e-cal-backend-caldav.c:2406
+#: src/calendar/backends/caldav/e-cal-backend-caldav.c:3254
 msgid "Failed to parse response data"
 msgstr "Falha ao analisar os dados da resposta"
 
@@ -1479,24 +1463,24 @@ msgstr "Não é possível salvar dados da agenda: URI malformado."
 msgid "Cannot save calendar data"
 msgstr "Não é possível salvar dados da agenda"
 
-#: src/calendar/backends/file/e-cal-backend-file.c:1188
-#: src/calendar/backends/file/e-cal-backend-file.c:1317
+#: src/calendar/backends/file/e-cal-backend-file.c:1213
+#: src/calendar/backends/file/e-cal-backend-file.c:1342
 #, c-format
 msgid "Cannot parse ICS file “%s”"
 msgstr "Não foi possível analisar arquivo ISC “%s”"
 
-#: src/calendar/backends/file/e-cal-backend-file.c:1199
-#: src/calendar/backends/file/e-cal-backend-file.c:1328
+#: src/calendar/backends/file/e-cal-backend-file.c:1224
+#: src/calendar/backends/file/e-cal-backend-file.c:1353
 #, c-format
 msgid "File “%s” is not a VCALENDAR component"
 msgstr "O arquivo “%s” não é um componente de VCALENDAR"
 
 #. FIXME This should be doable once all the recurid stuff is done
-#: src/calendar/backends/file/e-cal-backend-file.c:3759
-#: src/calendar/backends/file/e-cal-backend-file.c:3765
-#: src/calendar/backends/file/e-cal-backend-file.c:3771
-#: src/calendar/backends/file/e-cal-backend-file.c:3798
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:2636
+#: src/calendar/backends/file/e-cal-backend-file.c:3788
+#: src/calendar/backends/file/e-cal-backend-file.c:3794
+#: src/calendar/backends/file/e-cal-backend-file.c:3800
+#: src/calendar/backends/file/e-cal-backend-file.c:3827
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:2643
 msgid "Unsupported method"
 msgstr "Não há suporte ao método"
 
@@ -1510,12 +1494,10 @@ msgid "Malformed URI “%s”: %s"
 msgstr "URI malformada “%s”: %s"
 
 #: src/calendar/backends/http/e-cal-backend-http.c:432
-#, c-format
 msgid "Bad file format."
 msgstr "Formato de arquivo inválido."
 
 #: src/calendar/backends/http/e-cal-backend-http.c:441
-#, c-format
 msgid "Not a calendar."
 msgstr "Não é uma agenda."
 
@@ -2528,14 +2510,14 @@ msgid_plural "%d seconds"
 msgstr[0] "%d segundo"
 msgstr[1] "%d segundos"
 
-#: src/calendar/libecal/e-reminder-watcher.c:3281
+#: src/calendar/libecal/e-reminder-watcher.c:3388
 msgid "No Summary"
 msgstr "Sem resumo"
 
 #. Translators: The first %s is replaced with the time string,
 #. the second %s with a duration, and the third %s with an event location,
 #. making it something like: "24.1.2018 10:30 (30 minutes) Meeting room A1"
-#: src/calendar/libecal/e-reminder-watcher.c:3297
+#: src/calendar/libecal/e-reminder-watcher.c:3404
 #, c-format
 msgctxt "overdue"
 msgid "%s (%s) %s"
@@ -2544,7 +2526,7 @@ msgstr "%s (%s) %s"
 #. Translators: The first %s is replaced with the time string,
 #. the second %s with a duration, making is something like:
 #. "24.1.2018 10:30 (30 minutes)"
-#: src/calendar/libecal/e-reminder-watcher.c:3302
+#: src/calendar/libecal/e-reminder-watcher.c:3409
 #, c-format
 msgctxt "overdue"
 msgid "%s (%s)"
@@ -2553,7 +2535,7 @@ msgstr "%s (%s)"
 #. Translators: The first %s is replaced with the time string,
 #. the second %s with an event location, making it something like:
 #. "24.1.2018 10:30 Meeting room A1"
-#: src/calendar/libecal/e-reminder-watcher.c:3307
+#: src/calendar/libecal/e-reminder-watcher.c:3414
 #, c-format
 msgctxt "overdue"
 msgid "%s %s"
@@ -2700,13 +2682,13 @@ msgstr "Não é possível adicionar o fuso horário sem componente"
 msgid "Cannot add timezone with invalid component"
 msgstr "Não é possível adicionar o fuso horário com componente inválido"
 
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:1187
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:1190
 #, c-format
 msgid "Received object for UID “%s” doesn’t contain any expected component"
 msgstr ""
 "O objeto recebido para UID “%s” não contém qualquer componente esperado"
 
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:1926
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:1931
 msgid ""
 "Cannot modify all instances from a detached instance. Modify a series "
 "instance instead."
@@ -2714,7 +2696,7 @@ msgstr ""
 "Não pode modificar todas as instâncias de uma instância separada. Modifique "
 "uma série de instâncias ao invés."
 
-#: src/calendar/libedata-cal/e-cal-meta-backend.c:4329
+#: src/calendar/libedata-cal/e-cal-meta-backend.c:4336
 msgid "attachment.dat"
 msgstr "anexo.dat"
 
@@ -2789,22 +2771,18 @@ msgid "Could not add calendar time zone: "
 msgstr "Não foi possível adicionar o fuso horário na agenda: "
 
 #: src/camel/camel-cipher-context.c:209
-#, c-format
 msgid "Signing is not supported by this cipher"
 msgstr "Não há suporte às assinaturas por esta cifra"
 
 #: src/camel/camel-cipher-context.c:222
-#, c-format
 msgid "Verifying is not supported by this cipher"
 msgstr "Não há suporte à verificação por esta cifra"
 
 #: src/camel/camel-cipher-context.c:238
-#, c-format
 msgid "Encryption is not supported by this cipher"
 msgstr "Não há suporte à criptografia por esta cifra"
 
 #: src/camel/camel-cipher-context.c:252
-#, c-format
 msgid "Decryption is not supported by this cipher"
 msgstr "Não há suporte à descriptografia por esta cifra"
 
@@ -2821,7 +2799,6 @@ msgid "Decrypting message"
 msgstr "Descriptografando a mensagem"
 
 #: src/camel/camel-data-cache.c:233
-#, c-format
 msgid "Unable to create cache path"
 msgstr "Não foi possível criar caminho do cache"
 
@@ -2888,12 +2865,10 @@ msgid "Error executing filter: %s: %s"
 msgstr "Erro ao executar filtro: %s: %s"
 
 #: src/camel/camel-filter-driver.c:1753
-#, c-format
 msgid "Unable to open spool folder"
 msgstr "Não foi possível abrir a pasta de fila"
 
 #: src/camel/camel-filter-driver.c:1765
-#, c-format
 msgid "Unable to process spool folder"
 msgstr "Não foi possível processar a pasta de fila"
 
@@ -2969,7 +2944,7 @@ msgstr "Erro ao executar pesquisa por filtro: %s: %s"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:233
+#: src/camel/camel-folder.c:235 src/camel/camel-folder.c:915
 #, c-format
 msgid "Storing changes in folder “%s : %s”"
 msgstr "Armazenando alterações na pasta “%s : %s”"
@@ -2977,7 +2952,7 @@ msgstr "Armazenando alterações na pasta “%s : %s”"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:509
+#: src/camel/camel-folder.c:511
 #, c-format
 msgid "Learning new spam message in “%s : %s”"
 msgid_plural "Learning new spam messages in “%s : %s”"
@@ -2987,7 +2962,7 @@ msgstr[1] "Conhecendo novas mensagens de spam em “%s : %s”"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:552
+#: src/camel/camel-folder.c:554
 #, c-format
 msgid "Learning new ham message in “%s : %s”"
 msgid_plural "Learning new ham messages in “%s : %s”"
@@ -2997,26 +2972,26 @@ msgstr[1] "Conhecendo novas mensagens de não-spam em “%s : %s”"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:600
+#: src/camel/camel-folder.c:602
 #, c-format
 msgid "Filtering new message in “%s : %s”"
 msgid_plural "Filtering new messages in “%s : %s”"
 msgstr[0] "Filtrando nova mensagem em “%s : %s”"
 msgstr[1] "Filtrando novas mensagens em “%s : %s”"
 
-#: src/camel/camel-folder.c:1208
+#: src/camel/camel-folder.c:1283
 #: src/camel/providers/local/camel-maildir-folder.c:319
 msgid "Moving messages"
 msgstr "Movendo mensagens"
 
-#: src/camel/camel-folder.c:1211
+#: src/camel/camel-folder.c:1286
 msgid "Copying messages"
 msgstr "Copiando mensagens"
 
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:1256
+#: src/camel/camel-folder.c:1331
 #, c-format
 msgid "Quota information not supported for folder “%s : %s”"
 msgstr "Não há suporte a informações de cota para a pasta “%s : %s”"
@@ -3024,23 +2999,23 @@ msgstr "Não há suporte a informações de cota para a pasta “%s : %s”"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:1358
+#: src/camel/camel-folder.c:1433
 #, c-format
 msgid "Filtering folder “%s : %s”"
 msgstr "Filtrando pasta “%s : %s”"
 
-#: src/camel/camel-folder.c:1460
+#: src/camel/camel-folder.c:1535
 msgid "Cannot get message headers, local message file not found"
 msgstr ""
 "Não foi possível obter cabeçalho da mensagem, arquivo de mensagem local não "
 "encontrado"
 
-#: src/camel/camel-folder.c:1476
+#: src/camel/camel-folder.c:1551
 msgid "Cannot search message headers remotely, not supported"
 msgstr ""
 "Não foi possível pesquisar cabeçalho da mensagem remotamente, não suportado"
 
-#: src/camel/camel-folder.c:1574
+#: src/camel/camel-folder.c:1649
 msgid "Cannot search message bodies remotely, not supported"
 msgstr ""
 "Não foi possível pesquisar corpo da mensagem remotamente, não suportado"
@@ -3048,7 +3023,7 @@ msgstr ""
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:3333
+#: src/camel/camel-folder.c:3408
 #, c-format
 msgid "Expunging folder “%s : %s”"
 msgstr "Excluindo pasta “%s : %s”"
@@ -3056,7 +3031,7 @@ msgstr "Excluindo pasta “%s : %s”"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:3468
+#: src/camel/camel-folder.c:3543
 #, c-format
 msgid "Retrieving message “%s” in “%s : %s”"
 msgstr "Recuperando mensagem “%s” em “%s : %s”"
@@ -3064,7 +3039,7 @@ msgstr "Recuperando mensagem “%s” em “%s : %s”"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:3693
+#: src/camel/camel-folder.c:3768
 #, c-format
 msgid "Retrieving quota information for “%s : %s”"
 msgstr "Recuperando informações de cota para “%s : %s”"
@@ -3072,7 +3047,7 @@ msgstr "Recuperando informações de cota para “%s : %s”"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder.c:3993
+#: src/camel/camel-folder.c:4068
 #, c-format
 msgid "Refreshing folder “%s : %s”"
 msgstr "Atualizando pasta “%s : %s”"
@@ -3080,10 +3055,102 @@ msgstr "Atualizando pasta “%s : %s”"
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/camel-folder-summary.c:1778
+#: src/camel/camel-folder-summary.c:1894
 #, c-format
 msgid "Release unused memory for folder “%s : %s”"
 msgstr "Liberar memória inutilizada para a pasta “%s : %s”"
+
+#: src/camel/camel-folder-summary.c:2076
+msgid "Failed to load folder summary from the database"
+msgstr "Falha ao carregar relatório da pasta da base de dados"
+
+#: src/camel/camel-folder-view.c:2234 src/camel/camel-folder-view.c:2307
+msgid "Older"
+msgstr "Antigas"
+
+#: src/camel/camel-folder-view.c:2237
+msgid "Future"
+msgstr "Futuras"
+
+#: src/camel/camel-folder-view.c:2255
+msgid "Today"
+msgstr "Hoje"
+
+#: src/camel/camel-folder-view.c:2257 src/camel/camel-folder-view.c:2266
+msgid "Yesterday"
+msgstr "Ontem"
+
+#: src/camel/camel-folder-view.c:2259 src/camel/camel-folder-view.c:2270
+msgid "Last 7 Days"
+msgstr "Últimos 7 dias"
+
+#: src/camel/camel-folder-view.c:2261
+msgid "This Month"
+msgstr "Este mês"
+
+#: src/camel/camel-folder-view.c:2281
+msgid "Last Month"
+msgstr "Mês passado"
+
+#: src/camel/camel-folder-view.c:2286
+msgctxt "group-label"
+msgid "January"
+msgstr "Janeiro"
+
+#: src/camel/camel-folder-view.c:2287
+msgctxt "group-label"
+msgid "February"
+msgstr "Fevereiro"
+
+#: src/camel/camel-folder-view.c:2288
+msgctxt "group-label"
+msgid "March"
+msgstr "Março"
+
+#: src/camel/camel-folder-view.c:2289
+msgctxt "group-label"
+msgid "April"
+msgstr "Abril"
+
+#: src/camel/camel-folder-view.c:2290
+msgctxt "group-label"
+msgid "May"
+msgstr "Maio"
+
+#: src/camel/camel-folder-view.c:2291
+msgctxt "group-label"
+msgid "June"
+msgstr "Junho"
+
+#: src/camel/camel-folder-view.c:2292
+msgctxt "group-label"
+msgid "July"
+msgstr "Julho"
+
+#: src/camel/camel-folder-view.c:2293
+msgctxt "group-label"
+msgid "August"
+msgstr "Agosto"
+
+#: src/camel/camel-folder-view.c:2294
+msgctxt "group-label"
+msgid "September"
+msgstr "Setembro"
+
+#: src/camel/camel-folder-view.c:2295
+msgctxt "group-label"
+msgid "October"
+msgstr "Outubro"
+
+#: src/camel/camel-folder-view.c:2296
+msgctxt "group-label"
+msgid "November"
+msgstr "Novembro"
+
+#: src/camel/camel-folder-view.c:2297
+msgctxt "group-label"
+msgid "December"
+msgstr "Dezembro"
 
 #. Translators: The '%s' is replaced with the actual path and filename of the used gpg, like '/usr/bin/gpg2'
 #: src/camel/camel-gpg-context.c:613
@@ -3114,12 +3181,10 @@ msgstr ""
 "%s"
 
 #: src/camel/camel-gpg-context.c:1306
-#, c-format
 msgid "Failed to parse gpg userid hint."
 msgstr "Falha ao analisar dica de id de usuário do gpg."
 
 #: src/camel/camel-gpg-context.c:1331 src/camel/camel-gpg-context.c:1346
-#, c-format
 msgid "Failed to parse gpg passphrase request."
 msgstr "Falha ao analisar requisição de frase secreta do gpg."
 
@@ -3158,12 +3223,10 @@ msgstr ""
 #: src/camel/camel-gpg-context.c:1426 src/camel/camel-net-utils.c:510
 #: src/camel/providers/nntp/camel-nntp-summary.c:404
 #: src/libedataserver/e-client.c:145
-#, c-format
 msgid "Cancelled"
 msgstr "Cancelado"
 
 #: src/camel/camel-gpg-context.c:1448
-#, c-format
 msgid "Failed to unlock secret key: 3 bad passphrases given."
 msgstr ""
 "Falha ao desbloquear chave secreta: fornecidas 3 frases secretas inválidas."
@@ -3174,7 +3237,6 @@ msgid "Unexpected response from GnuPG: %s"
 msgstr "Resposta inesperada do GnuPG: %s"
 
 #: src/camel/camel-gpg-context.c:1578
-#, c-format
 msgid "Failed to encrypt: No valid recipients specified."
 msgstr "Falha ao criptografar: Não foram especificados destinatários válidos."
 
@@ -3238,7 +3300,7 @@ msgstr ""
 msgid "Failed to pass command to GPG: %s"
 msgstr "Falha ao passar comando para GPG: %s"
 
-#: src/camel/camel-gpg-context.c:2567 src/camel/camel-smime-context.c:1022
+#: src/camel/camel-gpg-context.c:2567 src/camel/camel-smime-context.c:1045
 msgid "Could not generate signing data: "
 msgstr "Não foi possível gerar dados de assinatura: "
 
@@ -3252,9 +3314,8 @@ msgstr "Falha ao executar gpg."
 
 #: src/camel/camel-gpg-context.c:2726 src/camel/camel-gpg-context.c:2734
 #: src/camel/camel-gpg-context.c:2742 src/camel/camel-gpg-context.c:2762
-#: src/camel/camel-smime-context.c:1153 src/camel/camel-smime-context.c:1167
-#: src/camel/camel-smime-context.c:1179
-#, c-format
+#: src/camel/camel-smime-context.c:1177 src/camel/camel-smime-context.c:1191
+#: src/camel/camel-smime-context.c:1203
 msgid "Cannot verify message signature: Incorrect message format"
 msgstr ""
 "Não foi possível verificar assinatura da mensagem: Formato de mensagem "
@@ -3268,24 +3329,17 @@ msgstr "Não foi possível verificar assinatura da mensagem: "
 msgid "Could not generate encrypting data: "
 msgstr "Não foi possível gerar dados de criptografia: "
 
-#: src/camel/camel-gpg-context.c:3059
-msgid "This is a digitally encrypted message part"
-msgstr "Esta é uma parte de mensagem criptografada digitalmente"
-
 #: src/camel/camel-gpg-context.c:3121 src/camel/camel-gpg-context.c:3130
 #: src/camel/camel-gpg-context.c:3155
-#, c-format
 msgid "Cannot decrypt message: Incorrect message format"
 msgstr ""
 "Não foi possível descriptografar a mensagem: Formato de mensagem incorreto"
 
 #: src/camel/camel-gpg-context.c:3143
-#, c-format
 msgid "Failed to decrypt MIME part: protocol error"
 msgstr "Falha ao descriptografar parte MIME: erro de protocolo"
 
 #: src/camel/camel-gpg-context.c:3226
-#, c-format
 msgid "Failed to decrypt MIME part: Secret key not found"
 msgstr "Falha ao descriptografar parte MIME: chave secreta não encontrada"
 
@@ -3295,7 +3349,7 @@ msgid "Failed to decrypt MIME part: %s"
 msgstr "Falha ao descriptografar parte MIME: %s"
 
 #: src/camel/camel-gpg-context.c:3270 src/camel/camel-multipart-encrypted.c:34
-#: src/camel/camel-smime-context.c:1722
+#: src/camel/camel-smime-context.c:1746
 msgid "Encrypted content"
 msgstr "Conteúdo criptografado"
 
@@ -3415,18 +3469,15 @@ msgstr "Erro ao copiar arquivo de correio temporário: %s"
 
 #: src/camel/camel-multipart-signed.c:277
 #: src/camel/camel-multipart-signed.c:430
-#, c-format
 msgid "No content available"
 msgstr "Nenhuma conteúdo disponível"
 
 #: src/camel/camel-multipart-signed.c:285
 #: src/camel/camel-multipart-signed.c:438
-#, c-format
 msgid "No signature available"
 msgstr "Nenhuma assinatura disponível"
 
 #: src/camel/camel-multipart-signed.c:842
-#, c-format
 msgid "parse error"
 msgstr "erro de análise"
 
@@ -3541,7 +3592,6 @@ msgstr ""
 "Esta opção estabelece conexão com o servidor usando um usuário anônimo."
 
 #: src/camel/camel-sasl-anonymous.c:57
-#, c-format
 msgid "Authentication failed."
 msgstr "A autenticação falhou."
 
@@ -3598,33 +3648,27 @@ msgstr ""
 "DIGEST-MD5, se o servidor suportá-la."
 
 #: src/camel/camel-sasl-digest-md5.c:835
-#, c-format
 msgid "Server challenge too long (>2048 octets)"
 msgstr "O desafio do servidor é longo demais (>2048 octetos)"
 
 #: src/camel/camel-sasl-digest-md5.c:846
-#, c-format
 msgid "Server challenge invalid\n"
 msgstr "O desafio do servidor é inválido\n"
 
 #: src/camel/camel-sasl-digest-md5.c:854
-#, c-format
 msgid "Server challenge contained invalid “Quality of Protection” token"
 msgstr ""
 "O desafio do servidor continha token de “Quality of Protection” inválido"
 
 #: src/camel/camel-sasl-digest-md5.c:887
-#, c-format
 msgid "Server response did not contain authorization data"
 msgstr "A resposta do servidor não continha dados de autorização"
 
 #: src/camel/camel-sasl-digest-md5.c:908
-#, c-format
 msgid "Server response contained incomplete authorization data"
 msgstr "A resposta do servidor continha dados de autorização incompletos"
 
 #: src/camel/camel-sasl-digest-md5.c:921
-#, c-format
 msgid "Server response does not match"
 msgstr "A resposta do servidor não casa"
 
@@ -3715,7 +3759,6 @@ msgstr "As credenciais de referência expiraram."
 #: src/camel/camel-sasl-gssapi.c:224 src/camel/camel-sasl-gssapi.c:428
 #: src/camel/camel-sasl-gssapi.c:478 src/camel/camel-sasl-gssapi.c:495
 #: src/camel/providers/smtp/camel-smtp-transport.c:850
-#, c-format
 msgid "Bad authentication response from server."
 msgstr "Resposta de autenticação do servidor inválida."
 
@@ -3735,7 +3778,6 @@ msgstr ""
 "em “Configurações” e adicione a conta Kerberos lá. O erro relatado foi: %s"
 
 #: src/camel/camel-sasl-gssapi.c:507
-#, c-format
 msgid "Unsupported security layer."
 msgstr "Não há suporte à camada de segurança."
 
@@ -3749,15 +3791,14 @@ msgstr ""
 "Esta opção estabelecerá conexão com o servidor usando uma senha simples."
 
 #: src/camel/camel-sasl-login.c:88
-#, c-format
 msgid "Unknown authentication state."
 msgstr "Estado de autenticação desconhecido."
 
-#: src/camel/camel-sasl-ntlm.c:27
+#: src/camel/camel-sasl-ntlm.c:28
 msgid "NTLM / SPA"
 msgstr "NTLM / SPA"
 
-#: src/camel/camel-sasl-ntlm.c:29
+#: src/camel/camel-sasl-ntlm.c:30
 msgid ""
 "This option will connect to a Windows-based server using NTLM / Secure "
 "Password Authentication."
@@ -3782,7 +3823,6 @@ msgid "POP Source UID"
 msgstr "UID da fonte POP"
 
 #: src/camel/camel-sasl-popb4smtp.c:78
-#, c-format
 msgid "POP Before SMTP authentication using an unknown transport"
 msgstr "Autenticação POP antes de SMTP usando um transporte desconhecido"
 
@@ -3799,6 +3839,18 @@ msgstr "OAuth2"
 msgid "This option will use an OAuth 2.0 access token to connect to the server"
 msgstr ""
 "Essa opção vai usar um token de acesso OAuth 2.0 para conectar ao servidor"
+
+#: src/camel/camel-sasl-xoauth2-dynamic.c:23
+msgid "OAuth2 (dynamic client)"
+msgstr "OAuth2 (cliente dinâmico)"
+
+#: src/camel/camel-sasl-xoauth2-dynamic.c:24
+msgid ""
+"This option will use an OAuth 2.0 access token, of a dynamically registered "
+"client, to connect to the server"
+msgstr ""
+"Esta opção vai usar um token de acesso OAuth 2.0, de um cliente registrado "
+"dinamicamente, para conectar ao servidor"
 
 #: src/camel/camel-sasl-xoauth2-google.c:12
 msgid "OAuth2 (Google)"
@@ -3847,7 +3899,7 @@ msgid "Invalid GType registered for protocol “%s”"
 msgstr "O GType registrado não é válido para o protocolo “%s”"
 
 #: src/camel/camel-session.c:532
-#: src/camel/providers/imapx/camel-imapx-server.c:3407
+#: src/camel/providers/imapx/camel-imapx-server.c:3382
 #: src/camel/providers/pop3/camel-pop3-store.c:292
 #: src/camel/providers/pop3/camel-pop3-store.c:901
 #: src/camel/providers/smtp/camel-smtp-transport.c:687
@@ -4644,7 +4696,7 @@ msgstr "Senha bloqueada"
 msgid "Unknown PKCS11 error"
 msgstr "Erro PKCS11 desconhecido"
 
-#: src/camel/camel-smime-context.c:272 src/camel/camel-smime-context.c:803
+#: src/camel/camel-smime-context.c:272 src/camel/camel-smime-context.c:826
 msgid "Certificate signature algorithm disabled"
 msgstr "Algoritmo de assinatura de certificado desabilitado"
 
@@ -4652,7 +4704,7 @@ msgstr "Algoritmo de assinatura de certificado desabilitado"
 msgid "Legacy database"
 msgstr "Banco de dados legado"
 
-#: src/camel/camel-smime-context.c:274 src/camel/camel-smime-context.c:800
+#: src/camel/camel-smime-context.c:274 src/camel/camel-smime-context.c:823
 msgid "Signature algorithm disabled"
 msgstr "Algoritmo de assinatura desativado"
 
@@ -4719,187 +4771,185 @@ msgid "Cannot add CMS Signer information"
 msgstr "Não foi possível adicionar informações de CMS Signer"
 
 #. Translators: A fallback message when couldn't verify an SMIME signature
-#: src/camel/camel-smime-context.c:498
+#: src/camel/camel-smime-context.c:514
 msgid "Unverified"
 msgstr "Não verificado"
 
-#: src/camel/camel-smime-context.c:501
+#: src/camel/camel-smime-context.c:517
 msgid "Good signature"
 msgstr "Assinatura válida"
 
-#: src/camel/camel-smime-context.c:503
+#: src/camel/camel-smime-context.c:519
 msgid "Bad signature"
 msgstr "Assinatura inválida"
 
-#: src/camel/camel-smime-context.c:505
+#: src/camel/camel-smime-context.c:521
 msgid "Content tampered with or altered in transit"
 msgstr "Conteúdo violado ou alterado em trânsito"
 
-#: src/camel/camel-smime-context.c:508
+#: src/camel/camel-smime-context.c:524
 msgid "Signing certificate not found"
 msgstr "Não foi localizado certificado da assinatura"
 
-#: src/camel/camel-smime-context.c:511
+#: src/camel/camel-smime-context.c:527
 msgid "Signing certificate not trusted"
 msgstr "Certificado da assinatura não confiável"
 
-#: src/camel/camel-smime-context.c:513
+#: src/camel/camel-smime-context.c:529
 msgid "Signature algorithm unknown"
 msgstr "Algoritmo da assinatura desconhecido"
 
-#: src/camel/camel-smime-context.c:515
+#: src/camel/camel-smime-context.c:531
 msgid "Signature algorithm unsupported"
 msgstr "Não há suporte ao algoritmo da assinatura"
 
-#: src/camel/camel-smime-context.c:517
+#: src/camel/camel-smime-context.c:533
 msgid "Malformed signature"
 msgstr "Assinatura mal formada"
 
-#: src/camel/camel-smime-context.c:519
+#: src/camel/camel-smime-context.c:535
 msgid "Processing error"
 msgstr "Erro de processamento"
 
-#: src/camel/camel-smime-context.c:681
+#: src/camel/camel-smime-context.c:698
 msgid "No signed data in signature"
 msgstr "Sem dados assinados na assinatura"
 
-#: src/camel/camel-smime-context.c:686
+#: src/camel/camel-smime-context.c:703
 msgid "Digests missing from enveloped data"
 msgstr "Faltam digests nos dados no envelope"
 
-#: src/camel/camel-smime-context.c:699 src/camel/camel-smime-context.c:710
+#: src/camel/camel-smime-context.c:716 src/camel/camel-smime-context.c:727
 msgid "Cannot calculate digests"
 msgstr "Não foi possível calcular digests"
 
-#: src/camel/camel-smime-context.c:717 src/camel/camel-smime-context.c:721
+#: src/camel/camel-smime-context.c:734 src/camel/camel-smime-context.c:738
 msgid "Cannot set message digests"
 msgstr "Não foi possível configurar digests de mensagem"
 
-#: src/camel/camel-smime-context.c:731 src/camel/camel-smime-context.c:736
+#: src/camel/camel-smime-context.c:748 src/camel/camel-smime-context.c:753
 msgid "Certificate import failed"
 msgstr "A importação do certificado falhou"
 
-#: src/camel/camel-smime-context.c:746
-#, c-format
+#: src/camel/camel-smime-context.c:763
 msgid "Certificate is the only message, cannot verify certificates"
 msgstr ""
 "O certificado é a única mensagem, não foi possível verificar certificados"
 
-#: src/camel/camel-smime-context.c:748
-#, c-format
+#: src/camel/camel-smime-context.c:765
 msgid "Certificate is the only message, certificates imported and verified"
 msgstr ""
 "O certificado é a única mensagem, certificados importados e verificados"
 
-#: src/camel/camel-smime-context.c:752
+#: src/camel/camel-smime-context.c:769
 msgid "Cannot find signature digests"
 msgstr "Não foi possível localizar digests de assinatura"
 
-#: src/camel/camel-smime-context.c:812
+#: src/camel/camel-smime-context.c:835
 #, c-format
 msgid "Signer: %s <%s>: %s\n"
 msgstr "Autor da assinatura: %s <%s>: %s\n"
 
-#: src/camel/camel-smime-context.c:1034 src/camel/camel-smime-context.c:1575
+#: src/camel/camel-smime-context.c:1057 src/camel/camel-smime-context.c:1599
 msgid "Cannot create encoder context"
 msgstr "Não foi possível criar contexto de codificador"
 
-#: src/camel/camel-smime-context.c:1040
+#: src/camel/camel-smime-context.c:1063
 msgid "Failed to add data to CMS encoder"
 msgstr "Falha ao acrescentar dados ao codificador CMS"
 
-#: src/camel/camel-smime-context.c:1045 src/camel/camel-smime-context.c:1592
+#: src/camel/camel-smime-context.c:1068 src/camel/camel-smime-context.c:1616
 msgid "Failed to encode data"
 msgstr "Falha ao codificar dados"
 
-#: src/camel/camel-smime-context.c:1198 src/camel/camel-smime-context.c:1697
+#: src/camel/camel-smime-context.c:1222 src/camel/camel-smime-context.c:1721
 msgid "Decoder failed"
 msgstr "O decodificador falhou"
 
-#: src/camel/camel-smime-context.c:1469
+#: src/camel/camel-smime-context.c:1493
 #, c-format
 msgid "No valid or appropriate certificate for “%s” was found"
 msgstr "Nenhum certificado válido ou apropriado para “%s” foi localizado"
 
-#: src/camel/camel-smime-context.c:1509
+#: src/camel/camel-smime-context.c:1533
 msgid "Cannot find common bulk encryption algorithm"
 msgstr "Não foi possível localizar algoritmo comum de criptografia em massa"
 
-#: src/camel/camel-smime-context.c:1517
+#: src/camel/camel-smime-context.c:1541
 msgid "Cannot allocate slot for encryption bulk key"
 msgstr "Não foi possível alocar espaço para chave de criptografia em massa"
 
-#: src/camel/camel-smime-context.c:1528
+#: src/camel/camel-smime-context.c:1552
 msgid "Cannot create CMS Message"
 msgstr "Não foi possível criar mensagem CMS"
 
-#: src/camel/camel-smime-context.c:1534
+#: src/camel/camel-smime-context.c:1558
 msgid "Cannot create CMS Enveloped data"
 msgstr "Não foi possível criar dados encapsulados com CMS"
 
-#: src/camel/camel-smime-context.c:1540
+#: src/camel/camel-smime-context.c:1564
 msgid "Cannot attach CMS Enveloped data"
 msgstr "Não foi possível anexar dados encapsulados com CMS"
 
-#: src/camel/camel-smime-context.c:1546
+#: src/camel/camel-smime-context.c:1570
 msgid "Cannot attach CMS data object"
 msgstr "Não foi possível anexar objeto de dados CMS"
 
 # Ou traduzir "recipient" como destinatário?
-#: src/camel/camel-smime-context.c:1555
+#: src/camel/camel-smime-context.c:1579
 msgid "Cannot create CMS Recipient information"
 msgstr "Não foi possível criar informação CMS Recipient"
 
 # Ou traduzir "recipient" como destinatário?
-#: src/camel/camel-smime-context.c:1560
+#: src/camel/camel-smime-context.c:1584
 msgid "Cannot add CMS Recipient information"
 msgstr "Não foi possível adicionar informação CMS Recipient"
 
-#: src/camel/camel-smime-context.c:1586
+#: src/camel/camel-smime-context.c:1610
 msgid "Failed to add data to encoder"
 msgstr "Falha ao adicionar dados ao codificador"
 
-#: src/camel/camel-smime-context.c:1704
+#: src/camel/camel-smime-context.c:1728
 msgid "S/MIME Decrypt: No encrypted content found"
 msgstr "Descriptografia S/MIME: Não foi localizado conteúdo criptografado"
 
-#: src/camel/camel-store.c:1582
+#: src/camel/camel-store.c:1589
 #, c-format
 msgid "Opening folder “%s”"
 msgstr "Abrindo pasta “%s”"
 
-#: src/camel/camel-store.c:1887
+#: src/camel/camel-store.c:1895
 #, c-format
 msgid "Scanning folders in “%s”"
 msgstr "Verificando pastas em “%s”"
 
-#: src/camel/camel-store.c:1915 src/camel/camel-store.c:1960
+#: src/camel/camel-store.c:1923 src/camel/camel-store.c:1968
 #: src/camel/camel-vtrash-folder.c:35
 msgid "Trash"
 msgstr "Lixeira"
 
-#: src/camel/camel-store.c:1929 src/camel/camel-store.c:1977
+#: src/camel/camel-store.c:1937 src/camel/camel-store.c:1985
 #: src/camel/camel-vtrash-folder.c:37
 msgid "Junk"
 msgstr "Spam"
 
-#: src/camel/camel-store.c:2582
+#: src/camel/camel-store.c:2590
 #, c-format
 msgid "Cannot create folder: %s: folder exists"
 msgstr "Não foi possível criar pasta: %s: pasta existe"
 
-#: src/camel/camel-store.c:2589
+#: src/camel/camel-store.c:2597
 #, c-format
 msgid "Creating folder “%s”"
 msgstr "Criando pasta “%s”"
 
-#: src/camel/camel-store.c:2767
+#: src/camel/camel-store.c:2775
 #: src/camel/providers/local/camel-maildir-store.c:334
 #, c-format
 msgid "Cannot delete folder: %s: Invalid operation"
 msgstr "Não foi possível excluir pasta: %s: Operação inválida"
 
-#: src/camel/camel-store.c:2958
+#: src/camel/camel-store.c:2966
 #: src/camel/providers/local/camel-maildir-store.c:908
 #, c-format
 msgid "Cannot rename folder: %s: Invalid operation"
@@ -4959,17 +5009,17 @@ msgstr "Não foi possível excluir mensagens: Pasta “%s” não encontrada"
 msgid "Cannot count messages: Folder “%s” not found"
 msgstr "Não foi possível contar mensagens: Pasta “%s” não encontrada"
 
-#: src/camel/camel-store-db.c:2439
+#: src/camel/camel-store-db.c:2438
 #, c-format
 msgid "Cannot get UIDs and flags: Folder “%s” not found"
 msgstr "Não foi possível obter UIDs e sinalizadores: Pasta “%s” não encontrada"
 
-#: src/camel/camel-store-db.c:2507
+#: src/camel/camel-store-db.c:2506
 #, c-format
 msgid "Cannot get junk UIDs: Folder “%s” not found"
 msgstr "Não foi possível obter UIDs indesejados: Pasta “%s” não encontrada"
 
-#: src/camel/camel-store-db.c:2556
+#: src/camel/camel-store-db.c:2555
 #, c-format
 msgid "Cannot get deleted UIDs: Folder “%s” not found"
 msgstr "Não foi possível obter UIDs excluídos: Pasta “%s” não encontrada"
@@ -4993,7 +5043,6 @@ msgstr "Reinicialização inicial somente tem suporte com CamelHttpStream"
 
 #: src/camel/camel-stream-process.c:267
 #: src/camel/providers/smtp/camel-smtp-transport.c:738
-#, c-format
 msgid "Connection cancelled"
 msgstr "Conexão cancelada"
 
@@ -5022,8 +5071,7 @@ msgstr "Não foi possível analisar URL “%s”"
 msgid "Updating search folder “%s”"
 msgstr "Atualizando a pasta de pesquisa “%s”"
 
-#: src/camel/camel-vee-folder.c:1222 src/camel/camel-vee-folder.c:1348
-#, c-format
+#: src/camel/camel-vee-folder.c:1232 src/camel/camel-vee-folder.c:1358
 msgid "Cannot copy or move messages into a Virtual Folder"
 msgstr "Não foi possível copiar ou mover mensagem para uma pasta virtual"
 
@@ -5031,17 +5079,17 @@ msgstr "Não foi possível copiar ou mover mensagem para uma pasta virtual"
 #. is replaced with an account name and the third “%s” is replaced with a full
 #. path name. The spaces around “:” are intentional, as the whole “%s : %s” is
 #. meant as an absolute identification of the folder.
-#: src/camel/camel-vee-folder.c:1259
+#: src/camel/camel-vee-folder.c:1269
 #, c-format
 msgid "No such message %s in “%s : %s”"
 msgstr "Não existe tal mensagem %s em “%s : %s”"
 
-#: src/camel/camel-vee-folder.c:1324
+#: src/camel/camel-vee-folder.c:1334
 #, c-format
 msgid "Error storing “%s”: "
 msgstr "Erro ao armazenar “%s”: "
 
-#: src/camel/camel-vee-folder.c:1432
+#: src/camel/camel-vee-folder.c:1442
 msgid "Automatically _update on change in source folders"
 msgstr "_Atualizar automaticamente caso haja modificações nas pastas de origem"
 
@@ -5063,55 +5111,53 @@ msgstr "Não foi possível copiar mensagens para a lixeira"
 msgid "Cannot copy messages to the Junk folder"
 msgstr "Não foi possível copiar mensagens para a pasta Spam"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:971
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:974
 #, c-format
 msgid "You must be working online to complete this operation (%s)"
 msgstr ""
 "Você deve estar trabalhando em modo conectado para completar esta operação "
 "(%s)"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:979
-#: src/camel/providers/imapx/camel-imapx-server.c:3579
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:982
+#: src/camel/providers/imapx/camel-imapx-server.c:3554
 #: src/camel/providers/nntp/camel-nntp-store.c:339
 #: src/camel/providers/nntp/camel-nntp-store.c:1341
 #: src/camel/providers/nntp/camel-nntp-store.c:2154
 #: src/camel/providers/nntp/camel-nntp-store.c:2390
-#: src/camel/providers/pop3/camel-pop3-folder.c:443
-#: src/camel/providers/pop3/camel-pop3-folder.c:642
-#: src/camel/providers/pop3/camel-pop3-folder.c:927
-#: src/camel/providers/pop3/camel-pop3-folder.c:1140
+#: src/camel/providers/pop3/camel-pop3-folder.c:445
+#: src/camel/providers/pop3/camel-pop3-folder.c:647
+#: src/camel/providers/pop3/camel-pop3-folder.c:939
+#: src/camel/providers/pop3/camel-pop3-folder.c:1154
 #: src/camel/providers/pop3/camel-pop3-store.c:280
 #: src/camel/providers/pop3/camel-pop3-store.c:611
 #: src/camel/providers/pop3/camel-pop3-store.c:661
 #: src/camel/providers/pop3/camel-pop3-store.c:758
 #: src/camel/providers/pop3/camel-pop3-store.c:1216
 #: src/camel/providers/smtp/camel-smtp-transport.c:538
-#, c-format
 msgid "You must be working online to complete this operation"
 msgstr "Você deve estar em modo conectado para completar esta operação"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1625
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1730
-#, c-format
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1628
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1733
 msgid "No destination folder specified"
 msgstr "Nenhuma pasta de destino foi especificada"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1652
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1655
 msgid "Unable to move junk messages"
 msgstr "Não é possível mover mensagens de SPAM"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1763
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1766
 msgid "Unable to move deleted messages"
 msgstr "Não é possível mover mensagens excluídas"
 
-#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1851
+#: src/camel/providers/imapx/camel-imapx-conn-manager.c:1854
 msgid "Unable to move Not-Junk messages"
 msgstr "Não é possível mover mensagens não-spam"
 
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/providers/imapx/camel-imapx-folder.c:730
+#: src/camel/providers/imapx/camel-imapx-folder.c:734
 #, c-format
 msgid "No quota information available for folder “%s : %s”"
 msgstr "Não há informações disponíveis sobre cota para a pasta “%s : %s”"
@@ -5120,34 +5166,34 @@ msgstr "Não há informações disponíveis sobre cota para a pasta “%s : %s�
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/providers/imapx/camel-imapx-folder.c:997
+#: src/camel/providers/imapx/camel-imapx-folder.c:1001
 #, c-format
 msgid "Removing stale cache files in folder “%s : %s”"
 msgstr "Removendo arquivos de cache obsoletos na pasta “%s : %s”"
 
-#: src/camel/providers/imapx/camel-imapx-folder.c:1063
+#: src/camel/providers/imapx/camel-imapx-folder.c:1067
 msgid "You must be working online to search in headers"
 msgstr "Você deve estar conectado para pesquisar no cabeçalho"
 
-#: src/camel/providers/imapx/camel-imapx-folder.c:1117
+#: src/camel/providers/imapx/camel-imapx-folder.c:1121
 msgid "You must be working online to search in message body"
 msgstr "Você deve estar conectado para pesquisar no corpo da mensagem"
 
-#: src/camel/providers/imapx/camel-imapx-folder.c:1206
+#: src/camel/providers/imapx/camel-imapx-folder.c:1210
 #: src/camel/providers/nntp/camel-nntp-folder.c:735
 msgid "Apply message _filters to this folder"
 msgstr "Aplicar os _filtros de mensagens nesta pasta"
 
-#: src/camel/providers/imapx/camel-imapx-folder.c:1221
+#: src/camel/providers/imapx/camel-imapx-folder.c:1225
 msgid "Always check for _new mail in this folder"
 msgstr "Sempre verificar por _novos e-mails nesta pasta"
 
-#: src/camel/providers/imapx/camel-imapx-folder.c:1406
+#: src/camel/providers/imapx/camel-imapx-folder.c:1410
 #, c-format
 msgid "Could not create folder summary for %s"
 msgstr "Não foi possível criar pasta de resumo para %s"
 
-#: src/camel/providers/imapx/camel-imapx-folder.c:1418
+#: src/camel/providers/imapx/camel-imapx-folder.c:1422
 #, c-format
 msgid "Could not create cache for %s: "
 msgstr "Não foi possível criar cache para %s: "
@@ -5155,13 +5201,12 @@ msgstr "Não foi possível criar cache para %s: "
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/providers/imapx/camel-imapx-folder.c:1596
+#: src/camel/providers/imapx/camel-imapx-folder.c:1600
 #, c-format
 msgid "No IMAP mailbox available for folder “%s : %s”"
 msgstr "Não há caixa de mensagens IMAP disponível para a pasta “%s : %s”"
 
 #: src/camel/providers/imapx/camel-imapx-input-stream.c:88
-#, c-format
 msgid "Source stream returned no data"
 msgstr "Origem do fluxo retornou sem dados"
 
@@ -5311,41 +5356,41 @@ msgstr "IMAP"
 msgid "For reading and storing mail on IMAP servers."
 msgstr "Para ler e armazenar correio em servidores IMAP."
 
-#: src/camel/providers/imapx/camel-imapx-server.c:1185
+#: src/camel/providers/imapx/camel-imapx-server.c:1160
 msgid "Error writing to cache stream"
 msgstr "Erro ao escrever em fluxo de cache"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3202
-#: src/camel/providers/imapx/camel-imapx-server.c:3289
-#: src/camel/providers/imapx/camel-imapx-server.c:3612
+#: src/camel/providers/imapx/camel-imapx-server.c:3177
+#: src/camel/providers/imapx/camel-imapx-server.c:3264
+#: src/camel/providers/imapx/camel-imapx-server.c:3587
 msgid "Failed to get capabilities"
 msgstr "Falha ao obter capacidades"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3221
+#: src/camel/providers/imapx/camel-imapx-server.c:3196
 #, c-format
 msgid "Failed to connect to IMAP server %s in secure mode: %s"
 msgstr "Falha ao conectar ao servidor IMAP %s em modo seguro: %s"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3222
+#: src/camel/providers/imapx/camel-imapx-server.c:3197
 #: src/camel/providers/smtp/camel-smtp-transport.c:274
 msgid "STARTTLS not supported"
 msgstr "Não há suporte a STARTTLS"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3231
+#: src/camel/providers/imapx/camel-imapx-server.c:3206
 msgid "Failed to issue STARTTLS"
 msgstr "Falha ao emitir STARTTLS"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3278
+#: src/camel/providers/imapx/camel-imapx-server.c:3253
 #, c-format
 msgid "Failed to connect to IMAP server %s in secure mode: "
 msgstr "Falha ao conectar ao servidor IMAP %s em modo seguro: "
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3394
+#: src/camel/providers/imapx/camel-imapx-server.c:3369
 #, c-format
 msgid "IMAP server %s does not support %s authentication"
 msgstr "O servidor IMAP %s não oferece suporte a autenticação %s"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3420
+#: src/camel/providers/imapx/camel-imapx-server.c:3395
 #, c-format
 msgid ""
 "Plaintext authentication disallowed on insecure connections. Change "
@@ -5354,177 +5399,177 @@ msgstr ""
 "Autenticação de texto sem formatação não permitida em conexões não seguras. "
 "Altere a criptografia para STARTTLS ou TLS para a conta “%s”."
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3433
+#: src/camel/providers/imapx/camel-imapx-server.c:3408
 #: src/camel/providers/nntp/camel-nntp-store.c:445
 #: src/camel/providers/nntp/camel-nntp-store.c:587
 msgid "Cannot authenticate without a username"
 msgstr "Não é possível autenticar sem um nome de usuário"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3442
+#: src/camel/providers/imapx/camel-imapx-server.c:3417
 #: src/camel/providers/nntp/camel-nntp-store.c:596
 #: src/camel/providers/pop3/camel-pop3-store.c:794
 #: src/camel/providers/pop3/camel-pop3-store.c:844
 msgid "Authentication password not available"
 msgstr "A senha de autenticação não está disponível"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3452
-#: src/camel/providers/imapx/camel-imapx-server.c:3465
+#: src/camel/providers/imapx/camel-imapx-server.c:3427
+#: src/camel/providers/imapx/camel-imapx-server.c:3440
 msgid "Failed to authenticate"
 msgstr "Falha ao autenticar"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3537
+#: src/camel/providers/imapx/camel-imapx-server.c:3512
 msgid "Failed to issue ID"
 msgstr "Falha ao emitir ID"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3639
+#: src/camel/providers/imapx/camel-imapx-server.c:3614
 msgid "Failed to issue ENABLE UTF8=ACCEPT"
 msgstr "Falha ao emitir ENABLE UTF8=ACCEPT"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3661
+#: src/camel/providers/imapx/camel-imapx-server.c:3636
 msgid "Failed to issue NAMESPACE"
 msgstr "Falha ao emitir NAMESPACE"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3679
+#: src/camel/providers/imapx/camel-imapx-server.c:3654
 msgid "Failed to enable QResync"
 msgstr "Falha ao habilitar QResync"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:3724
+#: src/camel/providers/imapx/camel-imapx-server.c:3699
 msgid "Failed to issue NOTIFY"
 msgstr "Falha na emitir NOTIFY"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4212
+#: src/camel/providers/imapx/camel-imapx-server.c:4191
 msgid "Failed to select mailbox"
 msgstr "Falha ao selecionar caixa de mensagens"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4313
+#: src/camel/providers/imapx/camel-imapx-server.c:4292
 msgid "Cannot issue command, no stream available"
 msgstr "Não foi possível emitir comando, nenhum fluxo disponível"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4576
+#: src/camel/providers/imapx/camel-imapx-server.c:4558
 #, c-format
 msgid "Cannot get message with message ID %s: %s"
 msgstr "Não foi possível obter mensagem com ID %s: %s"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4577
+#: src/camel/providers/imapx/camel-imapx-server.c:4559
 msgid "No such message available."
 msgstr "Não existe tal mensagem."
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4621
-#: src/camel/providers/imapx/camel-imapx-server.c:4646
-#: src/camel/providers/imapx/camel-imapx-server.c:4685
+#: src/camel/providers/imapx/camel-imapx-server.c:4603
+#: src/camel/providers/imapx/camel-imapx-server.c:4628
+#: src/camel/providers/imapx/camel-imapx-server.c:4667
 msgid "Error fetching message"
 msgstr "Erro ao obter a mensagem"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4663
-#: src/camel/providers/imapx/camel-imapx-server.c:5387
+#: src/camel/providers/imapx/camel-imapx-server.c:4645
+#: src/camel/providers/imapx/camel-imapx-server.c:5353
 msgid "Error performing NOOP"
 msgstr "Erro ao executar NOOP"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4678
+#: src/camel/providers/imapx/camel-imapx-server.c:4660
 msgid "Failed to close the cache stream"
 msgstr "Falha ao fechar o fluxo de cache"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4937
+#: src/camel/providers/imapx/camel-imapx-server.c:4915
 msgid "Error moving messages"
 msgstr "Erro ao mover as mensagens"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:4937
+#: src/camel/providers/imapx/camel-imapx-server.c:4915
 msgid "Error copying messages"
 msgstr "Erro ao copiar as mensagens"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5170
-#: src/camel/providers/imapx/camel-imapx-server.c:5190
-#: src/camel/providers/imapx/camel-imapx-server.c:5198
+#: src/camel/providers/imapx/camel-imapx-server.c:5135
+#: src/camel/providers/imapx/camel-imapx-server.c:5155
+#: src/camel/providers/imapx/camel-imapx-server.c:5163
 msgid "Cannot create spool file: "
 msgstr "Não foi possível criar arquivo de fila: "
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5284
+#: src/camel/providers/imapx/camel-imapx-server.c:5249
 msgid "Error appending message"
 msgstr "Erro ao adicionar a mensagem"
 
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/providers/imapx/camel-imapx-server.c:5564
+#: src/camel/providers/imapx/camel-imapx-server.c:5574
 #, c-format
 msgid "Scanning for changed messages in “%s : %s”"
 msgstr "Verificando por mensagens alteradas em “%s : %s”"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5568
+#: src/camel/providers/imapx/camel-imapx-server.c:5578
 msgid "Error scanning changes"
 msgstr "Erro ao examinar alterações"
 
 #. Translators: The first “%s” is replaced with an account name and the second “%s”
 #. is replaced with a full path name. The spaces around “:” are intentional, as
 #. the whole “%s : %s” is meant as an absolute identification of the folder.
-#: src/camel/providers/imapx/camel-imapx-server.c:5592
+#: src/camel/providers/imapx/camel-imapx-server.c:5602
 #, c-format
 msgid "Fetching summary information for new messages in “%s : %s”"
 msgstr "Obtendo informação de resumo para novas mensagens em “%s : %s”"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5627
+#: src/camel/providers/imapx/camel-imapx-server.c:5637
 msgid "Error fetching message info"
 msgstr "Erro ao obter informação de mensagem"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:5817
+#: src/camel/providers/imapx/camel-imapx-server.c:5832
 msgid "Error running STATUS"
 msgstr "Erro ao executar STATUS"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6447
-#: src/camel/providers/imapx/camel-imapx-server.c:6480
-#: src/camel/providers/imapx/camel-imapx-server.c:6543
+#: src/camel/providers/imapx/camel-imapx-server.c:6469
+#: src/camel/providers/imapx/camel-imapx-server.c:6502
+#: src/camel/providers/imapx/camel-imapx-server.c:6565
 msgid "Error syncing changes"
 msgstr "Erro ao sincronizar as mudanças"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6618
-#: src/camel/providers/imapx/camel-imapx-server.c:6643
-#: src/camel/providers/imapx/camel-imapx-server.c:6802
+#: src/camel/providers/imapx/camel-imapx-server.c:6640
+#: src/camel/providers/imapx/camel-imapx-server.c:6665
+#: src/camel/providers/imapx/camel-imapx-server.c:6825
 msgid "Error expunging message"
 msgstr "Erro ao excluir a mensagem"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6870
+#: src/camel/providers/imapx/camel-imapx-server.c:6893
 msgid "Error fetching folders"
 msgstr "Erro ao obter as pastas"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6878
+#: src/camel/providers/imapx/camel-imapx-server.c:6901
 msgid "Error fetching subscribed folders"
 msgstr "Erro ao obter pastas inscritas"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6935
+#: src/camel/providers/imapx/camel-imapx-server.c:6958
 msgid "Error creating folder"
 msgstr "Erro ao criar a pasta"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:6985
+#: src/camel/providers/imapx/camel-imapx-server.c:7008
 msgid "Error deleting folder"
 msgstr "Erro ao apagar a pasta"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7031
+#: src/camel/providers/imapx/camel-imapx-server.c:7054
 msgid "Error renaming folder"
 msgstr "Erro ao renomear a pasta"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7063
+#: src/camel/providers/imapx/camel-imapx-server.c:7086
 msgid "Error subscribing to folder"
 msgstr "Erro ao se inscrever na pasta"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7099
+#: src/camel/providers/imapx/camel-imapx-server.c:7122
 msgid "Error unsubscribing from folder"
 msgstr "Erro ao se desinscrever da pasta"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7139
+#: src/camel/providers/imapx/camel-imapx-server.c:7162
 msgid "IMAP server does not support quotas"
 msgstr "O servidor IMAP não oferece suporte a cotas"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7151
+#: src/camel/providers/imapx/camel-imapx-server.c:7174
 msgid "Error retrieving quota information"
 msgstr "Erro ao recuperar informações de cota"
 
-#: src/camel/providers/imapx/camel-imapx-server.c:7216
-#: src/camel/providers/imapx/camel-imapx-server.c:7311
+#: src/camel/providers/imapx/camel-imapx-server.c:7239
+#: src/camel/providers/imapx/camel-imapx-server.c:7334
 msgid "Search failed"
 msgstr "A pesquisa falhou"
 
 #. Blocks, until the DONE is issued or on inactivity timeout, error, ...
-#: src/camel/providers/imapx/camel-imapx-server.c:7450
+#: src/camel/providers/imapx/camel-imapx-server.c:7473
 msgid "Error running IDLE"
 msgstr "Erro ao executar IDLE"
 
@@ -5842,7 +5887,6 @@ msgid "Cannot get folder: %s: %s"
 msgstr "Não foi possível obter a pasta: %s: %s"
 
 #: src/camel/providers/local/camel-local-store.c:265
-#, c-format
 msgid "Local stores do not have an inbox"
 msgstr "Os armazenamentos locais não possuem uma caixa de entrada"
 
@@ -5994,7 +6038,6 @@ msgstr "Não foi possível criar a pasta de bloqueio em %s: %s"
 
 #: src/camel/providers/local/camel-mbox-store.c:388
 #: src/camel/providers/local/camel-mbox-store.c:577
-#, c-format
 msgid "Cannot create a folder by this name."
 msgstr "Não foi possível criar uma pasta com este nome."
 
@@ -6045,7 +6088,6 @@ msgid "Could not delete folder summary file “%s”: %s"
 msgstr "Não foi possível excluir o arquivo de resumo de pasta “%s”: %s"
 
 #: src/camel/providers/local/camel-mbox-store.c:802
-#, c-format
 msgid "The new folder name is illegal."
 msgstr "O novo nome de pasta não é válido."
 
@@ -6101,7 +6143,6 @@ msgstr "Não foi possível armazenar a pasta: %s"
 
 #: src/camel/providers/local/camel-mbox-summary.c:797
 #: src/camel/providers/local/camel-mbox-summary.c:1064
-#, c-format
 msgid ""
 "MBOX file is corrupted, please fix it. (Expected a From line, but didn’t get "
 "it.)"
@@ -6111,7 +6152,6 @@ msgstr ""
 
 #: src/camel/providers/local/camel-mbox-summary.c:807
 #: src/camel/providers/local/camel-mbox-summary.c:1076
-#, c-format
 msgid "Summary and folder mismatch, even after a sync"
 msgstr "Incompatibilidade entre resumo e pasta, mesmo após sincronização"
 
@@ -6210,17 +6250,14 @@ msgid "“%s” is not a mailbox file."
 msgstr "“%s” não é um arquivo de caixa de correio."
 
 #: src/camel/providers/local/camel-spool-store.c:579
-#, c-format
 msgid "Store does not support an INBOX"
 msgstr "O armazenamento não oferece suporte a caixa de entrada"
 
 #: src/camel/providers/local/camel-spool-store.c:598
-#, c-format
 msgid "Spool folders cannot be deleted"
 msgstr "As pastas de fila não podem ser excluídas"
 
 #: src/camel/providers/local/camel-spool-store.c:613
-#, c-format
 msgid "Spool folders cannot be renamed"
 msgstr "As pastas de fila não podem ser renomeadas"
 
@@ -6260,20 +6297,20 @@ msgstr "Erro interno: UID em formato inválido: %s"
 #: src/camel/providers/nntp/camel-nntp-folder.c:264
 #: src/camel/providers/nntp/camel-nntp-folder.c:268
 #: src/camel/providers/nntp/camel-nntp-folder.c:571
-#: src/camel/providers/pop3/camel-pop3-folder.c:472
-#: src/camel/providers/pop3/camel-pop3-folder.c:505
-#: src/camel/providers/pop3/camel-pop3-folder.c:538
-#: src/camel/providers/pop3/camel-pop3-folder.c:558
-#: src/camel/providers/pop3/camel-pop3-folder.c:574
-#: src/camel/providers/pop3/camel-pop3-folder.c:586
+#: src/camel/providers/pop3/camel-pop3-folder.c:475
+#: src/camel/providers/pop3/camel-pop3-folder.c:508
+#: src/camel/providers/pop3/camel-pop3-folder.c:541
+#: src/camel/providers/pop3/camel-pop3-folder.c:562
+#: src/camel/providers/pop3/camel-pop3-folder.c:578
+#: src/camel/providers/pop3/camel-pop3-folder.c:591
 #, c-format
 msgid "Cannot get message %s: "
 msgstr "Não foi possível obter mensagem %s: "
 
 #: src/camel/providers/nntp/camel-nntp-folder.c:278
 #: src/camel/providers/nntp/camel-nntp-folder.c:283
-#: src/camel/providers/pop3/camel-pop3-folder.c:570
-#: src/camel/providers/pop3/camel-pop3-folder.c:1096
+#: src/camel/providers/pop3/camel-pop3-folder.c:574
+#: src/camel/providers/pop3/camel-pop3-folder.c:1110
 #, c-format
 msgid "Cannot get message %s: %s"
 msgstr "Não foi possível obter mensagem: %s: %s"
@@ -6289,12 +6326,10 @@ msgid "Posting failed: "
 msgstr "A publicação falhou: "
 
 #: src/camel/providers/nntp/camel-nntp-folder.c:560
-#, c-format
 msgid "This message is not currently available"
 msgstr "Esta mensagem não está disponível no momento"
 
 #: src/camel/providers/nntp/camel-nntp-folder.c:666
-#, c-format
 msgid "You cannot copy messages from a NNTP folder"
 msgstr "Você não pode copiar mensagens de uma pasta NNTP"
 
@@ -6389,26 +6424,22 @@ msgstr ""
 "%s"
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1358
-#, c-format
 msgid "You cannot create a folder in a News store: subscribe instead."
 msgstr ""
 "Você não pode criar uma pasta num repositório de notícias: em vez disso, "
 "inscreva-se."
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1374
-#, c-format
 msgid "You cannot rename a folder in a News store."
 msgstr "Você não pode renomear uma pasta num repositório de notícias."
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1397
-#, c-format
 msgid "You cannot remove a folder in a News store: unsubscribe instead."
 msgstr ""
 "Você não pode remover uma pasta de um repositório de notícias: em vez disso, "
 "desinscreva-se."
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1614
-#, c-format
 msgid ""
 "You cannot subscribe to this newsgroup:\n"
 "\n"
@@ -6419,7 +6450,6 @@ msgstr ""
 "Não existe tal grupo. O item selecionado provavelmente é uma pasta pai."
 
 #: src/camel/providers/nntp/camel-nntp-store.c:1681
-#, c-format
 msgid ""
 "You cannot unsubscribe to this newsgroup:\n"
 "\n"
@@ -6435,7 +6465,6 @@ msgstr "O comando NNTP falhou: "
 
 #: src/camel/providers/nntp/camel-nntp-store.c:2294
 #: src/camel/providers/nntp/camel-nntp-store.c:2327
-#, c-format
 msgid "Not connected."
 msgstr "Não conectado."
 
@@ -6465,38 +6494,38 @@ msgstr "Resposta inesperada do servidor para head: %s"
 msgid "Operation failed: %s"
 msgstr "A operação falhou: %s"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:351
-#: src/camel/providers/pop3/camel-pop3-folder.c:435
+#: src/camel/providers/pop3/camel-pop3-folder.c:353
+#: src/camel/providers/pop3/camel-pop3-folder.c:437
 #, c-format
 msgid "No message with UID %s"
 msgstr "Não existe mensagem com UID %s"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:451
+#: src/camel/providers/pop3/camel-pop3-folder.c:453
 #, c-format
 msgid "Retrieving POP message %d"
 msgstr "Buscando mensagem POP %d"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:571
+#: src/camel/providers/pop3/camel-pop3-folder.c:575
 msgid "Unknown reason"
 msgstr "Razão desconhecida"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:654
+#: src/camel/providers/pop3/camel-pop3-folder.c:659
 msgid "Retrieving POP summary"
 msgstr "Buscando resumo POP"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:709
-#: src/camel/providers/pop3/camel-pop3-folder.c:712
-#: src/camel/providers/pop3/camel-pop3-folder.c:725
-#: src/camel/providers/pop3/camel-pop3-folder.c:738
-#: src/camel/providers/pop3/camel-pop3-folder.c:752
+#: src/camel/providers/pop3/camel-pop3-folder.c:721
+#: src/camel/providers/pop3/camel-pop3-folder.c:724
+#: src/camel/providers/pop3/camel-pop3-folder.c:737
+#: src/camel/providers/pop3/camel-pop3-folder.c:750
+#: src/camel/providers/pop3/camel-pop3-folder.c:764
 msgid "Cannot get POP summary: "
 msgstr "Não é possível obter resumo POP: "
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:900
+#: src/camel/providers/pop3/camel-pop3-folder.c:912
 msgid "Expunging old messages"
 msgstr "Excluindo mensagens antigas"
 
-#: src/camel/providers/pop3/camel-pop3-folder.c:932
+#: src/camel/providers/pop3/camel-pop3-folder.c:944
 msgid "Expunging deleted messages"
 msgstr "Excluindo permanentemente mensagens excluídas"
 
@@ -6668,12 +6697,10 @@ msgid "No such folder “%s”."
 msgstr "Não existe a pasta “%s”."
 
 #: src/camel/providers/pop3/camel-pop3-store.c:1028
-#, c-format
 msgid "POP3 stores have no folder hierarchy"
 msgstr "Os repositórios POP3 não possuem hierarquia de pasta"
 
 #: src/camel/providers/sendmail/camel-sendmail-provider.c:16
-#: src/services/evolution-source-registry/builtin/sendmail.source.desktop.in:3
 msgid "Sendmail"
 msgstr "Sendmail"
 
@@ -6693,22 +6720,18 @@ msgid "Mail delivery via the sendmail program"
 msgstr "Entrega de correio usando o programa sendmail"
 
 #: src/camel/providers/sendmail/camel-sendmail-transport.c:123
-#, c-format
 msgid "Failed to read From address"
 msgstr "Falha ao ler endereço De"
 
 #: src/camel/providers/sendmail/camel-sendmail-transport.c:140
-#, c-format
 msgid "Message send in offline mode is disabled"
 msgstr "O envio de mensagens no modo desconectado está desabilitado"
 
 #: src/camel/providers/sendmail/camel-sendmail-transport.c:168
-#, c-format
 msgid "Could not parse recipient list"
 msgstr "Não foi possível analisar a lista de destinatários"
 
 #: src/camel/providers/sendmail/camel-sendmail-transport.c:185
-#, c-format
 msgid "Could not parse arguments"
 msgstr "Não foi possível analisar argumentos"
 
@@ -6807,7 +6830,6 @@ msgid "SMTP server %s does not support %s authentication"
 msgstr "O servidor SMTP %s não oferece suporte a autenticação %s"
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:677
-#, c-format
 msgid "No SASL mechanism was specified"
 msgstr "Nenhum mecanismo SASL foi especificado"
 
@@ -6822,12 +6844,10 @@ msgid "AUTH command failed: "
 msgstr "O comando AUTH falhou: "
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:958
-#, c-format
 msgid "Cannot send message: service not connected."
 msgstr "Não foi possível enviar mensagem: serviço não conectado."
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:967
-#, c-format
 msgid "Cannot send message: sender address not valid."
 msgstr "Não foi possível enviar mensagem: endereço do remetente não é válido."
 
@@ -6836,12 +6856,10 @@ msgid "Sending message"
 msgstr "Enviando mensagem"
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:1003
-#, c-format
 msgid "Cannot send message: no recipients defined."
 msgstr "Não foi possível enviar mensagem: não foram definidos destinatários."
 
 #: src/camel/providers/smtp/camel-smtp-transport.c:1018
-#, c-format
 msgid "Cannot send message: one or more invalid recipients"
 msgstr "Não foi possível enviar mensagem: um ou mais destinatários inválidos"
 
@@ -7549,12 +7567,12 @@ msgstr "Memória insuficiente"
 msgid "Can not make parent directory: %s"
 msgstr "Não foi possível criar o diretório pai: %s"
 
-#: src/libebackend/e-collection-backend.c:1101
+#: src/libebackend/e-collection-backend.c:1132
 #, c-format
 msgid "%s does not support creating remote resources"
 msgstr "%s não oferece suporte a criação de recursos remotos"
 
-#: src/libebackend/e-collection-backend.c:1157
+#: src/libebackend/e-collection-backend.c:1188
 #, c-format
 msgid "%s does not support deleting remote resources"
 msgstr "%s não oferece suporte a exclusão de recursos remotos"
@@ -7582,7 +7600,7 @@ msgid "Failed to lookup credentials: "
 msgstr "Falha ao consultar credenciais: "
 
 #: src/libebackend/e-server-side-source.c:1379
-#: src/libedataserver/e-source.c:1629
+#: src/libedataserver/e-source.c:1635
 #, c-format
 msgid "Data source “%s” does not support creating remote resources"
 msgstr "Fonte de dados “%s” não oferece suporte a criação de recursos remotos"
@@ -7596,7 +7614,7 @@ msgstr ""
 "remotos"
 
 #: src/libebackend/e-server-side-source.c:1421
-#: src/libedataserver/e-source.c:1725
+#: src/libedataserver/e-source.c:1731
 #, c-format
 msgid "Data source “%s” does not support deleting remote resources"
 msgstr "Fonte de dados “%s” não oferece suporte a exclusão de recursos remotos"
@@ -7610,14 +7628,13 @@ msgstr ""
 "remotos"
 
 #: src/libebackend/e-server-side-source.c:1474
-#: src/libebackend/e-source-registry-server.c:1025
-#: src/libedataserver/e-source.c:1846
+#: src/libebackend/e-source-registry-server.c:1038
+#: src/libedataserver/e-source.c:1852
 #, c-format
 msgid "Data source “%s” does not support OAuth 2.0 authentication"
 msgstr "A fonte de dados “%s” não oferece suporte a autenticação OAuth 2.0"
 
 #: src/libebackend/e-server-side-source.c:1878
-#, c-format
 msgid "File must have a “.source” extension"
 msgstr "Arquivo deve ter uma extensão “.source”"
 
@@ -7653,119 +7670,114 @@ msgstr "Módulo “%s” para UID fonte “%s” não pôde ser carregado"
 msgid "Failed to create backend of type “%s” for source UID “%s”"
 msgstr "Falha ao criar um backend do tipo “%s” para UID fonte “%s”"
 
-#: src/libebackend/e-user-prompter-server.c:288
-#, c-format
-msgid "Extension dialog “%s” not found."
-msgstr "Diálogo de extensão “%s” não encontrado."
-
-#: src/libedataserver/e-categories.c:34
+#: src/libedataserver/e-categories.c:35
 msgctxt "CategoryName"
 msgid "Anniversary"
 msgstr "Bodas"
 
-#: src/libedataserver/e-categories.c:35
+#: src/libedataserver/e-categories.c:36
 msgctxt "CategoryName"
 msgid "Birthday"
 msgstr "Aniversário"
 
-#: src/libedataserver/e-categories.c:36
+#: src/libedataserver/e-categories.c:37
 msgctxt "CategoryName"
 msgid "Business"
 msgstr "Comercial"
 
-#: src/libedataserver/e-categories.c:37
+#: src/libedataserver/e-categories.c:38
 msgctxt "CategoryName"
 msgid "Competition"
 msgstr "Competição"
 
-#: src/libedataserver/e-categories.c:38
+#: src/libedataserver/e-categories.c:39
 msgctxt "CategoryName"
 msgid "Favorites"
 msgstr "Favoritos"
 
-#: src/libedataserver/e-categories.c:39
+#: src/libedataserver/e-categories.c:40
 msgctxt "CategoryName"
 msgid "Gifts"
 msgstr "Presentes"
 
-#: src/libedataserver/e-categories.c:40
+#: src/libedataserver/e-categories.c:41
 msgctxt "CategoryName"
 msgid "Goals/Objectives"
 msgstr "Metas/Objetivos"
 
-#: src/libedataserver/e-categories.c:41
+#: src/libedataserver/e-categories.c:42
 msgctxt "CategoryName"
 msgid "Holiday"
 msgstr "Feriado"
 
-#: src/libedataserver/e-categories.c:42
+#: src/libedataserver/e-categories.c:43
 msgctxt "CategoryName"
 msgid "Holiday Cards"
 msgstr "Cartões de feriado"
 
 #. important people (e.g. new business partners)
-#: src/libedataserver/e-categories.c:44
+#: src/libedataserver/e-categories.c:45
 msgctxt "CategoryName"
 msgid "Hot Contacts"
 msgstr "Contatos quentes"
 
-#: src/libedataserver/e-categories.c:45
+#: src/libedataserver/e-categories.c:46
 msgctxt "CategoryName"
 msgid "Ideas"
 msgstr "Ideias"
 
-#: src/libedataserver/e-categories.c:46
+#: src/libedataserver/e-categories.c:47
 msgctxt "CategoryName"
 msgid "International"
 msgstr "Internacional"
 
-#: src/libedataserver/e-categories.c:47
+#: src/libedataserver/e-categories.c:48
 msgctxt "CategoryName"
 msgid "Key Customer"
 msgstr "Cliente chave"
 
-#: src/libedataserver/e-categories.c:48
+#: src/libedataserver/e-categories.c:49
 msgctxt "CategoryName"
 msgid "Miscellaneous"
 msgstr "Miscelânea"
 
-#: src/libedataserver/e-categories.c:49
+#: src/libedataserver/e-categories.c:50
 msgctxt "CategoryName"
 msgid "Personal"
 msgstr "Pessoal"
 
-#: src/libedataserver/e-categories.c:50
+#: src/libedataserver/e-categories.c:51
 msgctxt "CategoryName"
 msgid "Phone Calls"
 msgstr "Chamadas telefônicas"
 
 #. Translators: "Status" is a category name; it can mean anything user wants to
-#: src/libedataserver/e-categories.c:52
+#: src/libedataserver/e-categories.c:53
 msgctxt "CategoryName"
 msgid "Status"
 msgstr "Estado"
 
-#: src/libedataserver/e-categories.c:53
+#: src/libedataserver/e-categories.c:54
 msgctxt "CategoryName"
 msgid "Strategies"
 msgstr "Estratégias"
 
-#: src/libedataserver/e-categories.c:54
+#: src/libedataserver/e-categories.c:55
 msgctxt "CategoryName"
 msgid "Suppliers"
 msgstr "Fornecedores"
 
-#: src/libedataserver/e-categories.c:55
+#: src/libedataserver/e-categories.c:56
 msgctxt "CategoryName"
 msgid "Time & Expenses"
 msgstr "Tempo e despesas"
 
-#: src/libedataserver/e-categories.c:56
+#: src/libedataserver/e-categories.c:57
 msgctxt "CategoryName"
 msgid "VIP"
 msgstr "VIP"
 
-#: src/libedataserver/e-categories.c:57
+#: src/libedataserver/e-categories.c:58
 msgctxt "CategoryName"
 msgid "Waiting"
 msgstr "Esperando"
@@ -7845,7 +7857,7 @@ msgstr "O backend ainda não está aberto"
 msgid "Object is out of sync"
 msgstr "O objeto está fora de sincronia"
 
-#: src/libedataserver/e-client.c:1952
+#: src/libedataserver/e-client.c:1973
 msgid "Timeout was reached"
 msgstr "Foi alcançado o tempo de espera"
 
@@ -7893,94 +7905,99 @@ msgstr "Nenhum objeto JSON retornado pelo servidor"
 msgid "Failed to call %s: "
 msgstr "Falha na chamada de %s: "
 
-#: src/libedataserver/e-ms-oapxbc.c:121
+#: src/libedataserver/e-ms-oapxbc.c:126
 msgid "Failed to create broker proxy: "
 msgstr "Falha ao criar broker proxy: "
 
-#: src/libedataserver/e-ms-oapxbc.c:187
+#: src/libedataserver/e-ms-oapxbc.c:192
 msgid "Failed to call getAccounts: "
 msgstr "Falha ao chamar getAccounts: "
 
-#: src/libedataserver/e-ms-oapxbc.c:195
+#: src/libedataserver/e-ms-oapxbc.c:200
 msgid "Failed to parse getAccounts response: "
 msgstr "Falha ao analisar a resposta getAccounts: "
 
-#: src/libedataserver/e-ms-oapxbc.c:202
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:207
 msgid "Failed to parse getAccounts response: root is not an object"
 msgstr "Falha ao analisar a resposta getAccounts: raiz não é um objeto"
 
-#: src/libedataserver/e-ms-oapxbc.c:354
+#: src/libedataserver/e-ms-oapxbc.c:359
 msgid "Failed to acquire PRT SSO cookie: "
 msgstr "Falha ao adquirir cookie PRT SSO: "
 
-#: src/libedataserver/e-ms-oapxbc.c:362
+#: src/libedataserver/e-ms-oapxbc.c:367
 msgid "Failed to parse acquirePrtSsoCookie response: "
 msgstr "Falha ao analisar a resposta acquirePrtSsoCookie: "
 
-#: src/libedataserver/e-ms-oapxbc.c:367
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:372
 msgid "Failed to parse acquirePrtSsoCookie response: root is not an object"
 msgstr "Falha ao analisar a resposta acquirePrtSsoCookie: raiz não é um objeto"
 
-#: src/libedataserver/e-ms-oapxbc.c:380
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:385
 msgid "No PrtSsoCookie in response"
 msgstr "Sem PrtSsoCookie na resposta"
 
-#: src/libedataserver/e-ms-oapxbc.c:389 src/libedataserver/e-ms-oapxbc.c:396
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:394 src/libedataserver/e-ms-oapxbc.c:401
 msgid "Failed to parse acquirePrtSsoCookie response: invalid PrtSsoCookie data"
 msgstr ""
 "Falha ao analisar a resposta acquirePrtSsoCookie: dados PrtSsoCookie "
 "inválidos"
 
-#: src/libedataserver/e-ms-oapxbc.c:407
-#, c-format
+#: src/libedataserver/e-ms-oapxbc.c:412
 msgid "Failed to create SOAP cookie"
 msgstr "Falha ao criar cookie SOAP"
 
-#: src/libedataserver/e-oauth2-service.c:1101
+#: src/libedataserver/e-oauth2-service.c:280
+#, c-format
+msgid "The OAuth2 service “%s” has no token endpoint set for this account"
+msgstr ""
+"O serviço OAuth2 “%s” não possui endpoint de token definido para esta conta"
+
+#: src/libedataserver/e-oauth2-service.c:1328
 msgid "Malformed, no message body set"
 msgstr "Malformado, nenhum corpo de mensagem definido"
 
-#: src/libedataserver/e-oauth2-service.c:1325
+#: src/libedataserver/e-oauth2-service.c:1562
 msgid "Token record is incomplete"
 msgstr "O token gravado está incompleto"
 
 #. Translators: The first %s is a display name of the source, the second is its UID and
 #. the third is the name of the OAuth service.
-#: src/libedataserver/e-oauth2-service.c:1352
-#: src/libedataserver/e-oauth2-service.c:1394
+#: src/libedataserver/e-oauth2-service.c:1591
+#: src/libedataserver/e-oauth2-service.c:1636
 #, c-format
 msgid "Source “%s” (%s) is not valid for “%s” OAuth2 service"
 msgstr "Fonte “%s” (%s) não é válido para um serviço OAuth2 “%s”"
 
-#: src/libedataserver/e-oauth2-service.c:1409
+#: src/libedataserver/e-oauth2-service.c:1651
 msgid "OAuth2 secret not found"
 msgstr "Segredo de OAuth2 não localizado"
 
-#: src/libedataserver/e-oauth2-service.c:1436
+#: src/libedataserver/e-oauth2-service.c:1684
+msgid "OAuth2 secret is outdated, sign in again, please."
+msgstr "O segredo OAuth2 está vencido, entre novamente, por favor."
+
+#: src/libedataserver/e-oauth2-service.c:1684
 msgid "OAuth2 secret record is incomplete"
 msgstr "o segredo OAuth2 gravado está incompleto"
 
-#: src/libedataserver/e-oauth2-service.c:1486
-#: src/libedataserver/e-oauth2-service.c:1588
+#: src/libedataserver/e-oauth2-service.c:1738
+#: src/libedataserver/e-oauth2-service.c:1843
 msgid "Failed to create HTTP session"
 msgstr "Falha ao criar sessão HTTP"
 
-#: src/libedataserver/e-oauth2-service.c:1500
-#: src/libedataserver/e-oauth2-service.c:1602
+#: src/libedataserver/e-oauth2-service.c:1752
+#: src/libedataserver/e-oauth2-service.c:1857
 #, c-format
 msgid "Failed to create HTTP request for “%s”"
 msgstr "Falha ao criar requisições HTTP para “%s”"
 
-#: src/libedataserver/e-oauth2-service.c:1626
+#: src/libedataserver/e-oauth2-service.c:1881
 #, c-format
 msgid "Received incorrect response from server “%s”."
 msgstr "Resposta incorreta recebida do servidor “%s”."
 
-#: src/libedataserver/e-oauth2-service.c:1649
+#: src/libedataserver/e-oauth2-service.c:1904
 #, c-format
 msgid ""
 "Failed to refresh access token. Sign to the server again, please.\n"
@@ -7992,19 +8009,19 @@ msgstr ""
 "\n"
 "Erro detalhado: %s"
 
-#: src/libedataserver/e-oauth2-service.c:1652
+#: src/libedataserver/e-oauth2-service.c:1907
 msgid "Failed to refresh access token. Sign to the server again, please."
 msgstr ""
 "Falha ao renovar token de acesso. Autentique-se no servidor novamente, por "
 "favor."
 
 #. Translators: The first %s is a display name of the source, the second is its UID.
-#: src/libedataserver/e-oauth2-service.c:1703
+#: src/libedataserver/e-oauth2-service.c:1958
 #, c-format
 msgid "Source “%s” (%s) is not a valid OAuth2 source"
 msgstr "Fonte “%s” (%s) não é uma fonte OAuth2 válida"
 
-#: src/libedataserver/e-oauth2-service.c:2079
+#: src/libedataserver/e-oauth2-service.c:2334
 msgid ""
 "The access token is expired and it failed to refresh it. Sign to the server "
 "again, please."
@@ -8012,26 +8029,32 @@ msgstr ""
 "O token de acesso expirou e ocorreu falha ao renová-lo. Autentique-se no "
 "servidor novamente, por favor."
 
-#: src/libedataserver/e-oauth2-service.c:2093
+#: src/libedataserver/e-oauth2-service.c:2348
 msgid "Failed to obtain access token. Sign to the server again, please."
 msgstr ""
 "Falha ao obter token de acesso. Autentique-se no servidor novamente, por "
 "favor."
 
 #. Translators: This is a user-visible string, display name of an OAuth2 service.
-#: src/libedataserver/e-oauth2-service-google.c:48
+#: src/libedataserver/e-oauth2-service-dynamic.c:108
+msgctxt "OAuth2Service"
+msgid "OAuth2 (automatic)"
+msgstr "OAuth2 (automático)"
+
+#. Translators: This is a user-visible string, display name of an OAuth2 service.
+#: src/libedataserver/e-oauth2-service-google.c:54
 msgctxt "OAuth2Service"
 msgid "Google"
 msgstr "Google"
 
 #. Translators: This is a user-visible string, display name of an OAuth2 service.
-#: src/libedataserver/e-oauth2-service-outlook.c:51
+#: src/libedataserver/e-oauth2-service-outlook.c:57
 msgctxt "OAuth2Service"
 msgid "Outlook"
 msgstr "Outlook"
 
 #. Translators: This is a user-visible string, display name of an OAuth2 service.
-#: src/libedataserver/e-oauth2-service-yahoo.c:43
+#: src/libedataserver/e-oauth2-service-yahoo.c:49
 msgctxt "OAuth2Service"
 msgid "Yahoo!"
 msgstr "Yahoo!"
@@ -8054,7 +8077,7 @@ msgstr "Falha com error HTTP %d: %s"
 msgid "Failed to setup authentication"
 msgstr "Falha ao configurar a autenticação"
 
-#: src/libedataserver/e-soup-session.c:1900
+#: src/libedataserver/e-soup-session.c:1902
 #, c-format
 msgid "Server is busy, waiting to retry (%d:%02d minute)"
 msgid_plural "Server is busy, waiting to retry (%d:%02d minutes)"
@@ -8063,7 +8086,7 @@ msgstr[0] ""
 msgstr[1] ""
 "O servidor está ocupado, aguardando para tentar novamente (%d:%02d minutos)"
 
-#: src/libedataserver/e-soup-session.c:1906
+#: src/libedataserver/e-soup-session.c:1908
 #, c-format
 msgid "Server is busy, waiting to retry (%d second)"
 msgid_plural "Server is busy, waiting to retry (%d seconds)"
@@ -8072,11 +8095,11 @@ msgstr[0] ""
 msgstr[1] ""
 "O servidor está ocupado, aguardando para tentar novamente (%d segundos)"
 
-#: src/libedataserver/e-soup-session.c:2027
+#: src/libedataserver/e-soup-session.c:2029
 msgid "Too many redirects"
 msgstr "Muitos redirecionamentos"
 
-#: src/libedataserver/e-soup-session.c:2049
+#: src/libedataserver/e-soup-session.c:2051
 msgid "Redirect from HTTPS to HTTP is not allowed"
 msgstr "Redirecionar de HTTPS para HTTP não é permitido"
 
@@ -8085,21 +8108,21 @@ msgstr "Redirecionar de HTTPS para HTTP não é permitido"
 msgid "Source file is missing a [%s] group"
 msgstr "Arquivo fonte está com um grupo [%s] faltando"
 
-#: src/libedataserver/e-source.c:1423
+#: src/libedataserver/e-source.c:1429
 #, c-format
 msgid "Data source “%s” is not removable"
 msgstr "Fonte de dados “%s” não pode ser excluído"
 
-#: src/libedataserver/e-source.c:1540
+#: src/libedataserver/e-source.c:1546
 #, c-format
 msgid "Data source “%s” is not writable"
 msgstr "Fonte de dados “%s” não pode ser gravado"
 
-#: src/libedataserver/e-source.c:1886
+#: src/libedataserver/e-source.c:1892
 msgid "Failed to obtain OAuth 2.0 access token"
 msgstr "Falha ao obter um token de acesso OAuth 2.0"
 
-#: src/libedataserver/e-source.c:2226
+#: src/libedataserver/e-source.c:2232
 msgid "Unnamed"
 msgstr "Sem nome"
 
@@ -8120,7 +8143,6 @@ msgid "Password not found"
 msgstr "Senha não encontrada"
 
 #: src/libedataserver/e-source-mail-signature.c:452
-#, c-format
 msgid "Signature script must be a local file"
 msgstr "Script de assinatura de ser um arquivo local"
 
@@ -8129,7 +8151,7 @@ msgstr "Script de assinatura de ser um arquivo local"
 msgid "Source “%s” does not support proxy lookups"
 msgstr "A fonte “%s” não tem suporte a consultas por proxy"
 
-#: src/libedataserver/e-source-registry.c:1461
+#: src/libedataserver/e-source-registry.c:1486
 #, c-format
 msgid ""
 "Cannot connect to D-Bus service “%s” with object path “%s”, no owner found"
@@ -8280,11 +8302,11 @@ msgstr "%I %p"
 msgid "Notes"
 msgstr "Notas"
 
-#: src/libedataserver/e-webdav-session.c:719
+#: src/libedataserver/e-webdav-session.c:738
 msgid "Cannot determine destination URL without WebDAV extension"
 msgstr "Não é possível determinar a URL de destino sem a extensão WebDAV"
 
-#: src/libedataserver/e-webdav-session.c:981
+#: src/libedataserver/e-webdav-session.c:1000
 #, c-format
 msgid ""
 "The server responded with an HTML page, which can mean there’s an error on "
@@ -8293,8 +8315,7 @@ msgstr ""
 "O servidor respondeu com uma página HTML, o que significa que há um erro no "
 "servidor ou com a requisição do cliente. A URI usada foi: %s"
 
-#: src/libedataserver/e-webdav-session.c:983
-#, c-format
+#: src/libedataserver/e-webdav-session.c:1002
 msgid ""
 "The server responded with an HTML page, which can mean there’s an error on "
 "the server or with the client request."
@@ -8307,7 +8328,7 @@ msgstr ""
 #. The '%d' is replaced with actual HTTP status code.
 #. The second '%s' is replaced with a reason phrase of the error (user readable text).
 #. The last '%s' is replaced with detailed error text, as returned by the server.
-#: src/libedataserver/e-webdav-session.c:1004
+#: src/libedataserver/e-webdav-session.c:1023
 #, c-format
 msgid "%s: HTTP error code %d (%s): %s"
 msgstr "%s: Erro HTTP de código %d (%s): %s"
@@ -8315,7 +8336,7 @@ msgstr "%s: Erro HTTP de código %d (%s): %s"
 #. Translators: The '%d' is replaced with actual HTTP status code.
 #. The '%s' is replaced with a reason phrase of the error (user readable text).
 #. The last '%s' is replaced with detailed error text, as returned by the server.
-#: src/libedataserver/e-webdav-session.c:1012
+#: src/libedataserver/e-webdav-session.c:1031
 #, c-format
 msgid "Failed with HTTP error code %d (%s): %s"
 msgstr "Falha com erro HTTP de código %d (%s): %s"
@@ -8324,167 +8345,167 @@ msgstr "Falha com erro HTTP de código %d (%s): %s"
 #. by the caller, which can be in a form: "Failed with something".
 #. The '%d' is replaced with actual HTTP status code.
 #. The second '%s' is replaced with a reason phrase of the error (user readable text).
-#: src/libedataserver/e-webdav-session.c:1027
+#: src/libedataserver/e-webdav-session.c:1046
 #, c-format
 msgid "%s: HTTP error code %d (%s)"
 msgstr "%s: Erro HTTP de código %d (%s)"
 
 #. Translators: The '%d' is replaced with actual HTTP status code.
 #. The '%s' is replaced with a reason phrase of the error (user readable text).
-#: src/libedataserver/e-webdav-session.c:1033
+#: src/libedataserver/e-webdav-session.c:1052
 #, c-format
 msgid "Failed with HTTP error code %d (%s)"
 msgstr "Falha com erro HTTP de código %d (%s)"
 
-#: src/libedataserver/e-webdav-session.c:1348
+#: src/libedataserver/e-webdav-session.c:1347
 msgid "Failed to post data"
 msgstr "Falha ao enviar dados"
 
-#: src/libedataserver/e-webdav-session.c:1412
-#: src/libedataserver/e-webdav-session.c:1522
-#: src/libedataserver/e-webdav-session.c:1594
-#: src/libedataserver/e-webdav-session.c:2812
-#: src/libedataserver/e-webdav-session.c:4128
+#: src/libedataserver/e-webdav-session.c:1411
+#: src/libedataserver/e-webdav-session.c:1521
+#: src/libedataserver/e-webdav-session.c:1596
+#: src/libedataserver/e-webdav-session.c:2924
+#: src/libedataserver/e-webdav-session.c:4240
 msgid "Failed to get input XML content"
 msgstr "Falha ao obter conteúdo XML de entrada"
 
-#: src/libedataserver/e-webdav-session.c:1423
+#: src/libedataserver/e-webdav-session.c:1422
 msgid "Failed to get properties"
 msgstr "Falha ao obter propriedades"
 
-#: src/libedataserver/e-webdav-session.c:1532
+#: src/libedataserver/e-webdav-session.c:1531
 msgid "Failed to update properties"
 msgstr "Falha ao atualizar propriedades"
 
-#: src/libedataserver/e-webdav-session.c:1604
+#: src/libedataserver/e-webdav-session.c:1606
 msgid "Failed to issue REPORT"
 msgstr "Falha na emitir REPORT"
 
-#: src/libedataserver/e-webdav-session.c:1714
+#: src/libedataserver/e-webdav-session.c:1754
 msgid "Failed to create collection"
 msgstr "Falha ao criar coleção"
 
-#: src/libedataserver/e-webdav-session.c:1797
-#: src/libedataserver/e-webdav-session.c:1947
+#: src/libedataserver/e-webdav-session.c:1837
+#: src/libedataserver/e-webdav-session.c:1987
 msgid "Failed to get XML request content"
 msgstr "Falha ao obter conteúdo de requisição XML"
 
-#: src/libedataserver/e-webdav-session.c:1809
+#: src/libedataserver/e-webdav-session.c:1849
 msgid "Failed to create address book"
 msgstr "Falha ao criar catálogo de endereços"
 
-#: src/libedataserver/e-webdav-session.c:1960
+#: src/libedataserver/e-webdav-session.c:2000
 msgid "Failed to create calendar"
 msgstr "Falha ao criar agenda"
 
-#: src/libedataserver/e-webdav-session.c:2085
-#: src/libedataserver/e-webdav-session.c:2096
+#: src/libedataserver/e-webdav-session.c:2161
+#: src/libedataserver/e-webdav-session.c:2172
 msgid "Failed to read resource"
 msgstr "Falha ao ler recurso"
 
-#: src/libedataserver/e-webdav-session.c:2332
-#: src/libedataserver/e-webdav-session.c:2474
+#: src/libedataserver/e-webdav-session.c:2444
+#: src/libedataserver/e-webdav-session.c:2586
 msgid "Failed to put data"
 msgstr "Falha ao colocar dados"
 
-#: src/libedataserver/e-webdav-session.c:2340
-#: src/libedataserver/e-webdav-session.c:2482
+#: src/libedataserver/e-webdav-session.c:2452
+#: src/libedataserver/e-webdav-session.c:2594
 #, c-format
 msgid "Failed to put data to server, error code %d (%s)"
 msgstr "Falha ao colocar dados no servidor, erro de código %d (%s)"
 
-#: src/libedataserver/e-webdav-session.c:2614
+#: src/libedataserver/e-webdav-session.c:2726
 msgid "Failed to delete resource"
 msgstr "Falha ao excluir recurso"
 
-#: src/libedataserver/e-webdav-session.c:2673
+#: src/libedataserver/e-webdav-session.c:2785
 msgid "Failed to copy resource"
 msgstr "Falha ao copiar o recurso"
 
-#: src/libedataserver/e-webdav-session.c:2727
+#: src/libedataserver/e-webdav-session.c:2839
 msgid "Failed to move resource"
 msgstr "Falha ao mover recurso"
 
-#: src/libedataserver/e-webdav-session.c:2823
+#: src/libedataserver/e-webdav-session.c:2935
 msgid "Failed to lock resource"
 msgstr "Falha ao bloquear recurso"
 
-#: src/libedataserver/e-webdav-session.c:2837
-#: src/libedataserver/e-webdav-session.c:3026
+#: src/libedataserver/e-webdav-session.c:2949
+#: src/libedataserver/e-webdav-session.c:3138
 msgid "Expected application/xml response, but none returned"
 msgstr "Esperava resposta aplicativo/xml, mas nenhuma retornada"
 
-#: src/libedataserver/e-webdav-session.c:2840
-#: src/libedataserver/e-webdav-session.c:3029
+#: src/libedataserver/e-webdav-session.c:2952
+#: src/libedataserver/e-webdav-session.c:3141
 #, c-format
 msgid "Expected application/xml response, but %s returned"
 msgstr "Esperava resposta aplicativo/xml, mas %s retornada"
 
-#: src/libedataserver/e-webdav-session.c:2852
-#: src/libedataserver/e-webdav-session.c:3042
+#: src/libedataserver/e-webdav-session.c:2964
+#: src/libedataserver/e-webdav-session.c:3154
 msgid "Failed to parse XML data"
 msgstr "Falha ao analisar dados XML"
 
-#: src/libedataserver/e-webdav-session.c:2923
+#: src/libedataserver/e-webdav-session.c:3035
 msgid "Failed to refresh lock"
 msgstr "Falha ao renovar bloqueio"
 
-#: src/libedataserver/e-webdav-session.c:2974
+#: src/libedataserver/e-webdav-session.c:3086
 msgid "Failed to unlock"
 msgstr "Falha ao desbloquear"
 
-#: src/libedataserver/e-webdav-session.c:3014
+#: src/libedataserver/e-webdav-session.c:3126
 #, c-format
 msgid "Expected multistatus response, but %d returned (%s)"
 msgstr "Esperava resposta multistatus, mas %d retornada (%s)"
 
-#: src/libedataserver/e-webdav-session.c:3051
+#: src/libedataserver/e-webdav-session.c:3163
 msgid "XML data does not have root node"
 msgstr "Os dados XML não têm um nó raiz"
 
-#: src/libedataserver/e-webdav-session.c:3074
+#: src/libedataserver/e-webdav-session.c:3186
 #, c-format
 msgid "XML data doesn't have required structure (%s)"
 msgstr "Os dados XML não têm a estrutura necessária (%s)"
 
-#: src/libedataserver/e-webdav-session.c:4138
+#: src/libedataserver/e-webdav-session.c:4250
 msgid "Failed to get access control list"
 msgstr "Falha ao obter lista de controle de acessos"
 
-#: src/libedataserver/e-webdav-session.c:4873
+#: src/libedataserver/e-webdav-session.c:4985
 msgid "Cannot store protected nor inherited Access Control Entry."
 msgstr ""
 "Não foi possível armazenar Entrada de Controle de Acesso (ACE) protegido ou "
 "herdado."
 
-#: src/libedataserver/e-webdav-session.c:4880
+#: src/libedataserver/e-webdav-session.c:4992
 msgid "Provided invalid principal kind for Access Control Entry."
 msgstr ""
 "Fornecido tipo principal inválido para Entrada de Controle de Acesso (ACE)."
 
-#: src/libedataserver/e-webdav-session.c:4887
+#: src/libedataserver/e-webdav-session.c:4999
 msgid "Cannot store property-based Access Control Entry."
 msgstr ""
 "Não foi possível armazenar Entrada de Controle de Acesso (ACE) baseada em "
 "propriedade."
 
-#: src/libedataserver/e-webdav-session.c:4894
+#: src/libedataserver/e-webdav-session.c:5006
 msgid "Access Control Entry can be only to Grant or Deny, but not None."
 msgstr ""
 "Entrada de Controle de Acesso (ACE) só pode ser Grant ou Deny, mas nunca "
 "None."
 
-#: src/libedataserver/e-webdav-session.c:4902
+#: src/libedataserver/e-webdav-session.c:5014
 msgid "Access Control Entry can be only to Grant or Deny, but not both."
 msgstr ""
 "Entrada de Controle de Acesso (ACE) só pode ser Grant ou Deny, mas nunca "
 "ambos."
 
-#: src/libedataserver/e-webdav-session.c:4961
+#: src/libedataserver/e-webdav-session.c:5073
 msgid "Access Control Entry privilege cannot be NULL."
 msgstr "Privilégios de Entrada de Controle de Acesso (ACE) não podem ser NULL."
 
-#: src/libedataserver/e-webdav-session.c:5313
+#: src/libedataserver/e-webdav-session.c:5425
 msgid "Server did not return sync-token"
 msgstr "O servidor não retornou o sync-token"
 
@@ -8658,50 +8679,55 @@ msgstr "A solicitação de credenciais foi cancelada"
 msgid "Source “%s” doesn’t support prompt for credentials"
 msgstr "A fonte “%s” não possui suporte a ­­solicitação de credenciais"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:347
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:410
 #, c-format
 msgid "Failed to obtain access token from address “%s”: %s"
 msgstr "Falha ao obter um token de acesso do endereço “%s”: %s"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:378
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:441
 msgid "Checking returned code"
 msgstr "Verificando o código retornado"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:378
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:441
 msgid "Requesting access token, please wait…"
 msgstr "Requisitando token de acesso, por favor aguarde…"
 
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:534
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1132
+msgid "The address does not contain an authorization code for this sign-in."
+msgstr "O endereço não contém um código de autorização para este acesse."
+
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Address Book authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:652
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:752
 #, c-format
 msgid "%s Address Book authentication request"
 msgstr "Requisição de autenticação de catálogo de endereços do %s"
 
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Calendar authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:657
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:757
 #, c-format
 msgid "%s Calendar authentication request"
 msgstr "Requisição de autenticação de agenda do %s"
 
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Memo List authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:662
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:762
 #, c-format
 msgid "%s Memo List authentication request"
 msgstr "Requisição de autenticação da lista de memorando do %s"
 
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Task List authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:667
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:767
 #, c-format
 msgid "%s Task List authentication request"
 msgstr "Requisição de autenticação da lista de tarefa do %s"
 
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google Mail authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:673
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:773
 #, c-format
 msgid "%s Mail authentication request"
 msgstr "Requisição de autenticação de correio do %s"
@@ -8709,7 +8735,7 @@ msgstr "Requisição de autenticação de correio do %s"
 #. generic account prompt
 #. Translators: The %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Google account authentication request".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:678
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:778
 #, c-format
 msgid "%s account authentication request"
 msgstr "Requisição de autenticação de conta do %s"
@@ -8717,7 +8743,7 @@ msgstr "Requisição de autenticação de conta do %s"
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:692
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:792
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your "
@@ -8729,7 +8755,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:699
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:799
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your "
@@ -8741,7 +8767,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:706
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:806
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your mail "
@@ -8753,7 +8779,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:713
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:813
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your mail "
@@ -8765,7 +8791,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:720
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:820
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your memo "
@@ -8777,7 +8803,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:727
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:827
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your task "
@@ -8789,7 +8815,7 @@ msgstr ""
 #. Translators: The first %s is replaced with an OAuth2 service display name, like the strings from "OAuth2Service" translation context,
 #. thus it can form a string like "Login to your Google account and...". The second %s is the actual source display name,
 #. like "On This Computer : Personal".
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:734
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:834
 #, c-format
 msgid ""
 "Login to your %s account and accept conditions in order to access your "
@@ -8798,37 +8824,37 @@ msgstr ""
 "Autentique-se na sua conta %s e aceite condições para ter acesso a sua conta "
 "“%s”."
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1168
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1275
 #, c-format
 msgid "Failed to open browser: %s"
 msgstr "Falha ao abrir o navegador: %s"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1243
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1350
 msgid "_Copy URL"
 msgstr "_Copiar URL"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1245
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1276
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1352
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1383
 msgid "Open in _Browser"
 msgstr "Abrir no _navegador"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1262
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1369
 #, c-format
 msgid "Open with “%s”"
 msgstr "Abrir com “%s”"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1371
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1479
 #: src/libedataserverui/e-credentials-prompter-impl-password.c:335
 #: src/libedataserverui/e-trust-prompt.c:105
 #: src/libedataserverui/e-webdav-discover-widget.c:1138
 msgid "_Cancel"
 msgstr "_Cancelar"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1471
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1579
 msgid "URL:"
 msgstr "URL:"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1546
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1654
 msgid ""
 "Open the above URL in a browser and go through the OAuth2 wizard there. Copy "
 "the resulting authorization code, or the URL the OAuth2 wizard finished "
@@ -8838,16 +8864,16 @@ msgstr ""
 "código de autorização resultante abaixo para continuar o processo de "
 "autenticação."
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1583
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1691
 msgid "_Authorization code:"
 msgstr "Código de _autenticação:"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1596
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1704
 msgid "C_ontinue"
 msgstr "C_ontinuar"
 
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1795
-#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1796
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1912
+#: src/libedataserverui/e-credentials-prompter-impl-oauth2.c:1913
 msgid "Preparing request, please wait…"
 msgstr "Preparando requisição, por favor, aguarde…"
 
@@ -9077,27 +9103,22 @@ msgid "Dismiss _All"
 msgstr "Desc_artar tudo"
 
 #: src/libedataserverui/e-reminders-widget.c:1898
-#: src/services/evolution-user-prompter/prompt-user-gtk.c:106
 msgid "_Dismiss"
 msgstr "_Descartar"
 
 #: src/libedataserverui/e-trust-prompt.c:104
-#: src/modules/trust-prompt/trust-prompt-gtk.c:116
 msgid "Certificate trust..."
 msgstr "Confiança do certificado…"
 
 #: src/libedataserverui/e-trust-prompt.c:106
-#: src/modules/trust-prompt/trust-prompt-gtk.c:117
 msgid "_Reject"
 msgstr "_Rejeitar"
 
 #: src/libedataserverui/e-trust-prompt.c:107
-#: src/modules/trust-prompt/trust-prompt-gtk.c:118
 msgid "Accept _Temporarily"
 msgstr "Aceitar _temporariamente"
 
 #: src/libedataserverui/e-trust-prompt.c:108
-#: src/modules/trust-prompt/trust-prompt-gtk.c:119
 msgid "_Accept Permanently"
 msgstr "_Aceitar permanentemente"
 
@@ -9118,14 +9139,12 @@ msgid "Permanently accept the certificate"
 msgstr "Aceitar permanentemente o certificado"
 
 #: src/libedataserverui/e-trust-prompt.c:206
-#: src/modules/trust-prompt/trust-prompt-gtk.c:156
 #, c-format
 msgid "SSL/TLS certificate for “%s” is not trusted. Do you wish to accept it?"
 msgstr ""
 "O certificado SSL/TLS para “%s” não é confiável. Você deseja aceitá-lo?"
 
 #: src/libedataserverui/e-trust-prompt.c:228
-#: src/modules/trust-prompt/trust-prompt-gtk.c:171
 msgid "Reason:"
 msgstr "Motivo:"
 
@@ -9134,12 +9153,10 @@ msgid "Detailed error:"
 msgstr "Erro detalhado:"
 
 #: src/libedataserverui/e-trust-prompt.c:290
-#: src/modules/trust-prompt/module-trust-prompt.c:67
 msgid "The signing certificate authority is not known."
 msgstr "A autoridade da assinatura do certificado não é conhecida."
 
 #: src/libedataserverui/e-trust-prompt.c:292
-#: src/modules/trust-prompt/module-trust-prompt.c:69
 msgid ""
 "The certificate does not match the expected identity of the site that it was "
 "retrieved from."
@@ -9148,17 +9165,14 @@ msgstr ""
 "recuperada."
 
 #: src/libedataserverui/e-trust-prompt.c:294
-#: src/modules/trust-prompt/module-trust-prompt.c:71
 msgid "The certificate’s activation time is still in the future."
 msgstr "O tempo de ativação do certificado ainda permanece no futuro."
 
 #: src/libedataserverui/e-trust-prompt.c:296
-#: src/modules/trust-prompt/module-trust-prompt.c:73
 msgid "The certificate has expired."
 msgstr "O certificado expirou."
 
 #: src/libedataserverui/e-trust-prompt.c:298
-#: src/modules/trust-prompt/module-trust-prompt.c:75
 msgid ""
 "The certificate has been revoked according to the connection’s certificate "
 "revocation list."
@@ -9167,7 +9181,6 @@ msgstr ""
 "da conexão."
 
 #: src/libedataserverui/e-trust-prompt.c:300
-#: src/modules/trust-prompt/module-trust-prompt.c:77
 msgid "The certificate’s algorithm is considered insecure."
 msgstr "O algoritmo do certificado é considerado inseguro."
 
@@ -9237,39 +9250,34 @@ msgstr "Código: %u — Resposta inesperada do servidor"
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:241
-#, c-format
 msgid "Failed to parse autodiscover response XML"
 msgstr "Falha ao analisar XML de resposta de autodetecção"
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:250
-#, c-format
 msgid "Failed to find Autodiscover element"
 msgstr "Falha ao localizar elemento de autodetecção"
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:262
-#, c-format
 msgid "Failed to find Response element"
 msgstr "Falha ao localizar elemento de resposta"
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:274
-#, c-format
 msgid "Failed to find Account element"
 msgstr "Falha ao localizar elemento da conta"
 
 #. TODO: more specific
 #: src/modules/gnome-online-accounts/goaewsclient.c:293
-#, c-format
 msgid "Failed to find ASUrl and OABUrl in autodiscover response"
 msgstr "Falha ao localizar ASUrl e OABUrl na reposta de auto-detecção"
 
-#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1758
+#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1805
 msgid "Unable to connect to the GNOME Online Accounts service"
 msgstr "Impossibilitado de conectar-se ao serviço de Contas on-line do GNOME"
 
-#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1770
+#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1817
 #, c-format
 msgid ""
 "Cannot find a corresponding account in the org.gnome.OnlineAccounts service "
@@ -9278,14 +9286,13 @@ msgstr ""
 "Não foi possível encontrar uma conta correspondente no serviço "
 "org.gnome.OnlineAccounts a fim de obter um token de acesso para “%s”"
 
-#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1820
+#: src/modules/gnome-online-accounts/module-gnome-online-accounts.c:1867
 #, c-format
 msgid "Failed to obtain an access token for “%s”: "
 msgstr "Falha ao obter um token de acesso para “%s”: "
 
 #: src/services/evolution-addressbook-factory/evolution-addressbook-factory.c:21
 #: src/services/evolution-calendar-factory/evolution-calendar-factory.c:23
-#: src/services/evolution-user-prompter/evolution-user-prompter.c:20
 msgid "Keep running after the last client is closed"
 msgstr "Continua executando depois do último cliente sair"
 
@@ -9596,65 +9603,54 @@ msgid "Failed to connect to source registry: %s\n"
 msgstr "Falha ao conectar a um servidor fonte: %s\n"
 
 #: src/tools/list-sources/list-sources.c:433
-#, c-format
 msgid "No sources had been found\n"
 msgstr "Nenhuma fonte foi localizada\n"
 
-#: src/services/evolution-source-registry/builtin/birthdays.source.desktop.in:3
-msgid "Birthdays & Anniversaries"
-msgstr "Lembrete de aniversário & bodas"
+#~ msgid "This is a digitally encrypted message part"
+#~ msgstr "Esta é uma parte de mensagem criptografada digitalmente"
 
-#: src/services/evolution-source-registry/builtin/caldav-stub.source.desktop.in:3
-msgid "CalDAV"
-msgstr "CalDAV"
+#, c-format
+#~ msgid "Extension dialog “%s” not found."
+#~ msgstr "Diálogo de extensão “%s” não encontrado."
 
-#: src/services/evolution-source-registry/builtin/carddav-stub.source.desktop.in:3
-msgid "CardDAV"
-msgstr "CardDAV"
+#~ msgid "Birthdays & Anniversaries"
+#~ msgstr "Lembrete de aniversário & bodas"
 
-#: src/services/evolution-source-registry/builtin/contacts-stub.source.desktop.in:3
-msgid "Contacts"
-msgstr "Contatos"
+#~ msgid "CalDAV"
+#~ msgstr "CalDAV"
 
-#: src/services/evolution-source-registry/builtin/google-stub.source.desktop.in:3
-msgid "Google"
-msgstr "Google"
+#~ msgid "CardDAV"
+#~ msgstr "CardDAV"
 
-#: src/services/evolution-source-registry/builtin/ldap-stub.source.desktop.in:3
-msgid "On LDAP Servers"
-msgstr "Em servidor LDAP"
+#~ msgid "Contacts"
+#~ msgstr "Contatos"
 
-#: src/services/evolution-source-registry/builtin/local.source.desktop.in:4
-#: src/services/evolution-source-registry/builtin/local-stub.source.desktop.in:5
-msgid "On This Computer"
-msgstr "Neste computador"
+#~ msgid "Google"
+#~ msgstr "Google"
 
-#: src/services/evolution-source-registry/builtin/system-address-book.source.desktop.in:3
-#: src/services/evolution-source-registry/builtin/system-calendar.source.desktop.in:3
-#: src/services/evolution-source-registry/builtin/system-memo-list.source.desktop.in:3
-#: src/services/evolution-source-registry/builtin/system-task-list.source.desktop.in:3
-msgid "Personal"
-msgstr "Pessoal"
+#~ msgid "On LDAP Servers"
+#~ msgstr "Em servidor LDAP"
 
-#: src/services/evolution-source-registry/builtin/system-proxy.source.desktop.in:3
-msgid "Default Proxy Settings"
-msgstr "Configurações padrão de proxy"
+#~ msgid "On This Computer"
+#~ msgstr "Neste computador"
 
-#: src/services/evolution-source-registry/builtin/vfolder.source.desktop.in:4
-msgid "Search Folders"
-msgstr "Pastas de Pesquisas"
+#~ msgid "Personal"
+#~ msgstr "Pessoal"
 
-#: src/services/evolution-source-registry/builtin/weather-stub.source.desktop.in:3
-msgid "Weather"
-msgstr "Tempo"
+#~ msgid "Default Proxy Settings"
+#~ msgstr "Configurações padrão de proxy"
 
-#: src/services/evolution-source-registry/builtin/webcal-stub.source.desktop.in:3
-msgid "On The Web"
-msgstr "Na web"
+#~ msgid "Search Folders"
+#~ msgstr "Pastas de Pesquisas"
 
-#: src/services/evolution-source-registry/builtin/webdav-notes-stub.source.desktop.in:3
-msgid "WebDAV Notes"
-msgstr "Notas WebDAV"
+#~ msgid "Weather"
+#~ msgstr "Tempo"
+
+#~ msgid "On The Web"
+#~ msgstr "Na web"
+
+#~ msgid "WebDAV Notes"
+#~ msgstr "Notas WebDAV"
 
 #~ msgid "Failed to copy the tmp file"
 #~ msgstr "Falha ao copiar o arquivo temporário"
